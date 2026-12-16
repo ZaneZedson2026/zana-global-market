@@ -18,7 +18,7 @@ async function convertirReel(){try{var m=Number(document.getElementById('convMon
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 function escapeHTML(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
 function estDangereux(texte){const t=String(texte||'').toLowerCase();const interdits=['<script','javascript:','<iframe','<object','<embed','.exe','.apk','.bat','.sh','.scr','eval(','document.cookie','vbscript:'];for(const m of interdits){if(t.includes(m)) return m;}return null;}
-function imageSure(url){if(!url) return 'https://via.placeholder.com/300';var u=String(url).toLowerCase().trim();if(u.indexOf('data:[STRIPPED] return url;if(u.indexOf('https://')===0||u.indexOf('http://')===0){if(u.indexOf('.exe')!==-1||u.indexOf('.apk')!==-1||u.indexOf('.js')!==-1||u.indexOf('.zip')!==-1||u.indexOf('javascript:')!==-1) return 'https://via.placeholder.com/300';return url;}return 'https://via.placeholder.com/300';}
+function imageSure(url){if(!url) return 'https://via.placeholder.com/300';var u=String(url).toLowerCase().trim();if(u.indexOf('data:image/')===0) return url;if(u.indexOf('https://')===0||u.indexOf('http://')===0){if(u.indexOf('.exe')!==-1||u.indexOf('.apk')!==-1||u.indexOf('.js')!==-1||u.indexOf('.zip')!==-1||u.indexOf('javascript:')!==-1) return 'https://via.placeholder.com/300';return url;}return 'https://via.placeholder.com/300';}
 const LIEN_DEFAUT="zana-chef-2026-secure-77",MDP_DEFAUT="ZanaChef2026!77";
 function getLienSecret(){return localStorage.getItem('MI_LIEN_SECRET')||LIEN_DEFAUT;}
 function setLienSecret(l){localStorage.setItem('MI_LIEN_SECRET',l);}
