@@ -1,8 +1,12 @@
-const CACHE = 'zana-global-v1';
-self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./','./index.html','./manifest.json','./banniere.jpg'])));
-  self.skipWaiting();
+const CACHE = 'zana-global-v2';
+self.addEventListener('install', function(e){ self.skipWaiting(); });
+self.addEventListener('activate', function(e){
+  e.waitUntil(caches.keys().then(function(keys){
+    return Promise.all(keys.map(function(k){ if(k!==CACHE) return caches.delete(k); }));
+  }).then(function(){ return self.clients.claim(); }));
 });
-self.addEventListener('fetch', e => {
-  e.respondWith(caches.match(e.request).then(r => r || fetch(e.request).catch(()=> caches.match('./index.html'))));
+self.addEventListener('fetch', function(e){
+  var url = e.request.url;
+  if(url.indexOf('supabase')!==-1 || url.indexOf('open.er-api')!==-1 || e.request.method!=='GET'){ return; }
+  e.respondWith(fetch(e.request).catch(function(){ return caches.match('./index.html'); }));
 });
