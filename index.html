@@ -76,9 +76,11 @@ footer a{color:#FFD500;text-decoration:none}
 <div class="section" style="text-align:center"><h2>💰 Tarifs Vendeur</h2><p>1 semaine = 2000 F / 3 € / 3 $ • 2 semaines = 3500 F / 5 € / 6 $ • 1 mois = 6000 F / 9 € / 10 $ • 3 mois = 34000 F / 52 € / 57 $ • Le produit disparaît tout seul à la fin<br><b>Paiement : Wave • Orange Money • PI-SPI Alias • Virement Bancaire • Via WhatsApp Chef</b></p>
 <button class="bigBtn" style="background:#4ADE80;color:#fff" onclick="window.open('https://wa.me/2250748071924?text=Bonjour Chef, je veux payer pour publier','_blank')">📱 Payer sur WhatsApp</button></div>
 
-<!-- ============ ONGLET DU BAS - PROBLÈME 1 CORRIGÉ : LES 2 DEDANS ============ -->
-<div style="margin:10px"><button id="btnTarifs" onclick="toggleTarifs()" style="width:100%;background:#7C3AED;color:#fff;border:0;padding:20px;border-radius:22px;font-weight:900;font-size:20px;text-align:left;cursor:pointer">💰 Tarifs et Mode de Paiement - Cliquez ici ▼</button>
+<!-- ============ ONGLET DU BAS 1 - TARIFS SEULEMENT, AMÉLIORÉ ============ -->
+<div style="margin:10px"><button id="btnTarifs" onclick="toggleTarifs()" style="width:100%;background:#7C3AED;color:#fff;border:0;padding:20px;border-radius:22px;font-weight:900;font-size:20px;text-align:left;cursor:pointer">💰 Tarifs - Cliquez ici ▼</button>
 <div id="tarifsBox" style="display:none;background:#fff;margin:10px 0;padding:16px;border-radius:18px">
+<h3>💰 Les différents Tarifs</h3>
+<p>Photo = Pour vendre. Vidéo = Publicité seulement. Choisis ta durée.</p>
 <h3>📅 PAR SEMAINE :</h3>
 <table><tr><th>Durée</th><th>Jours</th><th>Afrique Franco</th><th>Europe</th><th>Amérique / Dollar</th></tr>
 <tr><td>1 semaine</td><td>7 jours</td><td>2 000 F</td><td>3 €</td><td>3 $</td></tr>
@@ -92,35 +94,23 @@ footer a{color:#FFD500;text-decoration:none}
 <tr><td>3 mois</td><td>90 jours</td><td>34 000 F</td><td>52 €</td><td>57 $</td></tr>
 <tr><td>4 mois</td><td>120 jours</td><td>45 500 F</td><td>70 €</td><td>76 $</td></tr></table>
 <p style="text-align:center;font-size:13px">🌍 Zones : Afrique Franco = CFA | Europe = Euro | Amérique / Dollar = USD</p>
-
-<!-- ICI : MODE DE PAIEMENT DEDANS LE MÊME ONGLET VIOLET -->
-<hr style="margin:14px 0">
-<h3>💳 Mode de Paiement</h3>
-<p>1. Regarde les tarifs. 2. Choisis ta méthode. 3. Paye maintenant. 4. Envoie le reçu.</p>
-<p><b>Clique sur ton mode, lis l'info, puis paie :</b></p>
-<div class="payGrid">
-<button style="background:#1DC4F2" onclick="showPayBas('wave')">🌊 Wave</button>
-<button style="background:#FF7900" onclick="showPayBas('orange')">🍊 Orange Money</button>
-<button style="background:#1877f2" onclick="showPayBas('pispi')">🟣 PI-SPI Alias</button>
-<button style="background:#111" onclick="showPayBas('virement')">🏦 Virement Bancaire</button>
-</div>
-<div id="payInfoBas"></div>
 </div></div>
 
-<!-- SECTION MODE DE PAIEMENT DU BAS - INCHANGÉE, ELLE RESTE -->
-<div class="section"><h2>💰 Mode de Paiement - Choisis et paie</h2><p>Clique sur ton mode de paiement, tu arrives DIRECT sur WhatsApp Chef. Choisis ce que tu désires pour lire toutes les informations. Ensuite, clique sur le bouton vert en bas, il te dirigera directement sur le WhatsApp du Patron pour payer en toute sécurité. ✅ Le Patron valide ton abonnement tout de suite après ton paiement. Merci 🙏</p>
+<!-- ============ ONGLET DU BAS 2 - NOUVEL ONGLET MODE DE PAIEMENT SÉPARÉ ============ -->
+<div style="margin:10px"><button id="btnMode" onclick="toggleMode()" style="width:100%;background:#1877f2;color:#fff;border:0;padding:20px;border-radius:22px;font-weight:900;font-size:20px;text-align:left;cursor:pointer">💰 Mode de Paiement - Choisis et paie ▼</button>
+<div id="modeBox" style="display:none;background:#fff;margin:10px 0;padding:16px;border-radius:18px">
+<h2>💰 Mode de Paiement - Choisis et paie</h2>
+<p>Clique sur ton mode de paiement, tu arrives DIRECT sur WhatsApp Chef. Choisis ce que tu désires pour lire toutes les informations. Ensuite, clique sur le bouton vert en bas, il te dirigera directement sur le WhatsApp du Patron pour payer en toute sécurité. ✅ Le Patron valide ton abonnement tout de suite après ton paiement. Merci 🙏</p>
 <p style="margin-top:10px">🌊 <b>Wave :</b> Côte d'Ivoire, Sénégal, Mali, Bénin, Togo, Burkina, Niger.<br>🍊 <b>Orange Money :</b> Côte d'Ivoire, Sénégal, Mali, Guinée, Cameroun.<br>🟣 <b>PI-SPI Alias :</b> Tous les pays, paiement en Pi.<br>🏦 <b>Virement Bancaire :</b> Tous les pays.<br>1. Clique sur ton mode de paiement • 2. Je t'envoie mon numéro • 3. Tu paies et tu m'envoies la capture • ✅ Je valide tout de suite.</p>
+<p><b>Clique sur ton mode, lis l'info, puis paie :</b></p>
 <div class="payGrid">
-<button style="background:#1DC4F2" onclick="showPay('wave')">🌊 Wave</button>
-<button style="background:#FF7900" onclick="showPay('orange')">🍊 Orange Money</button>
-<button style="background:#1877f2" onclick="showPay('pispi')">🟣 PI-SPI Alias</button>
-<button style="background:#111" onclick="showPay('virement')">🏦 Virement Bancaire</button>
+<button style="background:#1DC4F2" onclick="showPayMode('wave')">🌊 Wave</button>
+<button style="background:#FF7900" onclick="showPayMode('orange')">🍊 Orange Money</button>
+<button style="background:#1877f2" onclick="showPayMode('pispi')">🟣 PI-SPI Alias</button>
+<button style="background:#111" onclick="showPayMode('virement')">🏦 Virement Bancaire</button>
 </div>
-<div id="pay-wave" class="payCard" style="display:none"><button onclick="closePay()" style="float:right;background:#111;color:#fff;width:auto;padding:6px 12px">✕ Fermer</button><h3>🌊 Wave - Paiement par Wave</h3><p>Pour UEMOA : Côte d'Ivoire, Sénégal, Mali, Burkina Faso, Bénin, Niger, Togo, Guinée.<br><b>Comment payer ?</b><br>1. Clique sur le bouton vert ci-dessous<br>2. Tu arrives sur WhatsApp Business<br>3. Je t'envoie mon numéro Wave<br>4. Tu paies et tu m'envoies la capture<br>✅ Je valide ton abonnement tout de suite.</p><button class="bigBtn" style="background:#25D366;color:#fff" onclick="payerPar('Wave')">📱 Payer par Wave - WhatsApp</button></div>
-<div id="pay-orange" class="payCard" style="display:none"><button onclick="closePay()" style="float:right;background:#111;color:#fff;width:auto;padding:6px 12px">✕ Fermer</button><h3>🍊 Orange Money - Paiement par Orange Money</h3><p>Pour Côte d'Ivoire, Sénégal, Mali, Guinée, etc.<br><b>Comment payer ?</b><br>1. Clique sur le bouton vert ci-dessous<br>2. Tu arrives sur WhatsApp<br>3. Je t'envoie mon numéro Orange Money<br>4. Tu paies et tu m'envoies la capture<br>✅ Je valide ton abonnement tout de suite.</p><button class="bigBtn" style="background:#25D366;color:#fff" onclick="payerPar('Orange Money')">📱 Payer par Orange Money - WhatsApp</button></div>
-<div id="pay-pispi" class="payCard" style="display:none"><button onclick="closePay()" style="float:right;background:#111;color:#fff;width:auto;padding:6px 12px">✕ Fermer</button><h3>🟣 PI-SPI Alias - Paiement par PI</h3><p>Pour tous les pays - Paiement par PI-SPI Alias, rapide et sécurisé.<br><b>Comment payer ?</b><br>1. Clique sur le bouton vert ci-dessous<br>2. Tu arrives sur WhatsApp Business<br>3. Je t'envoie mon Alias PI-SPI<br>4. Tu paies et tu m'envoies la capture<br>✅ Je valide ton abonnement tout de suite.</p><button class="bigBtn" style="background:#25D366;color:#fff" onclick="payerPar('PI-SPI Alias')">📱 Payer par PI-SPI sur WhatsApp</button></div>
-<div id="pay-virement" class="payCard" style="display:none"><button onclick="closePay()" style="float:right;background:#111;color:#fff;width:auto;padding:6px 12px">✕ Fermer</button><h3>🏦 Virement Bancaire</h3><p>Pour : Europe, USA, Canada, et tous les pays.<br><b>Comment payer ?</b><br>1. Clique sur le bouton vert ci-dessous<br>2. Tu arrives sur WhatsApp Chef<br>3. Je t'envoie mon RIB / IBAN<br>4. Tu fais le virement et tu m'envoies la capture<br>✅ Je valide ton abonnement tout de suite.</p><button class="bigBtn" style="background:#25D366;color:#fff" onclick="payerPar('Virement Bancaire')">📱 Payer par Virement sur WhatsApp</button></div>
-</div>
+<div id="payInfoMode"></div>
+</div></div>
 
 <div style="background:#0a1a3a;color:#fff;margin:10px;padding:18px;border-radius:22px">
 <h2 style="color:#fff;font-size:24px;line-height:1.3">💱 Convertisseur Officiel - TOUTES LES MONNAIES - Taux Réels du Jour - 195 Pays</h2>
@@ -147,20 +137,13 @@ footer a{color:#FFD500;text-decoration:none}
 <p style="margin-top:12px;font-size:12px;color:#aaa">📍 Abidjan, Côte d'Ivoire - 195 Pays<br>ZANA GLOBAL MARKET © 2026 • Vision = Réalité • Tous droits réservés</p>
 </footer>
 
-<!-- ============ POPUP DU HAUT - PROBLÈME 2 CORRIGÉ ============ -->
+<!-- ============ POPUP DU HAUT - TARIFS SEULEMENT, 4 BOUTONS ENLEVÉS ============ -->
 <div id="popTarifs"><button onclick="closePopup()" style="float:right">✕</button><h2>💰 Tarifs</h2>
+<h3>💰 Les différents Tarifs</h3>
 <h3>📅 PAR SEMAINE :</h3>
 <table><tr><th>Durée</th><th>Afrique Franco</th><th>Europe</th><th>Amérique</th></tr><tr><td>1 semaine</td><td>2 000 F</td><td>3 €</td><td>3 $</td></tr><tr><td>2 semaines</td><td>3 500 F</td><td>5 €</td><td>6 $</td></tr><tr><td>3 semaines</td><td>5 500 F</td><td>8 €</td><td>9 $</td></tr><tr><td>4 semaines</td><td>6 500 F</td><td>10 €</td><td>11 $</td></tr></table>
 <h3>📅 PAR MOIS :</h3>
 <table><tr><th>Durée</th><th>Afrique Franco</th><th>Europe</th><th>Amérique</th></tr><tr><td>1 mois</td><td>6 000 F</td><td>9 €</td><td>10 $</td></tr><tr><td>2 mois</td><td>11 500 F</td><td>18 €</td><td>19 $</td></tr><tr><td>3 mois</td><td>34 000 F</td><td>52 €</td><td>57 $</td></tr><tr><td>4 mois</td><td>45 500 F</td><td>70 €</td><td>76 $</td></tr></table>
-<p>🌊 Wave • 🍊 Orange Money • 🟣 PI-SPI • 🏦 Virement<br>Clique sur ton mode, lis l'info, puis paie :</p>
-<div class="payGrid">
-<button style="background:#1DC4F2" onclick="showPayTop('wave')">🌊 Wave</button>
-<button style="background:#FF7900" onclick="showPayTop('orange')">🍊 Orange Money</button>
-<button style="background:#1877f2" onclick="showPayTop('pispi')">🟣 PI-SPI</button>
-<button style="background:#111" onclick="showPayTop('virement')">🏦 Virement</button>
-</div>
-<div id="payInfoTop"></div>
 </div>
 
 <div id="popContact"><button onclick="closePopup()" style="float:right">✕</button><h2>📞 Contact</h2><p>WhatsApp 1 : +225 07 48 07 19 24<br>WhatsApp 2 : +225 01 40 54 38 15<br>Instagram : +225 01 40 54 38 15 (Même Moov)<br>Telegram : +225 01 40 54 38 15</p></div>
@@ -184,22 +167,20 @@ function render(){
 document.getElementById("list").innerHTML=products.map(p=>'<div class="card"><img src="'+p.image_url+'"><div class="card-body"><b>'+p.nom+'</b><div class="price">'+fmtPrix(p.prix)+'</div><div class="meta">📍 '+p.pays+' • 👁️ 234 vues</div><div style="display:flex;gap:6px;margin-top:8px"><button style="flex:1;padding:8px;border:1px solid #ddd;border-radius:10px;background:#fff">👍 Liké 14</button><button style="flex:1;padding:8px;border:1px solid #ddd;border-radius:10px;background:#fff">👎 0</button><button style="flex:1;padding:8px;border:1px solid #ddd;border-radius:10px;background:#fff">❤️ 20</button></div><button class="bigBtn" style="background:#111;color:#fff" onclick="cart.push({nom:\''+p.nom+'\'});document.getElementById(\'cartCount\').textContent=cart.length;document.getElementById(\'cartCount2\').textContent=cart.length;toast(\'🛒 Ajouté au panier\')">🛒 Panier</button><button class="bigBtn" style="background:#25D366;color:#fff" onclick="window.open(\'https://wa.me/2250748071924?text=Bonjour Chef, je veux : '+encodeURIComponent(p.nom)+'\',\'_blank\')">💬 WhatsApp</button></div></div>').join("");
 }
 function toast(m){let el=document.getElementById("toast");el.textContent=m;el.style.display="block";setTimeout(()=>el.style.display="none",2500);}
-function toggleTarifs(){let b=document.getElementById("tarifsBox");let btn=document.getElementById("btnTarifs");let isOpen=b.style.display=="block";b.style.display=isOpen?"none":"block";if(btn)btn.innerHTML=isOpen?"💰 Tarifs et Mode de Paiement - Cliquez ici ▼":"💰 Tarifs et Mode de Paiement - Cliquez pour fermer ▲";if(!isOpen)b.scrollIntoView({behavior:"smooth"});}
+function toggleTarifs(){let b=document.getElementById("tarifsBox");let btn=document.getElementById("btnTarifs");let isOpen=b.style.display=="block";b.style.display=isOpen?"none":"block";if(btn)btn.innerHTML=isOpen?"💰 Tarifs - Cliquez ici ▼":"💰 Tarifs - Cliquez pour fermer ▲";if(!isOpen)b.scrollIntoView({behavior:"smooth"});}
+function toggleMode(){let b=document.getElementById("modeBox");let btn=document.getElementById("btnMode");let isOpen=b.style.display=="block";b.style.display=isOpen?"none":"block";if(btn)btn.innerHTML=isOpen?"💰 Mode de Paiement - Choisis et paie ▼":"💰 Mode de Paiement - Cliquez pour fermer ▲";if(!isOpen)b.scrollIntoView({behavior:"smooth"});}
 function payerPar(m){window.open("https://wa.me/2250748071924?text="+encodeURIComponent("Bonjour Chef, je veux payer par "+m+" pour publier"),"_blank");}
-function showPay(k){let el=document.getElementById('pay-'+k);let wasOpen=el&&el.style.display=='block';['pay-wave','pay-orange','pay-pispi','pay-virement'].forEach(id=>{let e=document.getElementById(id);if(e)e.style.display='none';});if(el&&!wasOpen){el.style.display='block';el.scrollIntoView({behavior:'smooth',block:'center'});}}
-function closePay(){['pay-wave','pay-orange','pay-pispi','pay-virement'].forEach(id=>{let e=document.getElementById(id);if(e)e.style.display='none';});}
 function shareSite(){let u="https://zana-global-market.vercel.app/";if(navigator.share){navigator.share({title:"ZANA GLOBAL MARKET",text:"ZANA GLOBAL MARKET - 195 Pays",url:u})}else{window.open("https://wa.me/?text="+encodeURIComponent("ZANA GLOBAL MARKET - "+u),"_blank")}}
 function copySite(){let u="https://zana-global-market.vercel.app/";if(navigator.clipboard){navigator.clipboard.writeText(u).then(()=>toast("📋 Lien copié !"))}else{prompt("Copie ce lien :",u)}}
 
-// --- CORRECTION 1 + 2 : TEXTE INFO + WHATSAPP, AFFICHÉ SUR PLACE ---
+// --- MODE DE PAIEMENT : INFO + WHATSAPP JUSTE SOUS LES 4 BOUTONS, DANS LE MÊME ONGLET ---
 function getPayHTML(k){
 if(k=='wave') return '<div class="payCard"><h3>🌊 Wave - Paiement par Wave</h3><p>Pour UEMOA : Côte d\'Ivoire, Sénégal, Mali, Burkina Faso, Bénin, Niger, Togo, Guinée.<br><b>Comment payer ?</b><br>1. Clique sur le bouton vert ci-dessous<br>2. Tu arrives sur WhatsApp Business<br>3. Je t\'envoie mon numéro Wave<br>4. Tu paies et tu m\'envoies la capture<br>✅ Je valide ton abonnement tout de suite.</p><button class="bigBtn" style="background:#25D366;color:#fff" onclick="payerPar(\'Wave\')">📱 Payer par Wave - WhatsApp</button></div>';
 if(k=='orange') return '<div class="payCard"><h3>🍊 Orange Money - Paiement par Orange Money</h3><p>Pour Côte d\'Ivoire, Sénégal, Mali, Guinée, etc.<br><b>Comment payer ?</b><br>1. Clique sur le bouton vert ci-dessous<br>2. Tu arrives sur WhatsApp<br>3. Je t\'envoie mon numéro Orange Money<br>4. Tu paies et tu m\'envoies la capture<br>✅ Je valide ton abonnement tout de suite.</p><button class="bigBtn" style="background:#25D366;color:#fff" onclick="payerPar(\'Orange Money\')">📱 Payer par Orange Money - WhatsApp</button></div>';
 if(k=='pispi') return '<div class="payCard"><h3>🟣 PI-SPI Alias - Paiement par PI</h3><p>Pour tous les pays - Paiement par PI-SPI Alias, rapide et sécurisé.<br><b>Comment payer ?</b><br>1. Clique sur le bouton vert ci-dessous<br>2. Tu arrives sur WhatsApp Business<br>3. Je t\'envoie mon Alias PI-SPI<br>4. Tu paies et tu m\'envoies la capture<br>✅ Je valide ton abonnement tout de suite.</p><button class="bigBtn" style="background:#25D366;color:#fff" onclick="payerPar(\'PI-SPI Alias\')">📱 Payer par PI-SPI sur WhatsApp</button></div>';
 return '<div class="payCard"><h3>🏦 Virement Bancaire</h3><p>Pour : Europe, USA, Canada, et tous les pays.<br><b>Comment payer ?</b><br>1. Clique sur le bouton vert ci-dessous<br>2. Tu arrives sur WhatsApp Chef<br>3. Je t\'envoie mon RIB / IBAN<br>4. Tu fais le virement et tu m\'envoies la capture<br>✅ Je valide ton abonnement tout de suite.</p><button class="bigBtn" style="background:#25D366;color:#fff" onclick="payerPar(\'Virement Bancaire\')">📱 Payer par Virement sur WhatsApp</button></div>';
 }
-function showPayTop(k){document.getElementById('payInfoTop').innerHTML=getPayHTML(k);}
-function showPayBas(k){document.getElementById('payInfoBas').innerHTML=getPayHTML(k);}
+function showPayMode(k){document.getElementById('payInfoMode').innerHTML=getPayHTML(k);}
 
 // --- CONVERTISSEUR ---
 const MONNAIES=[["XOF","🇨🇮 FCFA Ouest - XOF"],["XAF","🇨🇲 FCFA Centre - XAF"],["NGN","🇳🇬 Naira - NGN"],["GHS","🇬🇭 Cedi - GHS"],["USD","🇺🇸 Dollar - USD"],["EUR","🇪🇺 Euro - EUR"],["GBP","🇬🇧 Livre - GBP"],["CAD","🇨🇦 Dollar - CAD"]];
@@ -210,4 +191,4 @@ async function convertir(){let a=parseFloat(document.getElementById("convAmt").v
 render();
 </script>
 </body>
-  </html>
+</html>
