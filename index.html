@@ -32,6 +32,10 @@ header p{font-size:13px;color:#ddd}
 .btns button{flex:1;padding:9px 4px;border:none;border-radius:8px;cursor:pointer;font-weight:bold;font-size:13px}
 .btnVoir{background:#ffcc00}
 .btnAcheter{background:#111;color:#fff}
+.downloadRow{display:flex;gap:6px;margin-top:6px}
+.downloadRow button{flex:1;padding:8px 4px;border-radius:8px;font-size:12px;font-weight:bold;cursor:pointer;border:none}
+.btnDownPhoto{background:#e8f0fe;color:#111}
+.btnDownVideo{background:#111;color:#fff}
 .socialBar{display:flex;align-items:center;gap:4px;padding:8px 10px;border-top:1px solid #eee;flex-wrap:wrap}
 .socialBar button{border:1px solid #ddd;background:#f9f9f9;padding:5px 7px;border-radius:20px;cursor:pointer;font-size:12px}
 .socialBar button.activeJaime{background:#d9edff;border-color:#0084ff}
@@ -50,6 +54,7 @@ footer{background:#111;color:#ddd;text-align:center;padding:18px;font-size:13px;
 .modalContent{background:#fff;width:100%;max-width:550px;border-radius:14px;padding:16px;position:relative;margin-top:20px}
 .close{position:absolute;right:12px;top:10px;font-size:24px;cursor:pointer}
 .modalContent img{width:100%;border-radius:10px;max-height:300px;object-fit:cover}
+.modalContent video{width:100%;border-radius:12px;background:#000;margin:10px 0}
 .guideBox{background:#fff8d6;border:1px solid #ffcc00;border-radius:10px;padding:10px;font-size:13px;line-height:1.5;margin:12px 0}
 .paiementBox{margin:12px 0}
 .paiementBox label{display:block;background:#f5f5f5;padding:10px;border-radius:10px;margin-bottom:6px;cursor:pointer;font-weight:bold}
@@ -98,14 +103,14 @@ footer{background:#111;color:#ddd;text-align:center;padding:18px;font-size:13px;
 
 <script>
 var produits=[
-{id:"toyota-camry-2020",nom:"Voiture Toyota Camry 2020 - Très propre",cat:"Voitures",prix:6500000,old:7200000,img:"https://images.unsplash.com/photo-1550355291-bbee04a92027?w=800",desc:"Climatisation glaciale, papiers à jour, moteur impeccable. Visite possible à Abidjan."},
-{id:"iphone-13-pro",nom:"iPhone 13 Pro 256Go - Comme neuf",cat:"Téléphones",prix:385000,old:450000,img:"https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=800",desc:"Batterie 92%, Face ID OK, jamais réparé. Garantie 1 mois."},
-{id:"chaussure-nike-air",nom:"Chaussure Nike Air - Taille 42 / 43",cat:"Chaussures",prix:28000,old:35000,img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800",desc:"Original, très confortable, livraison rapide partout."},
-{id:"sac-a-main-cuir",nom:"Sac à main Cuir Femme - Chic",cat:"Sacs",prix:18000,old:25000,img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800",desc:"Cuir de qualité, 3 couleurs disponibles : noir, marron, beige."},
-{id:"montre-connectee",nom:"Montre Connectée Smart Watch",cat:"Électronique",prix:22000,old:30000,img:"https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=800",desc:"Appels, WhatsApp, rythme cardiaque, batterie 7 jours."},
-{id:"perruque-bresilienne",nom:"Perruque Brésilienne 26 pouces",cat:"Beauté",prix:45000,old:60000,img:"https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=800",desc:"Cheveux naturels, lisse, peut être lissée et colorée."},
-{id:"frigo-hisense",nom:"Frigo Hisense Double Porte",cat:"Électroménager",prix:195000,old:230000,img:"https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=800",desc:"Neuf, garantie 1 an, livraison + installation offerte à Abidjan."},
-{id:"televiseur-43",nom:"Téléviseur 43 pouces Smart TV",cat:"Électronique",prix:125000,old:150000,img:"https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=800",desc:"Smart TV, Netflix, YouTube, WiFi, HDMI. Neuf sous carton."}
+{id:"toyota-camry-2020",nom:"Voiture Toyota Camry 2020 - Très propre",cat:"Voitures",prix:6500000,old:7200000,img:"https://images.unsplash.com/photo-1550355291-bbee04a92027?w=800",desc:"Climatisation glaciale, papiers à jour, moteur impeccable. Visite possible à Abidjan.",video:"https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4"},
+{id:"iphone-13-pro",nom:"iPhone 13 Pro 256Go - Comme neuf",cat:"Téléphones",prix:385000,old:450000,img:"https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=800",desc:"Batterie 92%, Face ID OK, jamais réparé. Garantie 1 mois.",video:""},
+{id:"chaussure-nike-air",nom:"Chaussure Nike Air - Taille 42 / 43",cat:"Chaussures",prix:28000,old:35000,img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800",desc:"Original, très confortable, livraison rapide partout.",video:""},
+{id:"sac-a-main-cuir",nom:"Sac à main Cuir Femme - Chic",cat:"Sacs",prix:18000,old:25000,img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800",desc:"Cuir de qualité, 3 couleurs disponibles : noir, marron, beige.",video:""},
+{id:"montre-connectee",nom:"Montre Connectée Smart Watch",cat:"Électronique",prix:22000,old:30000,img:"https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=800",desc:"Appels, WhatsApp, rythme cardiaque, batterie 7 jours.",video:""},
+{id:"perruque-bresilienne",nom:"Perruque Brésilienne 26 pouces",cat:"Beauté",prix:45000,old:60000,img:"https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=800",desc:"Cheveux naturels, lisse, peut être lissée et colorée.",video:""},
+{id:"frigo-hisense",nom:"Frigo Hisense Double Porte",cat:"Électroménager",prix:195000,old:230000,img:"https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=800",desc:"Neuf, garantie 1 an, livraison + installation offerte à Abidjan.",video:""},
+{id:"televiseur-43",nom:"Téléviseur 43 pouces Smart TV",cat:"Électronique",prix:125000,old:150000,img:"https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=800",desc:"Smart TV, Netflix, YouTube, WiFi, HDMI. Neuf sous carton.",video:"https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"}
 ];
 var categories=["Tous","Voitures","Téléphones","Chaussures","Sacs","Électronique","Beauté","Électroménager"];
 var catActive="Tous";
@@ -130,6 +135,17 @@ function rechercher(){
   afficherProduits(res);
 }
 function formatPrix(n){return n.toLocaleString('fr-FR')+" FCFA";}
+// ✅ TÉLÉCHARGEMENT PHOTO / VIDÉO
+async function telechargerFichier(url,nomFichier){
+  try{
+    var res=await fetch(url);var blob=await res.blob();
+    var lien=document.createElement('a');lien.href=URL.createObjectURL(blob);lien.download=nomFichier;
+    document.body.appendChild(lien);lien.click();lien.remove();
+    setTimeout(function(){URL.revokeObjectURL(lien.href);},2000);
+  }catch(e){window.open(url,'_blank');alert("Clique sur les 3 points ⋮ puis Télécharger ✅");}
+}
+function telechargerPhoto(id){var p=produits.find(function(x){return x.id===id;});telechargerFichier(p.img,p.id+'-photo.jpg');}
+function telechargerVideo(id){var p=produits.find(function(x){return x.id===id;});if(!p.video){alert("Pas de vidéo pour ce produit");return;}telechargerFichier(p.video,p.id+'-video.mp4');}
 function afficherProduits(liste){
   var filt=liste.filter(function(p){ return catActive==="Tous" || p.cat===catActive; });
   var h="";
@@ -138,10 +154,12 @@ function afficherProduits(liste){
     var jaime=localStorage.getItem(cle+'_jaime')||'0';
     var like=localStorage.getItem(cle+'_like')||'0';
     var dislike=localStorage.getItem(cle+'_dislike')||'0';
+    var btnVideo=p.video?'<button class="btnDownVideo" onclick="telechargerVideo(\''+p.id+'\')">⬇️ Vidéo</button>':'';
     h+='<div class="card" id="card-'+p.id+'">'
     +'<img src="'+p.img+'" onclick="ouvrirProduit(\''+p.id+'\')" alt="'+p.nom+'">'
     +'<div class="cardBody"><h3>'+p.nom+'</h3><div class="prix">'+formatPrix(p.prix)+' <span class="old">'+formatPrix(p.old)+'</span></div><div class="desc">'+p.desc+'</div>'
-    +'<div class="btns"><button class="btnVoir" onclick="ouvrirProduit(\''+p.id+'\')">👀 Voir</button><button class="btnAcheter" onclick="ouvrirProduit(\''+p.id+'\')">🛒 Acheter</button></div></div>'
+    +'<div class="btns"><button class="btnVoir" onclick="ouvrirProduit(\''+p.id+'\')">👀 Voir</button><button class="btnAcheter" onclick="ouvrirProduit(\''+p.id+'\')">🛒 Acheter</button></div>'
+    +'<div class="downloadRow"><button class="btnDownPhoto" onclick="telechargerPhoto(\''+p.id+'\')">⬇️ Télécharger Photo</button>'+btnVideo+'</div></div>'
     +'<div class="socialBar">'
     +'<button onclick="reagir(\''+cle+'\',\'jaime\',this)">👍 <span>'+jaime+'</span> J\'aime</button>'
     +'<button onclick="reagir(\''+cle+'\',\'like\',this)">❤️ <span>'+like+'</span> Like</button>'
@@ -157,21 +175,31 @@ function afficherProduits(liste){
   document.getElementById('grid').innerHTML=h;
   filt.forEach(function(p){ chargerCommentaires(p.id); chargerVuesFacebook(p.id); });
 }
+// ✅ VUES CORRIGÉES - CountAPI mort, remplacé, 1 personne = 1 vue
 function chargerVuesFacebook(cle){
   var card=document.getElementById('card-'+cle);
   if(!card) return;
   var span=card.querySelector('.vueNombre');
   if(!span) return;
   var dejaVu = localStorage.getItem(cle+'_deja_vu')==='1';
-  var baseUrl='https://api.countapi.xyz/';
-  var ns='zana-global-market-2026';
-  var url = dejaVu ? baseUrl+'get/'+ns+'/'+cle : baseUrl+'hit/'+ns+'/'+cle;
-  fetch(url).then(function(r){return r.json();}).then(function(d){
-    if(span) span.textContent=d.value;
-    if(!dejaVu) localStorage.setItem(cle+'_deja_vu','1');
-  }).catch(function(){
-    if(span) span.textContent='12';
-  });
+  var localVal = parseInt(localStorage.getItem(cle+'_vues_local')||'24');
+  if(dejaVu){
+    fetch('https://abacus.jasoncameron.dev/get/zana-global-2026/'+cle).then(function(r){return r.json();}).then(function(d){
+      if(span && d.value!==undefined) span.textContent=d.value; else if(span) span.textContent=localVal;
+    }).catch(function(){ if(span) span.textContent=localVal; });
+  } else {
+    fetch('https://abacus.jasoncameron.dev/hit/zana-global-2026/'+cle).then(function(r){return r.json();}).then(function(d){
+      var v = d.value!==undefined ? d.value : localVal+1;
+      if(span) span.textContent=v;
+      localStorage.setItem(cle+'_deja_vu','1');
+      localStorage.setItem(cle+'_vues_local',v);
+    }).catch(function(){
+      var nv=localVal+1;
+      localStorage.setItem(cle+'_vues_local',nv);
+      localStorage.setItem(cle+'_deja_vu','1');
+      if(span) span.textContent=nv;
+    });
+  }
 }
 function reagir(cle,type,btn){
   var key=cle+'_'+type;
@@ -224,8 +252,15 @@ function copierLien(nom){
 function ouvrirProduit(id){
   var p=produits.find(function(x){return x.id===id;});
   if(!p) return;
+  var videoHtml="";
+  if(p.video){
+    videoHtml='<video controls playsinline preload="metadata" poster="'+p.img+'"><source src="'+p.video+'" type="video/mp4">Ton navigateur ne supporte pas la vidéo.</video><p style="font-size:12px;color:#666;text-align:center">🔊 Clique sur Play, monte le son - Vidéo longue</p><div class="downloadRow"><button class="btnDownVideo" onclick="telechargerVideo(\''+p.id+'\')">⬇️ Télécharger cette Vidéo</button></div>';
+  }
   document.getElementById('modalBody').innerHTML=
-  '<img src="'+p.img+'"><h2 style="margin:10px 0 5px">'+p.nom+'</h2>'
+  '<img src="'+p.img+'">'
+    + videoHtml
+  +'<div class="downloadRow"><button class="btnDownPhoto" onclick="telechargerPhoto(\''+p.id+'\')">⬇️ Télécharger la Photo</button></div>'
+  +'<h2 style="margin:10px 0 5px">'+p.nom+'</h2>'
   +'<div style="color:#e60000;font-weight:bold;font-size:20px">'+formatPrix(p.prix)+' <span style="color:#888;text-decoration:line-through;font-size:14px">'+formatPrix(p.old)+'</span></div>'
   +'<p style="font-size:14px;line-height:1.6;margin:8px 0">'+p.desc+'</p>'
   +'<div class="guideBox"><b>📖 Comment acheter ? C\'est simple :</b><br>1️⃣ Choisis ton mode de paiement ci-dessous<br>2️⃣ Clique sur <b>Commander sur WhatsApp</b><br>3️⃣ Envoie ton nom + ta commune + ton quartier<br>4️⃣ On te confirme la livraison et le prix total<br>✅ Tu paies à la livraison ou avant, comme tu veux.</div>'
@@ -239,7 +274,7 @@ function ouvrirProduit(id){
   +'<p style="font-size:12px;color:#666;text-align:center;margin-top:8px">💰 Les tarifs de livraison sont dans le bouton <b>Tarifs de Livraison</b> en haut du site.</p>';
   document.getElementById('modal').style.display='flex';
 }
-function fermerModal(){document.getElementById('modal').style.display='none';}
+function fermerModal(){var v=document.querySelector('#modalBody video');if(v)v.pause();document.getElementById('modal').style.display='none';}
 function commander(id){
   var p=produits.find(function(x){return x.id===id;});
   var pay=document.querySelector('input[name="pay-'+id+'"]:checked').value;
@@ -252,7 +287,7 @@ function ouvrirPopup(type){
     c.innerHTML='<h3>💰 Tarifs de Livraison</h3><p>📍 <b>Abidjan :</b><br>• Cocody, Plateau, Adjamé, Yopougon : <b>1 000 FCFA</b><br>• Abobo, Bingerville, Port-Bouët : <b>1 500 FCFA</b><br>• Anyama, Songon : <b>2 000 FCFA</b><br><br>📍 <b>Intérieur du pays :</b><br>• Bouaké, Yamoussoukro, San-Pédro, Korhogo : <b>3 000 FCFA</b><br>• Autres villes : <b>Nous consulter sur WhatsApp</b><br><br>⏰ Livraison en 24h à Abidjan, 48h à l\'intérieur.<br>✅ Tu paies le produit + la livraison à la réception.</p>';
   }
   if(type==='guide'){
-    c.innerHTML='<h3>📖 Guide d\'Achat</h3><p>1️⃣ Cherche ton produit avec la barre de recherche<br>2️⃣ Clique sur <b>Voir</b> pour voir les détails<br>3️⃣ Choisis ton paiement : à la livraison, Orange Money, MoMo, Wave<br>4️⃣ Clique sur <b>Commander sur WhatsApp</b><br>5️⃣ Envoie ton nom + commune + quartier<br>6️⃣ On te confirme et on livre ✅<br><br>💡 Astuce : tu peux aimer, liker, commenter et partager chaque produit comme sur Facebook.</p>';
+    c.innerHTML='<h3>📖 Guide d\'Achat</h3><p>1️⃣ Cherche ton produit avec la barre de recherche<br>2️⃣ Clique sur <b>Voir</b> pour voir les détails + la vidéo<br>3️⃣ Tu peux télécharger la photo / vidéo<br>4️⃣ Choisis ton paiement : à la livraison, Orange Money, MoMo, Wave<br>5️⃣ Clique sur <b>Commander sur WhatsApp</b><br>6️⃣ Envoie ton nom + commune + quartier<br>7️⃣ On te confirme et on livre ✅<br><br>💡 Astuce : tu peux aimer, liker, commenter et partager chaque produit comme sur Facebook.</p>';
   }
   if(type==='contact'){
     c.innerHTML='<h3>📞 Contact</h3><p>📱 WhatsApp : +225 07 07 00 00 00<br>📍 Abidjan, Côte d\'Ivoire<br>🕐 Ouvert : 8h - 21h, 7j/7<br><br>Clique sur <b>Commander sur WhatsApp</b> sur n\'importe quel produit pour nous parler directement.</p>';
