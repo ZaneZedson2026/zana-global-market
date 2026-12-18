@@ -34,8 +34,7 @@ th{background:#0b2a4a;color:#fff}
 .popupBox{background:#fff;width:100%;max-width:480px;border-radius:18px;padding:18px;max-height:90vh;overflow:auto;position:relative}
 .closeX{position:absolute;right:12px;top:10px;background:#ffd700;border:0;width:32px;height:32px;border-radius:50%;font-weight:900;cursor:pointer}
 input,textarea,select{width:100%;padding:11px;border:1px solid #ccc;border-radius:10px;margin:6px 0}
-.adminBtns{display:flex;gap:8px;margin-top:8px}
-.adminBtns button{flex:1;padding:10px;border:0;border-radius:10px;font-weight:700;cursor:pointer}
+.payBox{display:none;margin-top:12px;padding:14px;border-radius:14px;background:#eef0f3;border:1px solid #ddd}
 </style>
 </head>
 <body>
@@ -71,22 +70,19 @@ input,textarea,select{width:100%;padding:11px;border:1px solid #ccc;border-radiu
 
 <div class="wrap">
 
-<!-- BOUTON VIOLET TARIFS ET MODE DE PAIEMENT - LES 2 DEDANS -->
+<!-- BOUTON VIOLET TARIFS ET MODE DE PAIEMENT - LES 2 DEDANS - CORRIGÉ -->
 <div class="card" style="border:2px solid #7b2ff7">
 <h2 style="text-align:center">💰 Tarifs et Mode de Paiement - Cliquez ici ▼</h2>
 <p style="text-align:center;margin-top:6px">Clique pour voir les tarifs + comment payer</p>
 <button class="bigBtn" style="background:#7b2ff7;color:#fff" onclick="toggleTarifs()">💰 Voir Tarifs et Mode de Paiement ▼</button>
-
 <div id="tarifsBox" style="display:none;margin-top:14px">
 <h2>💰 Tarifs - Abonnement Vendeur</h2>
-
 <h3 style="margin-top:12px">📅 PAR SEMAINE</h3>
 <table><tr><th>Durée</th><th>Afrique Franco</th><th>Europe</th><th>Amérique</th></tr>
 <tr><td>1 semaine</td><td>2 000 F</td><td>3 €</td><td>3 $</td></tr>
 <tr><td>2 semaines</td><td>3 500 F</td><td>5 €</td><td>6 $</td></tr>
 <tr><td>3 semaines</td><td>5 500 F</td><td>8 €</td><td>9 $</td></tr>
 <tr><td>4 semaines</td><td>6 500 F</td><td>10 €</td><td>11 $</td></tr></table>
-
 <h3>📅 PAR MOIS</h3>
 <table><tr><th>Durée</th><th>Afrique Franco</th><th>Europe</th><th>Amérique</th></tr>
 <tr><td>1 mois</td><td>6 000 F</td><td>9 €</td><td>10 $</td></tr>
@@ -94,24 +90,22 @@ input,textarea,select{width:100%;padding:11px;border:1px solid #ccc;border-radiu
 <tr><td>3 mois</td><td>34 000 F</td><td>52 €</td><td>57 $</td></tr>
 <tr><td>4 mois</td><td>45 500 F</td><td>70 €</td><td>76 $</td></tr></table>
 <p style="text-align:center;font-size:13px">🌍 Zones : Afrique Franco = CFA | Europe = Euro | Amérique / Dollar = USD</p>
-
 <hr style="margin:16px 0">
+<!-- MODE DE PAIEMENT DEDANS - TON TEXTE PRÉCIS -->
 <h2>💰 Mode de Paiement - Choisis et paie</h2>
 <p style="margin-top:8px">Clique sur ton mode de paiement, tu arrives DIRECT sur WhatsApp Chef. Choisis ce que tu désires pour lire toutes les informations. Ensuite, clique sur le bouton vert en bas, il te dirigera directement sur le WhatsApp du Patron pour payer en toute sécurité. ✅ Le Patron valide ton abonnement tout de suite après ton paiement. Merci 🙏</p>
 <p style="margin-top:10px">🌊 <b>Wave :</b> Côte d'Ivoire, Sénégal, Mali, Bénin, Togo, Burkina, Niger.<br>🍊 <b>Orange Money :</b> Côte d'Ivoire, Sénégal, Mali, Guinée, Cameroun.<br>🟣 <b>PI-SPI Alias :</b> Tous les pays, paiement en Pi.<br>🏦 <b>Virement Bancaire :</b> Tous les pays.<br>1. Clique sur ton mode de paiement • 2. Je t'envoie mon numéro • 3. Tu paies et tu m'envoies la capture • ✅ Je valide tout de suite.</p>
-
 <div class="payGrid">
 <button style="background:#1DC4F2;color:#fff" onclick="showPayInTarifs('wave')">🌊 Wave</button>
 <button style="background:#FF7900;color:#fff" onclick="showPayInTarifs('orange')">🍊 Orange Money</button>
 <button style="background:#1877f2;color:#fff" onclick="showPayInTarifs('pispi')">🟣 PI-SPI Alias</button>
 <button style="background:#111;color:#fff" onclick="showPayInTarifs('virement')">🏦 Virement Bancaire</button>
 </div>
-<!-- INFO JUSTE SOUS LES BOUTONS - PAS EN BAS -->
-<div id="tarifsPayBox" style="display:none;margin-top:12px;padding:14px;border-radius:14px;background:#eef0f3;border:1px solid #ddd"></div>
+<div id="tarifsPayBox" class="payBox"></div>
 </div>
 </div>
 
-<!-- PRODUITS -->
+<!-- PRODUITS - TES PRODUITS -->
 <div id="produits">
 <div class="card">
 <img src="https://via.placeholder.com/800x400?text=iPhone+14+Pro" alt="iPhone 14 Pro">
@@ -121,7 +115,6 @@ input,textarea,select{width:100%;padding:11px;border:1px solid #ccc;border-radiu
 <div class="price">550 000 Cedi</div>
 <button class="bigBtn" style="background:#25D366;color:#fff" onclick="commander('iPhone 14 Pro - Neuf','550 000 Cedi')">💬 Commander sur WhatsApp Chef</button>
 </div>
-
 <div class="card">
 <img src="https://via.placeholder.com/800x400?text=Parcelle" alt="Parcelle">
 <span class="badge">🌍 Côte d'Ivoire</span><span class="badge">🏡 Immobilier</span>
@@ -137,7 +130,6 @@ input,textarea,select{width:100%;padding:11px;border:1px solid #ccc;border-radiu
 <p>WhatsApp 1 : +225 07 48 07 19 24<br>WhatsApp 2 : +225 01 40 54 38 15<br>Instagram : +225 01 40 54 38 15 (Même Moov)</p>
 <button class="bigBtn" style="background:#25D366;color:#fff" onclick="goWhatsAppChef()">🟢 Parler sur WhatsApp Chef</button>
 </div>
-
 </div>
 
 <!-- POPUP TARIFS EN HAUT - CORRIGÉ : NE FERME PLUS, NE DESCEND PLUS EN BAS -->
@@ -153,8 +145,7 @@ input,textarea,select{width:100%;padding:11px;border:1px solid #ccc;border-radiu
 <button style="background:#1877f2;color:#fff" onclick="showPayInPopup('pispi')">🟣 PI-SPI Alias</button>
 <button style="background:#111;color:#fff" onclick="showPayInPopup('virement')">🏦 Virement Bancaire</button>
 </div>
-<!-- INFO JUSTE SOUS LES BOUTONS DANS LE POPUP -->
-<div id="popPayBox" style="display:none;margin-top:12px;padding:14px;border-radius:14px;background:#eef0f3;border:1px solid #ddd"></div>
+<div id="popPayBox" class="payBox"></div>
 </div></div>
 
 <!-- POPUP VENDRE -->
@@ -177,7 +168,6 @@ function goWhatsAppChef(){window.open('https://wa.me/2250748071924?text='+encode
 function commander(nom,prix){window.open('https://wa.me/2250748071924?text='+encodeURIComponent('Bonjour Chef, je veux acheter : '+nom+' - Prix : '+prix),'_blank')}
 function vendre(){let n=document.getElementById('vNom').value,p=document.getElementById('vPrix').value,d=document.getElementById('vDesc').value; window.open('https://wa.me/2250748071924?text='+encodeURIComponent('Bonjour Chef, je veux vendre : '+n+' - Prix : '+p+' - Description : '+d),'_blank')}
 function payerPar(mode){window.open('https://wa.me/2250748071924?text='+encodeURIComponent('Bonjour Patron, je veux payer par '+mode+' pour mon abonnement. Envoie-moi ton numéro.'),'_blank')}
-
 function payInfoHTML(k){
 if(k=='wave') return '<h3>🌊 Wave - Paiement par Wave</h3><p>Pour UEMOA : Côte d\'Ivoire, Sénégal, Mali, Burkina Faso, Bénin, Niger, Togo, Guinée.<br><b>Comment payer ?</b><br>1. Clique sur le bouton vert ci-dessous<br>2. Tu arrives sur WhatsApp Business<br>3. Je t\'envoie mon numéro Wave<br>4. Tu paies et tu m\'envoies la capture<br>✅ Je valide ton abonnement tout de suite.</p><button class="bigBtn" style="background:#25D366;color:#fff" onclick="payerPar(\'Wave\')">📱 Payer par Wave - WhatsApp</button>';
 if(k=='orange') return '<h3>🍊 Orange Money - Paiement par Orange Money</h3><p>Pour Côte d\'Ivoire, Sénégal, Mali, Guinée, Cameroun.<br><b>Comment payer ?</b><br>1. Clique sur le bouton vert ci-dessous<br>2. Tu arrives sur WhatsApp<br>3. Je t\'envoie mon numéro Orange Money<br>4. Tu paies et tu m\'envoies la capture<br>✅ Je valide ton abonnement tout de suite.</p><button class="bigBtn" style="background:#25D366;color:#fff" onclick="payerPar(\'Orange Money\')">📱 Payer par Orange Money - WhatsApp</button>';
