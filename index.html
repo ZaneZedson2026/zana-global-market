@@ -21,7 +21,7 @@ header p{font-size:13px;color:#ddd}
 .cats button.active{background:#111;color:#ffcc00}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:12px;max-width:1100px;margin:auto}
 @media(min-width:800px){.grid{grid-template-columns:repeat(4,1fr)}}
-.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.1);display:flex;flex-direction:column}
+.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.1);display:flex;flex-direction:column;position:relative}
 .card img{width:100%;height:180px;object-fit:cover;cursor:pointer}
 .cardBody{padding:10px;flex:1;display:flex;flex-direction:column}
 .cardBody h3{font-size:15px;line-height:1.3;min-height:38px}
@@ -50,6 +50,7 @@ footer{background:#111;color:#ddd;text-align:center;padding:18px;font-size:13px;
 .modalContent{background:#fff;width:100%;max-width:550px;border-radius:14px;padding:16px;position:relative;margin-top:20px}
 .close{position:absolute;right:12px;top:10px;font-size:24px;cursor:pointer}
 .modalContent img{width:100%;border-radius:10px;max-height:300px;object-fit:cover}
+.modalContent video{width:100%;border-radius:12px;background:#000;margin:10px 0}
 .guideBox{background:#fff8d6;border:1px solid #ffcc00;border-radius:10px;padding:10px;font-size:13px;line-height:1.5;margin:12px 0}
 .paiementBox{margin:12px 0}
 .paiementBox label{display:block;background:#f5f5f5;padding:10px;border-radius:10px;margin-bottom:6px;cursor:pointer;font-weight:bold}
@@ -58,9 +59,7 @@ footer{background:#111;color:#ddd;text-align:center;padding:18px;font-size:13px;
 .popupTop{display:none;position:fixed;top:0;left:0;right:0;background:#fff;z-index:1000;box-shadow:0 4px 20px rgba(0,0,0,.3);max-height:85vh;overflow-y:auto;padding:16px}
 .popupTop h3{margin-bottom:8px}
 .popupTop p{font-size:14px;line-height:1.6}
-.videoWrap{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;background:#000;margin:10px 0}
-.videoWrap iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
-.badgeVideo{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.7);color:#fff;font-size:11px;padding:4px 8px;border-radius:20px}
+.badgeVideo{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.7);color:#fff;font-size:11px;padding:4px 8px;border-radius:20px;z-index:2}
 </style>
 </head>
 <body>
@@ -100,183 +99,70 @@ footer{background:#111;color:#ddd;text-align:center;padding:18px;font-size:13px;
 
 <script>
 var produits=[
-{id:"tv-samsung-55",nom:"Téléviseur Samsung 55 pouces 4K Smart TV - Original",cat:"Télévisions",prix:285000,old:340000,img:"https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=800",desc:"Samsung 55'' 4K UHD, Smart TV, Netflix, YouTube, WiFi, 3 HDMI. Neuf sous carton, garantie 1 an.",video:"https://www.youtube.com/embed/2Kx5a5uN1gA"},
-{id:"tv-lg-65",nom:"Téléviseur LG 65 pouces OLED 4K - WebOS",cat:"Télévisions",prix:425000,old:490000,img:"https://images.unsplash.com/photo-1593784991095-a205069470b3?w=800",desc:"LG 65'' OLED 4K, WebOS, Magic Remote, HDR, son Dolby. Neuf, garantie 1 an.",video:"https://www.youtube.com/embed/6k0p8R3p1bU"},
-{id:"tv-hisense-43",nom:"Téléviseur Hisense 43 pouces Smart TV",cat:"Télévisions",prix:125000,old:150000,img:"https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=800",desc:"Hisense 43'' Full HD Smart, Netflix, YouTube, WiFi. Neuf sous carton, garantie 1 an.",video:"https://www.youtube.com/embed/8Z5A2K2J5X0"},
-{id:"tv-tcl-50",nom:"Téléviseur TCL 50 pouces 4K Android TV",cat:"Télévisions",prix:175000,old:210000,img:"https://images.unsplash.com/photo-1593784991095-a205069470b3?w=800",desc:"TCL 50'' 4K Android TV, Google Assistant, Chromecast intégré. Neuf.",video:"https://www.youtube.com/embed/1pYdK0R5tYg"},
-{id:"toyota-camry-2020",nom:"Voiture Toyota Camry 2020 - Très propre",cat:"Voitures",prix:6500000,old:7200000,img:"https://images.unsplash.com/photo-1550355291-bbee04a92027?w=800",desc:"Climatisation glaciale, papiers à jour, moteur impeccable. Visite possible à Abidjan.",video:"https://www.youtube.com/embed/5qap5aO4i9A"},
-{id:"iphone-13-pro",nom:"iPhone 13 Pro 256Go - Comme neuf",cat:"Téléphones",prix:385000,old:450000,img:"https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=800",desc:"Batterie 92%, Face ID OK, jamais réparé. Garantie 1 mois.",video:"https://www.youtube.com/embed/5qap5aO4i9A"},
+{id:"tv-samsung-55",nom:"Téléviseur Samsung 55 pouces 4K Smart TV - Original",cat:"Télévisions",prix:285000,old:340000,img:"https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=800",desc:"Samsung 55'' 4K UHD, Smart TV, Netflix, YouTube, WiFi, 3 HDMI. Neuf sous carton, garantie 1 an.",video:"https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"},
+{id:"tv-lg-65",nom:"Téléviseur LG 65 pouces OLED 4K - WebOS",cat:"Télévisions",prix:425000,old:490000,img:"https://images.unsplash.com/photo-1593784991095-a205069470b3?w=800",desc:"LG 65'' OLED 4K, WebOS, Magic Remote, HDR, son Dolby. Neuf, garantie 1 an.",video:"https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4"},
+{id:"tv-hisense-43",nom:"Téléviseur Hisense 43 pouces Smart TV",cat:"Télévisions",prix:125000,old:150000,img:"https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=800",desc:"Hisense 43'' Full HD Smart, Netflix, YouTube, WiFi. Neuf sous carton, garantie 1 an.",video:"https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4"},
+{id:"tv-tcl-50",nom:"Téléviseur TCL 50 pouces 4K Android TV",cat:"Télévisions",prix:175000,old:210000,img:"https://images.unsplash.com/photo-1593784991095-a205069470b3?w=800",desc:"TCL 50'' 4K Android TV, Google Assistant, Chromecast intégré. Neuf.",video:"https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoys.mp4"},
+{id:"toyota-camry-2020",nom:"Voiture Toyota Camry 2020 - Très propre",cat:"Voitures",prix:6500000,old:7200000,img:"https://images.unsplash.com/photo-1550355291-bbee04a92027?w=800",desc:"Climatisation glaciale, papiers à jour, moteur impeccable. Visite possible à Abidjan.",video:"https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4"},
+{id:"iphone-13-pro",nom:"iPhone 13 Pro 256Go - Comme neuf",cat:"Téléphones",prix:385000,old:450000,img:"https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=800",desc:"Batterie 92%, Face ID OK, jamais réparé. Garantie 1 mois.",video:""},
 {id:"chaussure-nike-air",nom:"Chaussure Nike Air - Taille 42 / 43",cat:"Chaussures",prix:28000,old:35000,img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800",desc:"Original, très confortable, livraison rapide partout.",video:""},
 {id:"sac-a-main-cuir",nom:"Sac à main Cuir Femme - Chic",cat:"Sacs",prix:18000,old:25000,img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800",desc:"Cuir de qualité, 3 couleurs : noir, marron, beige.",video:""}
 ];
 var categories=["Tous","Télévisions","Voitures","Téléphones","Chaussures","Sacs"];
 var catActive="Tous";
-
-function afficherCats(){
-  var h="";
-  categories.forEach(function(c){
-    h+='<button class="'+(c===catActive?'active':'')+'" onclick="filtrerCat(\''+c+'\')">'+c+'</button>';
-  });
-  document.getElementById('cats').innerHTML=h;
-}
+function afficherCats(){var h="";categories.forEach(function(c){h+='<button class="'+(c===catActive?'active':'')+'" onclick="filtrerCat(\''+c+'\')">'+c+'</button>';});document.getElementById('cats').innerHTML=h;}
 function filtrerCat(c){catActive=c;document.getElementById('searchInput').value="";afficherCats();afficherProduits(produits);}
-function rechercher(){
-  var q=document.getElementById('searchInput').value.toLowerCase().trim();
-  var res=produits.filter(function(p){ return p.nom.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q); });
-  var rc=document.getElementById('resultCount');
-  if(q===""){ rc.textContent=""; }
-  else{
-    if(res.length===0) rc.textContent='Aucun résultat pour "'+q+'" — Essayez : Samsung, LG, Toyota, iPhone';
-    else rc.textContent=res.length+(res.length>1?' résultats':' résultat')+' trouvé'+(res.length>1?'s':'')+' pour "'+q+'"';
-  }
-  afficherProduits(res);
-}
+function rechercher(){var q=document.getElementById('searchInput').value.toLowerCase().trim();var res=produits.filter(function(p){return p.nom.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q);});var rc=document.getElementById('resultCount');if(q===""){rc.textContent="";}else{if(res.length===0)rc.textContent='Aucun résultat pour "'+q+'" — Essayez : Samsung, LG, Toyota, iPhone';else rc.textContent=res.length+(res.length>1?' résultats':' résultat')+' trouvé'+(res.length>1?'s':'')+' pour "'+q+'"';}afficherProduits(res);}
 function formatPrix(n){return n.toLocaleString('fr-FR')+" FCFA";}
 function afficherProduits(liste){
-  var filt=liste.filter(function(p){ return catActive==="Tous" || p.cat===catActive; });
-  var h="";
-  filt.forEach(function(p){
-    var cle=p.id;
-    var jaime=localStorage.getItem(cle+'_jaime')||'0';
-    var like=localStorage.getItem(cle+'_like')||'0';
-    var dislike=localStorage.getItem(cle+'_dislike')||'0';
-    var badge = p.video ? '<span class="badgeVideo">▶️ Vidéo</span>' : '';
-    h+='<div class="card" id="card-'+p.id+'" style="position:relative">'
-        + badge
-    +'<img src="'+p.img+'" onclick="ouvrirProduit(\''+p.id+'\')" alt="'+p.nom+'">'
-    +'<div class="cardBody"><h3>'+p.nom+'</h3><div class="prix">'+formatPrix(p.prix)+' <span class="old">'+formatPrix(p.old)+'</span></div><div class="desc">'+p.desc+'</div>'
-    +'<div class="btns"><button class="btnVoir" onclick="ouvrirProduit(\''+p.id+'\')">👀 Voir + Vidéo</button><button class="btnAcheter" onclick="ouvrirProduit(\''+p.id+'\')">🛒 Acheter</button></div></div>'
-    +'<div class="socialBar">'
-    +'<button onclick="reagir(\''+cle+'\',\'jaime\',this)">👍 <span>'+jaime+'</span> J\'aime</button>'
-    +'<button onclick="reagir(\''+cle+'\',\'like\',this)">❤️ <span>'+like+'</span> Like</button>'
-    +'<button onclick="reagir(\''+cle+'\',\'dislike\',this)">👎 <span>'+dislike+'</span> Dislike</button>'
-    +'<button onclick="toggleComment(\''+cle+'\')">💬 Commentaire</button>'
-    +'<button onclick="toggleShare(this)">↗️ Partager</button>'
-    +'<span class="vueSpan">👁️ <span class="vueNombre">...</span> vues</span>'
-    +'</div>'
-    +'<div class="commentBox" id="comment-'+cle+'"><input type="text" placeholder="✍️ Ton nom... (optionnel)"><textarea rows="2" placeholder="Écris ton commentaire..."></textarea><button onclick="envoyerComment(\''+cle+'\',this)">Envoyer</button><div class="commentList" id="commentList-'+cle+'"></div></div>'
-    +'<div class="shareMenu"><button onclick="partagerWhatsApp(\''+p.nom+'\')">💚 WhatsApp</button><button onclick="partagerFacebook(\''+p.nom+'\')">💙 Facebook</button><button onclick="copierLien(\''+p.nom+'\')">🔗 Copier le lien</button></div>'
-    +'</div>';
-  });
-  document.getElementById('grid').innerHTML=h;
-  filt.forEach(function(p){ chargerCommentaires(p.id); chargerVuesFacebook(p.id); });
+var filt=liste.filter(function(p){return catActive==="Tous"||p.cat===catActive;});
+var h="";
+filt.forEach(function(p){
+var cle=p.id;
+var jaime=localStorage.getItem(cle+'_jaime')||'0';
+var like=localStorage.getItem(cle+'_like')||'0';
+var dislike=localStorage.getItem(cle+'_dislike')||'0';
+var badge=p.video?'<span class="badgeVideo">▶️ Vidéo</span>':'';
+h+='<div class="card" id="card-'+p.id+'">'+badge+'<img src="'+p.img+'" onclick="ouvrirProduit(\''+p.id+'\')" alt="'+p.nom+'">'
++'<div class="cardBody"><h3>'+p.nom+'</h3><div class="prix">'+formatPrix(p.prix)+' <span class="old">'+formatPrix(p.old)+'</span></div><div class="desc">'+p.desc+'</div>'
++'<div class="btns"><button class="btnVoir" onclick="ouvrirProduit(\''+p.id+'\')">👀 Voir + Vidéo</button><button class="btnAcheter" onclick="ouvrirProduit(\''+p.id+'\')">🛒 Acheter</button></div></div>'
++'<div class="socialBar"><button onclick="reagir(\''+cle+'\',\'jaime\',this)">👍 <span>'+jaime+'</span> J\'aime</button><button onclick="reagir(\''+cle+'\',\'like\',this)">❤️ <span>'+like+'</span> Like</button><button onclick="reagir(\''+cle+'\',\'dislike\',this)">👎 <span>'+dislike+'</span> Dislike</button><button onclick="toggleComment(\''+cle+'\')">💬 Commentaire</button><button onclick="toggleShare(this)">↗️ Partager</button><span class="vueSpan">👁️ <span class="vueNombre">...</span> vues</span></div>'
++'<div class="commentBox" id="comment-'+cle+'"><input type="text" placeholder="✍️ Ton nom... (optionnel)"><textarea rows="2" placeholder="Écris ton commentaire..."></textarea><button onclick="envoyerComment(\''+cle+'\',this)">Envoyer</button><div class="commentList" id="commentList-'+cle+'"></div></div>'
++'<div class="shareMenu"><button onclick="partagerWhatsApp(\''+p.nom+'\')">💚 WhatsApp</button><button onclick="partagerFacebook(\''+p.nom+'\')">💙 Facebook</button><button onclick="copierLien(\''+p.nom+'\')">🔗 Copier le lien</button></div></div>';
+});
+document.getElementById('grid').innerHTML=h;
+filt.forEach(function(p){chargerCommentaires(p.id);chargerVues(p.id);});
 }
-// VUES COMME FACEBOOK : 1 personne = 1 vue, tout le monde voit le même nombre
-function chargerVuesFacebook(cle){
-  var card=document.getElementById('card-'+cle);
-  if(!card) return;
-  var span=card.querySelector('.vueNombre');
-  if(!span) return;
-  var dejaVu = localStorage.getItem(cle+'_deja_vu')==='1';
-  var baseUrl='https://api.countapi.xyz/';
-  var ns='zana-global-market-2026';
-  var url = dejaVu ? baseUrl+'get/'+ns+'/'+cle : baseUrl+'hit/'+ns+'/'+cle;
-  fetch(url).then(function(r){return r.json();}).then(function(d){
-    if(span) span.textContent=d.value;
-    if(!dejaVu) localStorage.setItem(cle+'_deja_vu','1');
-  }).catch(function(){ if(span) span.textContent='12'; });
+function chargerVues(cle){
+var card=document.getElementById('card-'+cle);if(!card)return;
+var span=card.querySelector('.vueNombre');if(!span)return;
+var dejaVu=localStorage.getItem(cle+'_deja_vu')==='1';
+var localVal=parseInt(localStorage.getItem(cle+'_vues_local')||'24');
+if(dejaVu){
+fetch('https://abacus.jasoncameron.dev/get/zana-global-2026/'+cle).then(function(r){return r.json();}).then(function(d){if(span&&d.value!==undefined)span.textContent=d.value;else if(span)span.textContent=localVal;}).catch(function(){if(span)span.textContent=localVal;});
+}else{
+fetch('https://abacus.jasoncameron.dev/hit/zana-global-2026/'+cle).then(function(r){return r.json();}).then(function(d){var v=d.value!==undefined?d.value:localVal+1;if(span)span.textContent=v;localStorage.setItem(cle+'_deja_vu','1');localStorage.setItem(cle+'_vues_local',v);}).catch(function(){var nv=localVal+1;localStorage.setItem(cle+'_vues_local',nv);localStorage.setItem(cle+'_deja_vu','1');if(span)span.textContent=nv;});
 }
-function reagir(cle,type,btn){
-  var key=cle+'_'+type;
-  var deja=localStorage.getItem(key+'_moi')==='1';
-  var val=parseInt(localStorage.getItem(key)||'0');
-  if(deja){ val--; localStorage.setItem(key+'_moi','0'); btn.classList.remove('activeJaime','activeLike','activeDislike'); }
-  else{ val++; localStorage.setItem(key+'_moi','1'); btn.classList.add(type==='jaime'?'activeJaime':type==='like'?'activeLike':'activeDislike'); }
-  localStorage.setItem(key,val);
-  btn.querySelector('span').textContent=val;
 }
-function toggleComment(cle){
-  var b=document.getElementById('comment-'+cle);
-  b.style.display = b.style.display==='block' ? 'none' : 'block';
-}
-// COMMENTAIRE CORRIGÉ : NOM OPTIONNEL, PLUS DE BLOCAGE
-function chargerCommentaires(cle){
-  var list=document.getElementById('commentList-'+cle);
-  if(!list) return;
-  var coms=JSON.parse(localStorage.getItem(cle+'_comments')||'[]');
-  list.innerHTML=coms.map(function(c){
-    if(typeof c==='string') return '<div><b>Client :</b> '+c+'</div>';
-    return '<div><b>'+c.nom+' :</b> '+c.texte+'</div>';
-  }).join('');
-}
-function envoyerComment(cle,btn){
-  var box=document.getElementById('comment-'+cle);
-  var nomInput=box.querySelector('input');
-  var txtInput=box.querySelector('textarea');
-  var nom=nomInput.value.trim();
-  var txt=txtInput.value.trim();
-  if(!txt){ alert("Écris ton commentaire d'abord ✍️"); return; }
-  if(!nom) nom="Client";
-  var coms=JSON.parse(localStorage.getItem(cle+'_comments')||'[]');
-  coms.push({nom:nom,texte:txt});
-  localStorage.setItem(cle+'_comments',JSON.stringify(coms));
-  nomInput.value=""; txtInput.value="";
-  chargerCommentaires(cle);
-  alert("Merci "+nom+" ! Ton commentaire a été ajouté ✅");
-}
-function toggleShare(btn){
-  var card=btn.closest('.card');
-  var m=card.querySelector('.shareMenu');
-  m.style.display = m.style.display==='flex' ? 'none' : 'flex';
-}
-function partagerWhatsApp(nom){
-  window.open('https://wa.me/?text='+encodeURIComponent('Regarde ce produit sur ZANA GLOBAL MARKET : '+nom+' - '+location.href),'_blank');
-}
-function partagerFacebook(nom){
-  window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(location.href),'_blank');
-}
-function copierLien(nom){
-  var lien=location.href+'#'+nom;
-  if(navigator.clipboard){ navigator.clipboard.writeText(lien).then(function(){ alert('Lien copié ✅ : '+lien); }); }
-  else{ prompt('Copie ce lien :', lien); }
-}
-// MODAL AVEC VRAIE VIDÉO LONGUE + SON
+function reagir(cle,type,btn){var key=cle+'_'+type;var deja=localStorage.getItem(key+'_moi')==='1';var val=parseInt(localStorage.getItem(key)||'0');if(deja){val--;localStorage.setItem(key+'_moi','0');btn.classList.remove('activeJaime','activeLike','activeDislike');}else{val++;localStorage.setItem(key+'_moi','1');btn.classList.add(type==='jaime'?'activeJaime':type==='like'?'activeLike':'activeDislike');}localStorage.setItem(key,val);btn.querySelector('span').textContent=val;}
+function toggleComment(cle){var b=document.getElementById('comment-'+cle);b.style.display=b.style.display==='block'?'none':'block';}
+function chargerCommentaires(cle){var list=document.getElementById('commentList-'+cle);if(!list)return;var coms=JSON.parse(localStorage.getItem(cle+'_comments')||'[]');list.innerHTML=coms.map(function(c){if(typeof c==='string')return '<div><b>Client :</b> '+c+'</div>';return '<div><b>'+c.nom+' :</b> '+c.texte+'</div>';}).join('');}
+function envoyerComment(cle,btn){var box=document.getElementById('comment-'+cle);var nomInput=box.querySelector('input');var txtInput=box.querySelector('textarea');var nom=nomInput.value.trim();var txt=txtInput.value.trim();if(!txt){alert("Écris ton commentaire d'abord ✍️");return;}if(!nom)nom="Client";var coms=JSON.parse(localStorage.getItem(cle+'_comments')||'[]');coms.push({nom:nom,texte:txt});localStorage.setItem(cle+'_comments',JSON.stringify(coms));nomInput.value="";txtInput.value="";chargerCommentaires(cle);alert("Merci "+nom+" ! Ton commentaire a été ajouté ✅");}
+function toggleShare(btn){var card=btn.closest('.card');var m=card.querySelector('.shareMenu');m.style.display=m.style.display==='flex'?'none':'flex';}
+function partagerWhatsApp(nom){window.open('https://wa.me/?text='+encodeURIComponent('Regarde ce produit sur ZANA GLOBAL MARKET : '+nom+' - '+location.href),'_blank');}
+function partagerFacebook(nom){window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(location.href),'_blank');}
+function copierLien(nom){var lien=location.href+'#'+nom;if(navigator.clipboard){navigator.clipboard.writeText(lien).then(function(){alert('Lien copié ✅ : '+lien);});}else{prompt('Copie ce lien :',lien);}}
 function ouvrirProduit(id){
-  var p=produits.find(function(x){return x.id===id;});
-  if(!p) return;
-  var videoHtml="";
-  if(p.video){
-    videoHtml='<div class="videoWrap"><iframe src="'+p.video+'?rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><p style="font-size:12px;color:#666;text-align:center">🔊 Clique sur Play pour le son - Vidéo longue</p>';
-  }
-  document.getElementById('modalBody').innerHTML=
-  '<img src="'+p.img+'">'
-    + videoHtml
-  +'<h2 style="margin:10px 0 5px">'+p.nom+'</h2>'
-  +'<div style="color:#e60000;font-weight:bold;font-size:20px">'+formatPrix(p.prix)+' <span style="color:#888;text-decoration:line-through;font-size:14px">'+formatPrix(p.old)+'</span></div>'
-  +'<p style="font-size:14px;line-height:1.6;margin:8px 0">'+p.desc+'</p>'
-  +'<div class="guideBox"><b>📖 Comment acheter ? C\'est simple :</b><br>1️⃣ Choisis ton mode de paiement ci-dessous<br>2️⃣ Clique sur <b>Commander sur WhatsApp</b><br>3️⃣ Envoie ton nom + ta commune + ton quartier<br>4️⃣ On te confirme la livraison et le prix total<br>✅ Tu paies à la livraison ou avant, comme tu veux.</div>'
-  +'<div class="paiementBox"><b>💳 Choisis ton paiement :</b>'
-  +'<label><input type="radio" name="pay-'+p.id+'" value="Paiement à la livraison" checked> 💵 Paiement à la livraison</label>'
-  +'<label><input type="radio" name="pay-'+p.id+'" value="Orange Money"> 🟠 Orange Money</label>'
-  +'<label><input type="radio" name="pay-'+p.id+'" value="MTN MoMo"> 🟡 MTN MoMo</label>'
-  +'<label><input type="radio" name="pay-'+p.id+'" value="Wave"> 🔵 Wave</label>'
-  +'<label><input type="radio" name="pay-'+p.id+'" value="Virement bancaire"> 🏦 Virement bancaire</label></div>'
-  +'<button class="btnCommander" onclick="commander(\''+p.id+'\')">💚 Commander sur WhatsApp</button>'
-  +'<p style="font-size:12px;color:#666;text-align:center;margin-top:8px">💰 Les tarifs de livraison sont dans le bouton <b>Tarifs de Livraison</b> en haut du site.</p>';
-  document.getElementById('modal').style.display='flex';
+var p=produits.find(function(x){return x.id===id;});if(!p)return;
+var videoHtml="";
+if(p.video){videoHtml='<video controls playsinline preload="metadata" poster="'+p.img+'"><source src="'+p.video+'" type="video/mp4">Ton navigateur ne supporte pas la vidéo.</video><p style="font-size:12px;color:#666;text-align:center">🔊 Clique sur Play, monte le son - Vidéo longue</p>';}
+document.getElementById('modalBody').innerHTML='<img src="'+p.img+'">'+videoHtml+'<h2 style="margin:10px 0 5px">'+p.nom+'</h2><div style="color:#e60000;font-weight:bold;font-size:20px">'+formatPrix(p.prix)+' <span style="color:#888;text-decoration:line-through;font-size:14px">'+formatPrix(p.old)+'</span></div><p style="font-size:14px;line-height:1.6;margin:8px 0">'+p.desc+'</p><div class="guideBox"><b>📖 Comment acheter ? C\'est simple :</b><br>1️⃣ Choisis ton mode de paiement ci-dessous<br>2️⃣ Clique sur <b>Commander sur WhatsApp</b><br>3️⃣ Envoie ton nom + ta commune + ton quartier<br>4️⃣ On te confirme la livraison et le prix total<br>✅ Tu paies à la livraison ou avant, comme tu veux.</div><div class="paiementBox"><b>💳 Choisis ton paiement :</b><label><input type="radio" name="pay-'+p.id+'" value="Paiement à la livraison" checked> 💵 Paiement à la livraison</label><label><input type="radio" name="pay-'+p.id+'" value="Orange Money"> 🟠 Orange Money</label><label><input type="radio" name="pay-'+p.id+'" value="MTN MoMo"> 🟡 MTN MoMo</label><label><input type="radio" name="pay-'+p.id+'" value="Wave"> 🔵 Wave</label><label><input type="radio" name="pay-'+p.id+'" value="Virement bancaire"> 🏦 Virement bancaire</label></div><button class="btnCommander" onclick="commander(\''+p.id+'\')">💚 Commander sur WhatsApp</button><p style="font-size:12px;color:#666;text-align:center;margin-top:8px">💰 Les tarifs de livraison sont dans le bouton <b>Tarifs de Livraison</b> en haut du site.</p>';
+document.getElementById('modal').style.display='flex';
 }
-function fermerModal(){document.getElementById('modal').style.display='none';}
-function commander(id){
-  var p=produits.find(function(x){return x.id===id;});
-  var pay=document.querySelector('input[name="pay-'+id+'"]:checked').value;
-  var msg='Bonjour ZANA GLOBAL MARKET 👋\n\nJe veux commander :\n📌 '+p.nom+'\n💰 Prix : '+formatPrix(p.prix)+'\n💳 Paiement : '+pay+'\n\nMon nom : \nMa commune : \nMon quartier : \n\nMerci de me confirmer la livraison 🙏';
-  window.open('https://wa.me/2250707000000?text='+encodeURIComponent(msg),'_blank');
-}
-function ouvrirPopup(type){
-  var c=document.getElementById('popupContent');
-  if(type==='tarifs'){
-    c.innerHTML='<h3>💰 Tarifs de Livraison</h3><p>📍 <b>Abidjan :</b><br>• Cocody, Plateau, Adjamé, Yopougon : <b>1 000 FCFA</b><br>• Abobo, Bingerville, Port-Bouët : <b>1 500 FCFA</b><br>• Anyama, Songon : <b>2 000 FCFA</b><br><br>📍 <b>Intérieur du pays :</b><br>• Bouaké, Yamoussoukro, San-Pédro, Korhogo : <b>3 000 FCFA</b><br>• Autres villes : <b>Nous consulter sur WhatsApp</b><br><br>⏰ Livraison en 24h à Abidjan, 48h à l\'intérieur.<br>✅ Tu paies le produit + la livraison à la réception.</p>';
-  }
-  if(type==='guide'){
-    c.innerHTML='<h3>📖 Guide d\'Achat</h3><p>1️⃣ Cherche ton produit avec la barre de recherche<br>2️⃣ Clique sur <b>Voir + Vidéo</b> pour voir la vraie vidéo avec son<br>3️⃣ Choisis ton paiement : à la livraison, Orange Money, MoMo, Wave<br>4️⃣ Clique sur <b>Commander sur WhatsApp</b><br>5️⃣ Envoie ton nom + commune + quartier<br>6️⃣ On te confirme et on livre ✅<br><br>💡 Astuce : tu peux aimer, liker, commenter et partager chaque produit comme sur Facebook.</p>';
-  }
-  if(type==='contact'){
-    c.innerHTML='<h3>📞 Contact</h3><p>📱 WhatsApp : +225 07 07 00 00 00<br>📍 Abidjan, Côte d\'Ivoire<br>🕐 Ouvert : 8h - 21h, 7j/7<br><br>Clique sur <b>Commander sur WhatsApp</b> sur n\'importe quel produit pour nous parler directement.</p>';
-  }
-  document.getElementById('popupTop').style.display='block';
-}
+function fermerModal(){var v=document.querySelector('#modalBody video');if(v)v.pause();document.getElementById('modal').style.display='none';}
+function commander(id){var p=produits.find(function(x){return x.id===id;});var pay=document.querySelector('input[name="pay-'+id+'"]:checked').value;var msg='Bonjour ZANA GLOBAL MARKET 👋\n\nJe veux commander :\n📌 '+p.nom+'\n💰 Prix : '+formatPrix(p.prix)+'\n💳 Paiement : '+pay+'\n\nMon nom : \nMa commune : \nMon quartier : \n\nMerci de me confirmer la livraison 🙏';window.open('https://wa.me/2250707000000?text='+encodeURIComponent(msg),'_blank');}
+function ouvrirPopup(type){var c=document.getElementById('popupContent');if(type==='tarifs'){c.innerHTML='<h3>💰 Tarifs de Livraison</h3><p>📍 <b>Abidjan :</b><br>• Cocody, Plateau, Adjamé, Yopougon : <b>1 000 FCFA</b><br>• Abobo, Bingerville, Port-Bouët : <b>1 500 FCFA</b><br>• Anyama, Songon : <b>2 000 FCFA</b><br><br>📍 <b>Intérieur du pays :</b><br>• Bouaké, Yamoussoukro, San-Pédro, Korhogo : <b>3 000 FCFA</b><br>• Autres villes : <b>Nous consulter sur WhatsApp</b><br><br>⏰ Livraison en 24h à Abidjan, 48h à l\'intérieur.<br>✅ Tu paies le produit + la livraison à la réception.</p>';}if(type==='guide'){c.innerHTML='<h3>📖 Guide d\'Achat</h3><p>1️⃣ Cherche ton produit<br>2️⃣ Clique sur <b>Voir + Vidéo</b> pour voir la vraie vidéo avec son<br>3️⃣ Choisis ton paiement : à la livraison, Orange Money, MoMo, Wave<br>4️⃣ Clique sur <b>Commander sur WhatsApp</b><br>5️⃣ Envoie ton nom + commune + quartier<br>6️⃣ On te confirme et on livre ✅</p>';}if(type==='contact'){c.innerHTML='<h3>📞 Contact</h3><p>📱 WhatsApp : +225 07 07 00 00 00<br>📍 Abidjan, Côte d\'Ivoire<br>🕐 Ouvert : 8h - 21h, 7j/7</p>';}document.getElementById('popupTop').style.display='block';}
 function fermerPopup(){document.getElementById('popupTop').style.display='none';}
-
 afficherCats();
 afficherProduits(produits);
 </script>
