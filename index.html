@@ -199,6 +199,7 @@ let cart=[];
 let reactions={}; try{reactions=JSON.parse(localStorage.getItem("zana_react")||"{}")}catch(e){reactions={}}
 let comments={}; try{comments=JSON.parse(localStorage.getItem("zana_comments")||"{}")}catch(e){comments={}}
 let currentShare = "";
+let isPatron = false; try{ isPatron = new URLSearchParams(location.search).get("chef") === "ZANA2026"; }catch(e){ isPatron = false; }
 function closeWelcome(){ document.getElementById("welcome").style.display="none"; }
 window.addEventListener("load", function(){ document.getElementById("welcome").style.display="flex"; });
 document.getElementById("welcome").style.display="flex";
@@ -234,9 +235,9 @@ function doShare(type){
 function doReact(id,type){ let r=getReact(id); if(type=="like"){ if(r.my=="like"){r.like--;r.my="";} else { if(r.my=="dislike") r.dislike--; r.like++; r.my="like"; } } if(type=="dislike"){ if(r.my=="dislike"){r.dislike--;r.my="";} else { if(r.my=="like") r.like--; r.dislike++; r.my="dislike"; } } if(type=="heart"){ if(r.my=="heart"){r.heart--;r.my="";} else { r.heart++; r.my="heart"; } } saveReact(); render(); }
 function toggleComm(id){ let el=document.getElementById("comm-"+id); if(el) el.style.display=el.style.display=="none"?"block":"none"; }
 function addComment(id){ let inp=document.getElementById("cmt-in-"+id); let txt=(inp.value||"").trim(); if(!txt){toast("Écris ton commentaire");return;} if(!comments[id]) comments[id]=[]; comments[id].push({name:"Client",text:txt,replies:[]}); saveComments(); inp.value=""; render(); toast("💬 Commentaire ajouté"); }
-function addReply(pid,ci){ let inp=document.getElementById("rep-in-"+pid+"-"+ci); let txt=(inp.value||"").trim(); if(!txt) return; comments[pid][ci].replies.push({name:"Client",text:txt}); saveComments(); render(); }
-function delComment(pid,ci){ if(!confirm("Supprimer ce commentaire ?"))return; comments[pid].splice(ci,1); saveComments(); render(); }
-function commHTML(p){ let list=comments[p.id]||[]; let h=""; list.forEach((c,ci)=>{ h+=`<div class="cmt"><b>💬 ${c.name} :</b> ${c.text} <button onclick="delComment(${p.id},${ci})" style="background:#e11d48">🗑️</button><div style="margin-top:4px"><input id="rep-in-${p.id}-${ci}" placeholder="↩️ Répondre..."><button onclick="addReply(${p.id},${ci})">↩️ Répondre</button></div>`; (c.replies||[]).forEach(r=>{ h+=`<div class="cmt rep">↩️ <b>${r.name} :</b> ${r.text}</div>`; }); h+=`</div>`; }); return `<div class="comm" id="comm-${p.id}" style="display:none"><input id="cmt-in-${p.id}" placeholder="💬 Écris ton commentaire..."><button onclick="addComment(${p.id})">💬 Publier</button>${h||"<p style='font-size:12px;color:#888'>Aucun commentaire. Sois le premier.</p>"}</div>`; }
+function addReply(pid,ci){ if(!isPatron){ alert("Seul le Patron peut repondre."); return; } let inp=document.getElementById("rep-in-"+pid+"-"+ci); let txt=(inp.value||"").trim(); if(!txt) return; comments[pid][ci].replies.push({name:"Patron",text:txt}); saveComments(); render(); }
+function delComment(pid,ci){ if(!isPatron){ alert("Seul le Patron peut supprimer."); return; } if(!confirm("Supprimer ce commentaire ?"))return; comments[pid].splice(ci,1); saveComments(); render(); }
+function commHTML(p){ let list=comments[p.id]||[]; let h=""; list.forEach((c,ci)=>{ h+=`<div class="cmt"><b>💬 ${c.name} :</b> ${c.text} ${isPatron ? `<button onclick="delComment(${p.id},${ci})" style="background:#e11d48">🗑️</button>` : ``}${isPatron ? `<div style="margin-top:4px"><input id="rep-in-${p.id}-${ci}" placeholder="↩️ Répondre..."><button onclick="addReply(${p.id},${ci})">↩️ Répondre</button></div>` : ``}`; (c.replies||[]).forEach(r=>{ h+=`<div class="cmt rep">↩️ <b>${r.name} :</b> ${r.text}</div>`; }); h+=`</div>`; }); return `<div class="comm" id="comm-${p.id}" style="display:none"><input id="cmt-in-${p.id}" placeholder="💬 Écris ton commentaire..."><button onclick="addComment(${p.id})">💬 Publier</button>${h||"<p style='font-size:12px;color:#888'>Aucun commentaire. Sois le premier.</p>"}</div>`; }
 async function chargerProduits(){
 try{
 let {data,error}=await supabaseClient.from("produits").select("*").order("id",{ascending:false});
@@ -323,6 +324,6 @@ let cfEl=document.getElementById("convFrom"), ctEl=document.getElementById("conv
 MONNAIES.forEach(m=>{ cfEl.innerHTML+='<option value="'+m[0]+'">'+m[1]+'</option>'; ctEl.innerHTML+='<option value="'+m[0]+'">'+m[1]+'</option>'; });
 cfEl.value="USD"; ctEl.value="XOF";
 async function convertir(){ let a=parseFloat(document.getElementById("convAmt").value||0); let from=cfEl.value, to=ctEl.value; let box=document.getElementById("convRes"); if(!a){ box.style.display="block"; box.textContent="⚠️ Mets un nombre, Boss"; return; } box.style.display="block"; box.textContent="⏳ Conversion en cours..."; try{ let r=await fetch("https://api.exchangerate-api.com/v4/latest/"+from); let d=await r.json(); let res=a*d.rates[to]; box.innerHTML = a.toLocaleString()+" "+from+" = <br><span style='font-size:28px;color:#1877f2'>"+res.toLocaleString(undefined,{maximumFractionDigits:2})+" "+to+"</span><br><span style='font-size:13px;color:#666'>Taux réel du jour • 195 Pays</span>"; }catch(e){ box.textContent="❌ Pas de connexion, réessaie."; } }
-if(location.hash=="#patron"){setTimeout(()=>{let c=prompt("Mot de passe Chef ?");if(c=="ZANA2026"){document.getElementById("adminPanel").style.display="block";}else if(c){alert("Mot de passe incorrect");}},500);}
+if(location.hash=="#patron"){setTimeout(()=>{let c=prompt("Mot de passe Chef ?");if(c=="TON_CODE_SECRET"){document.getElementById("adminPanel").style.display="block";}else if(c){alert("Mot de passe incorrect");}},500);}
 chargerProduits();
 </script></body></html>
