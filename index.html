@@ -13,11 +13,9 @@ nav button,nav a{border:1px solid #0b2a4a;background:#fff;color:#0b2a4a;padding:
 nav button.active{background:#0b2a4a;color:#fff}
 .wrap{max-width:1100px;margin:auto;padding:14px}
 .hero{background:linear-gradient(135deg,#0b2a4a,#ff7a00);color:#fff;border-radius:16px;padding:22px;text-align:center}
-.hero h2{margin:0;font-size:26px}.hero p{opacity:.95}
 .guide{background:#fff;border-left:6px solid #25D366;border-radius:12px;padding:14px;margin:14px 0;box-shadow:0 2px 8px rgba(0,0,0,.06);line-height:1.6}
-.guide b{color:#0b2a4a}
 .search{background:#fff;border-radius:14px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
-.search h3{margin:0 0 10px}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:160px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:160px}
 input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;font-size:15px}
 .btn{background:#ff7a00;color:#fff;border:none;padding:12px 16px;border-radius:10px;font-weight:bold;cursor:pointer;width:100%}
 .btn2{background:#0b2a4a;color:#fff;border:none;padding:10px 14px;border-radius:10px;font-weight:bold;cursor:pointer}
@@ -27,32 +25,27 @@ input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radiu
 .card .p{padding:12px}.price{color:#ff7a00;font-weight:bold;font-size:18px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:14px}
 .badge{display:inline-block;background:#eef6ff;color:#0b2a4a;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:bold;margin:2px 2px 0 0}
-.paybtn{border:1px solid #ddd;background:#fff;padding:10px;border-radius:10px;cursor:pointer;font-weight:bold;flex:1;min-width:120px}
-.paybtn.active{background:#0b2a4a;color:#fff}
+.paybtn{border:1px solid #ddd;padding:12px;border-radius:10px;cursor:pointer;font-weight:bold;flex:1;min-width:130px;color:#fff}
 table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}th,td{padding:10px;border-bottom:1px solid #eee;text-align:left;font-size:14px}th{background:#0b2a4a;color:#fff}
 #welcome{position:fixed;inset:0;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;z-index:999;padding:16px}
 #welcome .box{background:#fff;border-radius:18px;max-width:520px;width:100%;padding:22px;text-align:center}
-#payInfo{background:#fff8ec;border:1px solid #ffd9a0;border-radius:12px;padding:14px;line-height:1.6}
-footer{background:#0b2a4a;color:#fff;text-align:center;padding:18px;margin-top:20px;border-radius:14px 14px 0 0}
+.payCard{background:#fff8ec;border:1px solid #ffd9a0;border-radius:12px;padding:14px;line-height:1.6;display:none;margin-top:10px}
+footer{background:#0b2a4a;color:#fff;text-align:center;padding:18px;margin-top:20px}
 .small{font-size:13px;color:#555}
 </style>
 </head>
 <body>
 
-<!-- ✅ BIENVENUE A CHAQUE OUVERTURE, POUR TOUJOURS -->
-<div id="welcome">
-  <div class="box">
-    <div style="font-size:48px">🛍️🌍</div>
-    <h2 style="margin:6px 0">BIENVENUE SUR<br>ZANA GLOBAL MARKET !</h2>
-    <p>Le marché mondial, chez toi.<br>195 pays • Toutes catégories • Toutes monnaies</p>
-    <p style="background:#eafff0;padding:10px;border-radius:10px">✅ Produits vérifiés<br>✅ Paiement sécurisé Wave / Orange / PI-SPI / Virement<br>✅ Livraison partout</p>
-    <button class="btn" onclick="closeWelcome()">Entrer sur le site ✕</button>
-    <p class="small">ZANA GLOBAL MARKET - Le Boss, c'est toi.</p>
-  </div>
-</div>
+<!-- BIENVENUE A CHAQUE OUVERTURE, POUR TOUJOURS - PAS DE localStorage -->
+<div id="welcome"><div class="box">
+<div style="font-size:48px">🛍️🌍</div>
+<h2>BIENVENUE SUR<br>ZANA GLOBAL MARKET !</h2>
+<p>Le marché mondial, chez toi.<br>195 pays • Toutes catégories • Toutes monnaies</p>
+<p style="background:#eafff0;padding:10px;border-radius:10px">✅ Produits vérifiés<br>✅ Paiement sécurisé Wave / Orange / PI-SPI / Virement<br>✅ Livraison partout</p>
+<button class="btn" onclick="closeWelcome()">Entrer sur le site ✕</button>
+</div></div>
 
 <header><h1>🛍️ ZANA GLOBAL MARKET 🌍</h1><p>Le marché mondial • 195 pays • Toutes catégories • Toutes monnaies</p></header>
-
 <nav>
 <button class="active" onclick="showView('home',this)">🏠 Accueil</button>
 <button onclick="showView('shop',this)">🛒 Boutique</button>
@@ -61,152 +54,130 @@ footer{background:#0b2a4a;color:#fff;text-align:center;padding:18px;margin-top:2
 </nav>
 
 <div class="wrap" id="view-home">
-  <div class="hero"><h2>Bienvenue, Boss ! 👑</h2><p>Achète partout dans le monde, paie comme chez toi.<br>Wave • Orange Money • PI-SPI • Virement Bancaire</p></div>
+<div class="hero"><h2>Bienvenue, Boss ! 👑</h2><p>Achète partout dans le monde, paie comme chez toi.<br>Wave • Orange Money • PI-SPI • Virement Bancaire</p></div>
 
-  <!-- ✅ MESSAGE GUIDE PRECIS + 03 CONTACTS DONT INSTAGRAM MEME MOOV -->
-  <div class="guide">
-    <b>👋 Comment ça marche, Boss ? C'est très simple :</b><br>
-    1️⃣ Choisis ton pays, ta catégorie, ta monnaie ci-dessous<br>
-    2️⃣ Choisis ton produit, clique dessus<br>
-    3️⃣ Choisis ton mode de paiement, tu arrives DIRECT sur WhatsApp Chef<br><br>
-    <b>📞 Nos 03 contacts, Boss :</b><br>
-    📱 WhatsApp Chef : <a href="https://wa.me/2250707070707">07 07 07 07 07</a><br>
-    📱 WhatsApp 2 : <a href="https://wa.me/2250101010101">01 01 01 01 01</a><br>
-    📸 Instagram : <a href="https://instagram.com/zana.global.market" target="_blank">@zana.global.market</a> - Même Moov, même Boss, même qualité ✅<br>
-    <span class="small">On répond vite, Boss, 7j/7.</span>
-  </div>
-
-  <!-- ✅ RECHERCHE : PAYS + CATEGORIE + MONNAIE -->
-  <div class="search">
-    <h3>🔍 Rechercher votre pays, votre catégorie, votre monnaie</h3>
-    <div class="row">
-      <input id="q" placeholder="🔍 Rechercher un produit... Ex: iPhone, Riz, Robe" oninput="render()">
-      <select id="fPays" onchange="render()"><option value="">🌍 Tous les pays (195)</option></select>
-      <select id="fCat" onchange="render()"><option value="">📦 Toutes les catégories</option></select>
-      <select id="fMonnaie" onchange="render()"><option value="FCFA">💰 Monnaie : FCFA</option></select>
-    </div>
-    <p class="small" id="count"></p>
-  </div>
-
-  <!-- ✅ TARIFS ET MODE DE PAIEMENT - TOUT EN UN -->
-  <div style="margin-top:14px">
-    <button class="btn" id="btnTarifs" onclick="toggleTarifs()" style="background:#0b2a4a">💰 Tarifs et Mode de Paiement - Cliquez ici ▼</button>
-    <div id="tarifsBox" style="display:none;margin-top:10px">
-      <!-- 1. TABLEAU TARIFS EN HAUT -->
-      <h3>💰 Tarifs</h3>
-      <table>
-        <tr><th>Service</th><th>Tarif</th><th>Détails</th></tr>
-        <tr><td>📦 Publication produit</td><td><b>Gratuit</b></td><td>Pour vendeurs vérifiés</td></tr>
-        <tr><td>🛒 Commission vente</td><td><b>5%</b></td><td>Sur chaque vente réussie</td></tr>
-        <tr><td>🚚 Livraison locale (Abidjan)</td><td><b>1 000 - 2 500 FCFA</b></td><td>24h - 48h</td></tr>
-        <tr><td>🌍 Livraison internationale</td><td><b>Selon pays / poids</b></td><td>Demande sur WhatsApp Chef</td></tr>
-        <tr><td>⭐ Produit en Vedette</td><td><b>2 000 FCFA / 7 jours</b></td><td>En haut de la Boutique</td></tr>
-      </table>
-      <hr>
-      <!-- 2. MODE DE PAIEMENT EN BAS, DANS LE MEME ONGLEt -->
-      <h3>💰 Mode de Paiement - Choisis et paie</h3>
-      <p class="small">Clique sur ton mode de paiement, l'info s'ouvre JUSTE en dessous, tu lis, tu paies. Pas de saut en bas.</p>
-      <div class="row" style="margin-bottom:10px">
-        <button class="paybtn" onclick="showPay('wave')">🌊 Wave</button>
-        <button class="paybtn" onclick="showPay('orange')">🍊 Orange Money</button>
-        <button class="paybtn" onclick="showPay('pispi')">🟣 PI-SPI Alias</button>
-        <button class="paybtn" onclick="showPay('virement')">🏦 Virement Bancaire</button>
-      </div>
-      <!-- ✅ INFO JUSTE SOUS LES BOUTONS, PAS EN BAS -->
-      <div id="payInfo" style="display:none"></div>
-      <button class="btn2" onclick="toggleTarifs()" style="margin-top:12px;width:100%">✕ Fermer Tarifs et Mode de Paiement</button>
-    </div>
-  </div>
-
-  <div id="grid" class="grid"></div>
+<div class="guide">
+<b>👋 Comment ça marche, Boss ? C'est très simple :</b><br>
+1️⃣ Choisis ton pays, ta catégorie, ta monnaie ci-dessous<br>
+2️⃣ Choisis ton produit, clique dessus<br>
+3️⃣ Choisis ton mode de paiement, tu arrives DIRECT sur WhatsApp Chef<br><br>
+<b>📞 Nos 03 contacts, Boss :</b><br>
+📱 WhatsApp Chef : <a href="https://wa.me/2250707070707">07 07 07 07 07</a><br>
+📱 WhatsApp 2 : <a href="https://wa.me/2250101010101">01 01 01 01 01</a><br>
+📸 Instagram : <a href="https://instagram.com/zana.global.market" target="_blank">@zana.global.market</a> - Même Moov, même Boss, même qualité ✅<br>
 </div>
 
-<div class="wrap" id="view-shop" style="display:none">
-  <h2>🛒 Boutique - Tous les produits</h2>
-  <div id="grid2" class="grid"></div>
+<div class="search">
+<h3>🔍 Rechercher votre pays, votre catégorie, votre monnaie</h3>
+<div class="row">
+<input id="q" placeholder="🔍 Rechercher un produit..." oninput="render()">
+<select id="fPays" onchange="render()"><option value="">🌍 Tous les pays (195)</option></select>
+<select id="fCat" onchange="render()"><option value="">📦 Toutes les catégories</option></select>
+<select id="fMonnaie" onchange="render()"><option value="FCFA">💰 Monnaie : FCFA</option></select>
+</div><p class="small" id="count"></p>
 </div>
+
+<!-- ✅ PROBLEME 1 CORRIGE : TARIFS + MODE DE PAIEMENT TOUT EN UN, DANS LE MEME BLOC -->
+<div style="margin-top:14px">
+<button class="btn" id="btnTarifs" onclick="toggleTarifs()" style="background:#0b2a4a">💰 Tarifs et Mode de Paiement - Cliquez ici ▼</button>
+<div id="tarifsBox" style="display:none;margin-top:10px;background:#fff;padding:14px;border-radius:14px">
+
+<!-- 1. TARIFS - TES VRAIS TABLEAUX -->
+<h3>💰 Tarifs</h3>
+<p>1 semaine 2000 FCFA • 1 mois 6000 FCFA • 3 mois 34000 FCFA</p>
+<p><b>🌍 Zones :</b> Afrique Franco = CFA | Europe = Euro | Amérique / Dollar = USD</p>
+
+<h4>📅 PAR SEMAINE :</h4>
+<table>
+<tr><th>Durée</th><th>FCFA</th><th>EUR</th><th>USD</th></tr>
+<tr><td>1 semaine</td><td><b>2 000 F</b></td><td>3 €</td><td>3 $</td></tr>
+<tr><td>2 semaines</td><td><b>3 500 F</b></td><td>5 €</td><td>6 $</td></tr>
+<tr><td>3 semaines</td><td><b>5 500 F</b></td><td>8 €</td><td>9 $</td></tr>
+<tr><td>4 semaines</td><td><b>6 500 F</b></td><td>10 €</td><td>11 $</td></tr>
+</table>
+
+<h4>📅 PAR MOIS :</h4>
+<table>
+<tr><th>Durée</th><th>FCFA</th><th>EUR</th><th>USD</th></tr>
+<tr><td>1 mois</td><td><b>6 000 F</b></td><td>9 €</td><td>10 $</td></tr>
+<tr><td>2 mois</td><td><b>11 500 F</b></td><td>18 €</td><td>19 $</td></tr>
+<tr><td>3 mois</td><td><b>34 000 F</b></td><td>52 €</td><td>57 $</td></tr>
+<tr><td>4 mois</td><td><b>45 500 F</b></td><td>70 €</td><td>76 $</td></tr>
+</table>
+
+<hr>
+
+<!-- 2. MODE DE PAIEMENT - DANS LE MEME BLOC, PAS DEHORS -->
+<h3>💰 Choisis ton mode de paiement</h3>
+<p class="small">Clique sur un bouton, lis l'explication, puis paie sur WhatsApp. L'info s'ouvre JUSTE en dessous.</p>
+<div class="row" style="margin-bottom:10px">
+<button class="paybtn" style="background:#00b4d8" onclick="showPay('wave')">🌊 Wave</button>
+<button class="paybtn" style="background:#ff7a00" onclick="showPay('orange')">🍊 Orange Money</button>
+<button class="paybtn" style="background:#2563eb" onclick="showPay('pispi')">🟣 PI-SPI</button>
+<button class="paybtn" style="background:#111" onclick="showPay('virement')">🏦 Virement</button>
+</div>
+
+<!-- ✅ PROBLEME 2 CORRIGE : INFO JUSTE SOUS LES BOUTONS, PAS EN BAS -->
+<div id="pay-wave" class="payCard">🌊 <b>Wave</b><br>Numéro : <b>07 07 07 07 07</b> - ZANA GLOBAL<br>Envoie l'argent sur Wave, puis envoie la capture sur WhatsApp.<br><a href="https://wa.me/2250707070707?text=Bonjour%20Chef%2C%20je%20veux%20payer%20avec%20Wave" target="_blank">👉 Payer avec Wave sur WhatsApp Chef</a><br><br><button class="btn2" onclick="closePay()">✕ Fermer</button></div>
+<div id="pay-orange" class="payCard">🍊 <b>Orange Money</b><br>Numéro : <b>07 07 07 07 07</b> - ZANA GLOBAL<br>Envoie l'argent sur Orange Money, puis envoie la capture.<br><a href="https://wa.me/2250707070707?text=Bonjour%20Chef%2C%20je%20veux%20payer%20avec%20Orange%20Money" target="_blank">👉 Payer avec Orange Money sur WhatsApp Chef</a><br><br><button class="btn2" onclick="closePay()">✕ Fermer</button></div>
+<div id="pay-pispi" class="payCard">🟣 <b>PI-SPI Alias</b><br>Alias : <b>ZANA GLOBAL</b><br>Paie avec PI-SPI, puis envoie la preuve.<br><a href="https://wa.me/2250707070707?text=Bonjour%20Chef%2C%20je%20veux%20payer%20avec%20PI-SPI" target="_blank">👉 Payer avec PI-SPI sur WhatsApp Chef</a><br><br><button class="btn2" onclick="closePay()">✕ Fermer</button></div>
+<div id="pay-virement" class="payCard">🏦 <b>Virement Bancaire</b><br>RIB à demander sur WhatsApp - ZANA GLOBAL<br>Après virement, envoie la preuve.<br><a href="https://wa.me/2250707070707?text=Bonjour%20Chef%2C%20je%20veux%20payer%20par%20Virement" target="_blank">👉 Envoyer preuve sur WhatsApp Chef</a><br><br><button class="btn2" onclick="closePay()">✕ Fermer</button></div>
+
+<button class="btn2" onclick="toggleTarifs()" style="margin-top:12px;width:100%">✕ Fermer Tarifs et Mode de Paiement</button>
+</div>
+</div>
+
+<div id="grid" class="grid"></div>
+</div>
+
+<div class="wrap" id="view-shop" style="display:none"><h2>🛒 Boutique - Tous les produits</h2><div id="grid2" class="grid"></div></div>
 
 <div class="wrap" id="view-admin" style="display:none">
-  <div class="search">
-    <h3>⚙️ Ajouter un produit (Admin)</h3>
-    <input id="aNom" placeholder="Nom du produit">
-    <div class="row" style="margin-top:8px"><input id="aPrix" type="number" placeholder="Prix"><select id="aMonnaie"><option>FCFA</option><option>EUR</option><option>USD</option><option>GHS</option><option>NGN</option></select></div>
-    <div class="row" style="margin-top:8px"><select id="aPays"></select><select id="aCat"></select></div>
-    <input id="aImg" placeholder="Lien image (https://...) ou laisse vide" style="margin-top:8px">
-    <textarea id="aDesc" placeholder="Description..." style="margin-top:8px"></textarea>
-    <button class="btn" onclick="addProduct()" style="margin-top:10px">➕ Ajouter le produit</button>
-  </div>
-  <div id="gridAdmin" class="grid"></div>
+<div class="search"><h3>⚙️ Ajouter un produit (Admin)</h3>
+<input id="aNom" placeholder="Nom du produit">
+<div class="row" style="margin-top:8px"><input id="aPrix" type="number" placeholder="Prix"><select id="aMonnaie"><option>FCFA</option><option>EUR</option><option>USD</option></select></div>
+<div class="row" style="margin-top:8px"><select id="aPays"></select><select id="aCat"></select></div>
+<input id="aImg" placeholder="Lien image (https://...)" style="margin-top:8px">
+<textarea id="aDesc" placeholder="Description..." style="margin-top:8px"></textarea>
+<button class="btn" onclick="addProduct()" style="margin-top:10px">➕ Ajouter le produit</button></div>
+<div id="gridAdmin" class="grid"></div>
 </div>
 
 <footer>© 2026 ZANA GLOBAL MARKET - Tous droits réservés<br>📱 WhatsApp Chef : 07 07 07 07 07 • 📸 Instagram : @zana.global.market</footer>
 
 <script>
-// ✅ DONNEES
 const PAYS=["Côte d'Ivoire","Sénégal","Mali","Guinée","Burkina Faso","Ghana","Nigéria","Togo","Bénin","Cameroun","France","Belgique","Suisse","Canada","USA","Royaume-Uni","Allemagne","Espagne","Italie","Maroc","Algérie","Tunisie","Égypte","Kenya","Afrique du Sud","Chine","Inde","Turquie","Émirats","Brésil","Mexique"];
 const CATS=["Électronique","Mode Femme","Mode Homme","Beauté","Alimentation","Maison","Téléphone","Ordinateur","Chaussures","Bijoux","Bébé","Sport","Auto","Santé","Jouets","Électroménager","Agriculture","Immobilier","Services","Autres"];
-const MONNAIES=[["FCFA","FCFA - Franc CFA"],["EUR","EUR - Euro"],["USD","USD - Dollar"],["GHS","GHS - Ghana Cedi"],["NGN","NGN - Naira"],["XOF","XOF - Franc CFA"],["GBP","GBP - Livre"],["CAD","CAD - Dollar Canadien"],["MAD","MAD - Dirham"],["DZD","DZD - Dinar"],["TND","TND - Dinar Tunisien"],["KES","KES - Shilling"],["ZAR","ZAR - Rand"],["CNY","CNY - Yuan"],["INR","INR - Roupie"],["TRY","TRY - Lire"],["AED","AED - Dirham"],["BRL","BRL - Real"],["MXN","MXN - Peso"],["CHF","CHF - Franc Suisse"]];
+const MONNAIES=[["FCFA","FCFA - Franc CFA"],["EUR","EUR - Euro"],["USD","USD - Dollar"],["GHS","GHS - Ghana Cedi"],["NGN","NGN - Naira"],["GBP","GBP - Livre"],["CAD","CAD - Dollar Canadien"],["MAD","MAD - Dirham"]];
 let PRODUCTS=JSON.parse(localStorage.getItem("zana_products")||"null")||[
-{id:1,nom:"iPhone 13 Pro - Très propre",prix:285000,monnaie:"FCFA",pays:"Côte d'Ivoire",cat:"Téléphone",img:"https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600",desc:"Batterie 92%, débloqué, avec chargeur. Très propre."},
-{id:2,nom:"Riz Parfumé 25kg - Qualité Boss",prix:18500,monnaie:"FCFA",pays:"Sénégal",cat:"Alimentation",img:"https://images.unsplash.com/photo-1586201375761-83865001e31c?w=600",desc:"Riz parfumé, grain long, livraison rapide."},
-{id:3,nom:"Robe Élégante Femme - Nouvelle",prix:15000,monnaie:"FCFA",pays:"France",cat:"Mode Femme",img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600",desc:"Taille S M L XL, tissu qualité."},
-{id:4,nom:"Montre Connectée - Smart Watch",prix:25000,monnaie:"FCFA",pays:"Chine",cat:"Électronique",img:"https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=600",desc:"Appels, sport, batterie longue."}
+{id:1,nom:"iPhone 13 Pro - Très propre",prix:285000,monnaie:"FCFA",pays:"Côte d'Ivoire",cat:"Téléphone",img:"https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600",desc:"Batterie 92%, débloqué, avec chargeur."},
+{id:2,nom:"Riz Parfumé 25kg - Qualité Boss",prix:18500,monnaie:"FCFA",pays:"Sénégal",cat:"Alimentation",img:"https://images.unsplash.com/photo-1586201375761-83865001e31c?w=600",desc:"Riz parfumé, grain long."},
+{id:3,nom:"Robe Élégante Femme",prix:15000,monnaie:"FCFA",pays:"France",cat:"Mode Femme",img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600",desc:"Taille S M L XL."}
 ];
 function save(){localStorage.setItem("zana_products",JSON.stringify(PRODUCTS));}
-function fillSelects(){
-  const fp=document.getElementById("fPays"),ap=document.getElementById("aPays"),fc=document.getElementById("fCat"),ac=document.getElementById("aCat"),fm=document.getElementById("fMonnaie"),am=document.getElementById("aMonnaie");
-  PAYS.forEach(p=>{fp.innerHTML+=`<option>${p}</option>`;ap.innerHTML+=`<option>${p}</option>`;});
-  CATS.forEach(c=>{fc.innerHTML+=`<option>${c}</option>`;ac.innerHTML+=`<option>${c}</option>`;});
-  MONNAIES.forEach(m=>{fm.innerHTML+=`<option value="${m[0]}">💰 Monnaie : ${m[1]}</option>`;});
-}
-function cardHTML(p,admin){
-  return `<div class="card"><img src="${p.img||'https://via.placeholder.com/600x400?text=ZANA'}"><div class="p"><span class="badge">🌍 ${p.pays}</span><span class="badge">📦 ${p.cat}</span><h3 style="margin:8px 0">${p.nom}</h3><p class="small">${p.desc||''}</p><div class="price">${p.prix.toLocaleString()} ${p.monnaie}</div>
-  <a href="https://wa.me/2250707070707?text=${encodeURIComponent('Bonjour Chef, je veux ce produit : '+p.nom+' - '+p.prix+' '+p.monnaie)}" target="_blank"><button class="btnW" style="margin-top:8px">💬 Commander sur WhatsApp Chef</button></a>
-  ${admin?`<div class="row" style="margin-top:8px"><button class="btn2" onclick="editProduct(${p.id})">✏️ Modifier</button><button class="btn2" style="background:#e11d48" onclick="delProduct(${p.id})">🗑️ Supprimer</button></div>`:''}
-  </div></div>`;
-}
-function render(){
-  const q=(document.getElementById("q").value||"").toLowerCase(),fp=document.getElementById("fPays").value,fc=document.getElementById("fCat").value;
-  let list=PRODUCTS.filter(p=>(!fp||p.pays===fp)&&(!fc||p.cat===fc)&&(!q||p.nom.toLowerCase().includes(q)));
-  document.getElementById("count").textContent=list.length+" produit(s) trouvé(s) - Boss";
-  const html=list.map(p=>cardHTML(p,false)).join("")||"<p>Aucun produit, Boss. Change pays / catégorie.</p>";
-  document.getElementById("grid").innerHTML=html; document.getElementById("grid2").innerHTML=html;
-  document.getElementById("gridAdmin").innerHTML=PRODUCTS.map(p=>cardHTML(p,true)).join("");
-}
+function fillSelects(){const fp=document.getElementById("fPays"),ap=document.getElementById("aPays"),fc=document.getElementById("fCat"),ac=document.getElementById("aCat"),fm=document.getElementById("fMonnaie");PAYS.forEach(p=>{fp.innerHTML+=`<option>${p}</option>`;ap.innerHTML+=`<option>${p}</option>`;});CATS.forEach(c=>{fc.innerHTML+=`<option>${c}</option>`;ac.innerHTML+=`<option>${c}</option>`;});MONNAIES.forEach(m=>{fm.innerHTML+=`<option value="${m[0]}">💰 Monnaie : ${m[1]}</option>`;});}
+function cardHTML(p,admin){return `<div class="card"><img src="${p.img||'https://via.placeholder.com/600x400?text=ZANA'}"><div class="p"><span class="badge">🌍 ${p.pays}</span><span class="badge">📦 ${p.cat}</span><h3>${p.nom}</h3><p class="small">${p.desc||''}</p><div class="price">${p.prix.toLocaleString()} ${p.monnaie}</div><a href="https://wa.me/2250707070707?text=${encodeURIComponent('Bonjour Chef, je veux ce produit : '+p.nom)}" target="_blank"><button class="btnW" style="margin-top:8px">💬 Commander sur WhatsApp Chef</button></a>${admin?`<div class="row" style="margin-top:8px"><button class="btn2" onclick="editProduct(${p.id})">✏️ Modifier</button><button class="btn2" style="background:#e11d48" onclick="delProduct(${p.id})">🗑️ Supprimer</button></div>`:''}</div></div>`;}
+function render(){const q=(document.getElementById("q").value||"").toLowerCase(),fp=document.getElementById("fPays").value,fc=document.getElementById("fCat").value;let list=PRODUCTS.filter(p=>(!fp||p.pays===fp)&&(!fc||p.cat===fc)&&(!q||p.nom.toLowerCase().includes(q)));document.getElementById("count").textContent=list.length+" produit(s) trouvé(s) - Boss";const html=list.map(p=>cardHTML(p,false)).join("")||"<p>Aucun produit, Boss.</p>";document.getElementById("grid").innerHTML=html;document.getElementById("grid2").innerHTML=html;document.getElementById("gridAdmin").innerHTML=PRODUCTS.map(p=>cardHTML(p,true)).join("");}
 function showView(v,btn){['home','shop','admin'].forEach(x=>document.getElementById("view-"+x).style.display=(x===v?'block':'none'));document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));if(btn)btn.classList.add("active");window.scrollTo({top:0,behavior:"smooth"});}
-function addProduct(){
-  const nom=document.getElementById("aNom").value.trim();if(!nom)return alert("Mets le nom, Boss");
-  const p={id:Date.now(),nom,prix:Number(document.getElementById("aPrix").value||0),monnaie:document.getElementById("aMonnaie").value,pays:document.getElementById("aPays").value,cat:document.getElementById("aCat").value,img:document.getElementById("aImg").value,desc:document.getElementById("aDesc").value};
-  PRODUCTS.unshift(p);save();render();alert("Produit ajouté, Boss ✅");
-}
+function addProduct(){const nom=document.getElementById("aNom").value.trim();if(!nom)return alert("Mets le nom, Boss");const p={id:Date.now(),nom,prix:Number(document.getElementById("aPrix").value||0),monnaie:document.getElementById("aMonnaie").value,pays:document.getElementById("aPays").value,cat:document.getElementById("aCat").value,img:document.getElementById("aImg").value,desc:document.getElementById("aDesc").value};PRODUCTS.unshift(p);save();render();alert("Produit ajouté, Boss ✅");}
 function delProduct(id){if(!confirm("Supprimer ce produit, Boss ?"))return;PRODUCTS=PRODUCTS.filter(p=>p.id!==id);save();render();}
-function editProduct(id){
-  const p=PRODUCTS.find(x=>x.id===id);const nn=prompt("Nouveau nom :",p.nom);if(nn===null)return;p.nom=nn;const pp=prompt("Nouveau prix :",p.prix);if(pp!==null)p.prix=Number(pp)||p.prix;save();render();alert("Modifié, Boss ✅");
-}
-// ✅ BIENVENUE TOUJOURS - PAS DE localStorage
+function editProduct(id){const p=PRODUCTS.find(x=>x.id===id);const nn=prompt("Nouveau nom :",p.nom);if(nn===null)return;p.nom=nn;const pp=prompt("Nouveau prix :",p.prix);if(pp!==null)p.prix=Number(pp)||p.prix;save();render();}
+// BIENVENUE TOUJOURS
 function closeWelcome(){document.getElementById("welcome").style.display="none";}
 document.getElementById("welcome").style.display="flex";
-// ✅ TARIFS ET MODE DE PAIEMENT - UN SEUL BOUTON, TOUT EN UN
-function toggleTarifs(){
-  const b=document.getElementById("tarifsBox"),btn=document.getElementById("btnTarifs");
-  const open=b.style.display!=="block";b.style.display=open?"block":"none";
-  btn.textContent=open?"💰 Tarifs et Mode de Paiement - Cliquez ici ▲":"💰 Tarifs et Mode de Paiement - Cliquez ici ▼";
-  if(open)b.scrollIntoView({behavior:"smooth",block:"nearest"});
-}
-// ✅ PAIEMENT - INFO JUSTE SOUS LES BOUTONS, PAS DE SAUT EN BAS
+// TARIFS + PAIEMENT TOUT EN UN
+function toggleTarifs(){const b=document.getElementById("tarifsBox"),btn=document.getElementById("btnTarifs");const open=b.style.display!=="block";b.style.display=open?"block":"none";btn.textContent=open?"💰 Tarifs et Mode de Paiement - Cliquez ici ▲":"💰 Tarifs et Mode de Paiement - Cliquez ici ▼";if(open)b.scrollIntoView({behavior:"smooth",block:"nearest"});}
+// ✅ PAIEMENT - PAS DE SAUT EN BAS, block nearest
 function showPay(m){
-  const box=document.getElementById("payInfo");
-  const infos={
-    wave:"🌊 <b>Wave</b><br>Numéro : <b>07 07 07 07 07</b> - ZANA GLOBAL<br><a href='https://wa.me/2250707070707?text=Bonjour%20Chef%2C%20je%20veux%20payer%20avec%20Wave' target='_blank'>👉 Payer avec Wave sur WhatsApp Chef</a>",
-    orange:"🍊 <b>Orange Money</b><br>Numéro : <b>07 07 07 07 07</b> - ZANA GLOBAL<br><a href='https://wa.me/2250707070707?text=Bonjour%20Chef%2C%20je%20veux%20payer%20avec%20Orange%20Money' target='_blank'>👉 Payer avec Orange Money sur WhatsApp Chef</a>",
-    pispi:"🟣 <b>PI-SPI Alias</b><br>Alias : <b>ZANA GLOBAL</b><br><a href='https://wa.me/2250707070707?text=Bonjour%20Chef%2C%20je%20veux%20payer%20avec%20PI-SPI' target='_blank'>👉 Payer avec PI-SPI sur WhatsApp Chef</a>",
-    virement:"🏦 <b>Virement Bancaire</b><br>Banque : <b>À demander sur WhatsApp</b> - ZANA GLOBAL<br><a href='https://wa.me/2250707070707?text=Bonjour%20Chef%2C%20je%20veux%20payer%20par%20Virement' target='_blank'>👉 Envoyer preuve sur WhatsApp Chef</a>"
-  };
-  if(box.style.display==="block"&&box.dataset.mode===m){box.style.display="none";return;}
-  box.dataset.mode=m;box.innerHTML=infos[m]+"<br><br><button class='btn2' onclick='closePay()'>✕ Fermer</button>";box.style.display="block";
-  box.scrollIntoView({behavior:"smooth",block:"nearest"});
+  // Fermer les autres
+  ['wave','orange','pispi','virement'].forEach(x=>{document.getElementById("pay-"+x).style.display="none";});
+  const el=document.getElementById("pay-"+m);
+  // Si déjà ouvert, on ferme
+  if(el.dataset.open==="1"){el.dataset.open="0";return;}
+  el.dataset.open="1";el.style.display="block";
+  el.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
-function closePay(){document.getElementById("payInfo").style.display="none";}
+function closePay(){['wave','orange','pispi','virement'].forEach(x=>{let e=document.getElementById("pay-"+x);e.style.display="none";e.dataset.open="0";});}
 fillSelects();render();
 </script>
 </body>
