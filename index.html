@@ -22,7 +22,8 @@ header p{font-size:13px;color:#ddd}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:12px;max-width:1100px;margin:auto}
 @media(min-width:800px){.grid{grid-template-columns:repeat(4,1fr)}}
 .card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.1);display:flex;flex-direction:column;position:relative}
-.card img{width:100%;height:180px;object-fit:cover;cursor:pointer}
+.imgWrap{position:relative;width:100%;height:180px;background:#ddd;overflow:hidden}
+.imgWrap img{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer;color:transparent;font-size:0}
 .cardBody{padding:10px;flex:1;display:flex;flex-direction:column}
 .cardBody h3{font-size:15px;line-height:1.3;min-height:38px}
 .prix{color:#e60000;font-weight:bold;font-size:17px;margin:6px 0 2px}
@@ -32,6 +33,10 @@ header p{font-size:13px;color:#ddd}
 .btns button{flex:1;padding:9px 4px;border:none;border-radius:8px;cursor:pointer;font-weight:bold;font-size:13px}
 .btnVoir{background:#ffcc00}
 .btnAcheter{background:#111;color:#fff}
+.downloadRow{display:flex;gap:6px;margin-top:6px}
+.downloadRow button{flex:1;text-align:center;padding:8px 4px;border-radius:8px;font-size:12px;font-weight:bold;cursor:pointer;border:none}
+.btnDownPhoto{background:#e8f0fe;color:#111}
+.btnDownVideo{background:#111;color:#fff}
 .socialBar{display:flex;align-items:center;gap:4px;padding:8px 10px;border-top:1px solid #eee;flex-wrap:wrap}
 .socialBar button{border:1px solid #ddd;background:#f9f9f9;padding:5px 7px;border-radius:20px;cursor:pointer;font-size:12px}
 .socialBar button.activeJaime{background:#d9edff;border-color:#0084ff}
@@ -49,7 +54,7 @@ footer{background:#111;color:#ddd;text-align:center;padding:18px;font-size:13px;
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:999;justify-content:center;align-items:flex-start;overflow-y:auto;padding:20px 10px}
 .modalContent{background:#fff;width:100%;max-width:550px;border-radius:14px;padding:16px;position:relative;margin-top:20px}
 .close{position:absolute;right:12px;top:10px;font-size:24px;cursor:pointer}
-.modalContent img{width:100%;border-radius:10px;max-height:300px;object-fit:cover}
+.modalContent img{width:100%;border-radius:10px;max-height:300px;object-fit:cover;color:transparent}
 .modalContent video{width:100%;border-radius:12px;background:#000;margin:10px 0}
 .guideBox{background:#fff8d6;border:1px solid #ffcc00;border-radius:10px;padding:10px;font-size:13px;line-height:1.5;margin:12px 0}
 .paiementBox{margin:12px 0}
@@ -59,7 +64,7 @@ footer{background:#111;color:#ddd;text-align:center;padding:18px;font-size:13px;
 .popupTop{display:none;position:fixed;top:0;left:0;right:0;background:#fff;z-index:1000;box-shadow:0 4px 20px rgba(0,0,0,.3);max-height:85vh;overflow-y:auto;padding:16px}
 .popupTop h3{margin-bottom:8px}
 .popupTop p{font-size:14px;line-height:1.6}
-.badgeVideo{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.7);color:#fff;font-size:11px;padding:4px 8px;border-radius:20px;z-index:2}
+.badgeVideo{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.75);color:#fff;font-size:11px;padding:4px 8px;border-radius:20px;z-index:2;pointer-events:none}
 </style>
 </head>
 <body>
@@ -98,6 +103,7 @@ footer{background:#111;color:#ddd;text-align:center;padding:18px;font-size:13px;
 </div>
 
 <script>
+var IMAGE_SECOURS="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=800";
 var produits=[
 {id:"tv-samsung-55",nom:"Téléviseur Samsung 55 pouces 4K Smart TV - Original",cat:"Télévisions",prix:285000,old:340000,img:"https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=800",desc:"Samsung 55'' 4K UHD, Smart TV, Netflix, YouTube, WiFi, 3 HDMI. Neuf sous carton, garantie 1 an.",video:"https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"},
 {id:"tv-lg-65",nom:"Téléviseur LG 65 pouces OLED 4K - WebOS",cat:"Télévisions",prix:425000,old:490000,img:"https://images.unsplash.com/photo-1593784991095-a205069470b3?w=800",desc:"LG 65'' OLED 4K, WebOS, Magic Remote, HDR, son Dolby. Neuf, garantie 1 an.",video:"https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4"},
@@ -114,6 +120,16 @@ function afficherCats(){var h="";categories.forEach(function(c){h+='<button clas
 function filtrerCat(c){catActive=c;document.getElementById('searchInput').value="";afficherCats();afficherProduits(produits);}
 function rechercher(){var q=document.getElementById('searchInput').value.toLowerCase().trim();var res=produits.filter(function(p){return p.nom.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q);});var rc=document.getElementById('resultCount');if(q===""){rc.textContent="";}else{if(res.length===0)rc.textContent='Aucun résultat pour "'+q+'" — Essayez : Samsung, LG, Toyota, iPhone';else rc.textContent=res.length+(res.length>1?' résultats':' résultat')+' trouvé'+(res.length>1?'s':'')+' pour "'+q+'"';}afficherProduits(res);}
 function formatPrix(n){return n.toLocaleString('fr-FR')+" FCFA";}
+async function telechargerFichier(url,nomFichier){
+  try{
+    var res=await fetch(url);var blob=await res.blob();
+    var lien=document.createElement('a');lien.href=URL.createObjectURL(blob);lien.download=nomFichier;
+    document.body.appendChild(lien);lien.click();lien.remove();
+    setTimeout(function(){URL.revokeObjectURL(lien.href);},2000);
+  }catch(e){window.open(url,'_blank');alert("Clique sur les 3 points ⋮ puis Télécharger ✅");}
+}
+function telechargerPhoto(id){var p=produits.find(function(x){return x.id===id;});telechargerFichier(p.img,p.id+'-photo.jpg');}
+function telechargerVideo(id){var p=produits.find(function(x){return x.id===id;});if(!p.video){alert("Pas de vidéo pour ce produit");return;}telechargerFichier(p.video,p.id+'-video.mp4');}
 function afficherProduits(liste){
 var filt=liste.filter(function(p){return catActive==="Tous"||p.cat===catActive;});
 var h="";
@@ -123,9 +139,12 @@ var jaime=localStorage.getItem(cle+'_jaime')||'0';
 var like=localStorage.getItem(cle+'_like')||'0';
 var dislike=localStorage.getItem(cle+'_dislike')||'0';
 var badge=p.video?'<span class="badgeVideo">▶️ Vidéo</span>':'';
-h+='<div class="card" id="card-'+p.id+'">'+badge+'<img src="'+p.img+'" onclick="ouvrirProduit(\''+p.id+'\')" alt="'+p.nom+'">'
+var btnVideo=p.video?'<button class="btnDownVideo" onclick="telechargerVideo(\''+p.id+'\')">⬇️ Vidéo</button>':'';
+// ✅ CORRECTION IMAGE CASSÉE : alt="" + onerror = image de secours, plus jamais de texte
+h+='<div class="card" id="card-'+p.id+'"><div class="imgWrap">'+badge+'<img src="'+p.img+'" alt="" onerror="this.onerror=null;this.src=\''+IMAGE_SECOURS+'\'" onclick="ouvrirProduit(\''+p.id+'\')"></div>'
 +'<div class="cardBody"><h3>'+p.nom+'</h3><div class="prix">'+formatPrix(p.prix)+' <span class="old">'+formatPrix(p.old)+'</span></div><div class="desc">'+p.desc+'</div>'
-+'<div class="btns"><button class="btnVoir" onclick="ouvrirProduit(\''+p.id+'\')">👀 Voir + Vidéo</button><button class="btnAcheter" onclick="ouvrirProduit(\''+p.id+'\')">🛒 Acheter</button></div></div>'
++'<div class="btns"><button class="btnVoir" onclick="ouvrirProduit(\''+p.id+'\')">👀 Voir + Vidéo</button><button class="btnAcheter" onclick="ouvrirProduit(\''+p.id+'\')">🛒 Acheter</button></div>'
++'<div class="downloadRow"><button class="btnDownPhoto" onclick="telechargerPhoto(\''+p.id+'\')">⬇️ Télécharger Photo</button>'+btnVideo+'</div></div>'
 +'<div class="socialBar"><button onclick="reagir(\''+cle+'\',\'jaime\',this)">👍 <span>'+jaime+'</span> J\'aime</button><button onclick="reagir(\''+cle+'\',\'like\',this)">❤️ <span>'+like+'</span> Like</button><button onclick="reagir(\''+cle+'\',\'dislike\',this)">👎 <span>'+dislike+'</span> Dislike</button><button onclick="toggleComment(\''+cle+'\')">💬 Commentaire</button><button onclick="toggleShare(this)">↗️ Partager</button><span class="vueSpan">👁️ <span class="vueNombre">...</span> vues</span></div>'
 +'<div class="commentBox" id="comment-'+cle+'"><input type="text" placeholder="✍️ Ton nom... (optionnel)"><textarea rows="2" placeholder="Écris ton commentaire..."></textarea><button onclick="envoyerComment(\''+cle+'\',this)">Envoyer</button><div class="commentList" id="commentList-'+cle+'"></div></div>'
 +'<div class="shareMenu"><button onclick="partagerWhatsApp(\''+p.nom+'\')">💚 WhatsApp</button><button onclick="partagerFacebook(\''+p.nom+'\')">💙 Facebook</button><button onclick="copierLien(\''+p.nom+'\')">🔗 Copier le lien</button></div></div>';
@@ -155,13 +174,13 @@ function copierLien(nom){var lien=location.href+'#'+nom;if(navigator.clipboard){
 function ouvrirProduit(id){
 var p=produits.find(function(x){return x.id===id;});if(!p)return;
 var videoHtml="";
-if(p.video){videoHtml='<video controls playsinline preload="metadata" poster="'+p.img+'"><source src="'+p.video+'" type="video/mp4">Ton navigateur ne supporte pas la vidéo.</video><p style="font-size:12px;color:#666;text-align:center">🔊 Clique sur Play, monte le son - Vidéo longue</p>';}
-document.getElementById('modalBody').innerHTML='<img src="'+p.img+'">'+videoHtml+'<h2 style="margin:10px 0 5px">'+p.nom+'</h2><div style="color:#e60000;font-weight:bold;font-size:20px">'+formatPrix(p.prix)+' <span style="color:#888;text-decoration:line-through;font-size:14px">'+formatPrix(p.old)+'</span></div><p style="font-size:14px;line-height:1.6;margin:8px 0">'+p.desc+'</p><div class="guideBox"><b>📖 Comment acheter ? C\'est simple :</b><br>1️⃣ Choisis ton mode de paiement ci-dessous<br>2️⃣ Clique sur <b>Commander sur WhatsApp</b><br>3️⃣ Envoie ton nom + ta commune + ton quartier<br>4️⃣ On te confirme la livraison et le prix total<br>✅ Tu paies à la livraison ou avant, comme tu veux.</div><div class="paiementBox"><b>💳 Choisis ton paiement :</b><label><input type="radio" name="pay-'+p.id+'" value="Paiement à la livraison" checked> 💵 Paiement à la livraison</label><label><input type="radio" name="pay-'+p.id+'" value="Orange Money"> 🟠 Orange Money</label><label><input type="radio" name="pay-'+p.id+'" value="MTN MoMo"> 🟡 MTN MoMo</label><label><input type="radio" name="pay-'+p.id+'" value="Wave"> 🔵 Wave</label><label><input type="radio" name="pay-'+p.id+'" value="Virement bancaire"> 🏦 Virement bancaire</label></div><button class="btnCommander" onclick="commander(\''+p.id+'\')">💚 Commander sur WhatsApp</button><p style="font-size:12px;color:#666;text-align:center;margin-top:8px">💰 Les tarifs de livraison sont dans le bouton <b>Tarifs de Livraison</b> en haut du site.</p>';
+if(p.video){videoHtml='<video controls playsinline preload="metadata" poster="'+p.img+'"><source src="'+p.video+'" type="video/mp4">Ton navigateur ne supporte pas la vidéo.</video><p style="font-size:12px;color:#666;text-align:center">🔊 Clique sur Play, monte le son - Vidéo longue</p><div class="downloadRow"><button class="btnDownVideo" onclick="telechargerVideo(\''+p.id+'\')">⬇️ Télécharger cette Vidéo</button></div>';}
+document.getElementById('modalBody').innerHTML='<img src="'+p.img+'" alt="" onerror="this.onerror=null;this.src=\''+IMAGE_SECOURS+'\'">'+videoHtml+'<div class="downloadRow"><button class="btnDownPhoto" onclick="telechargerPhoto(\''+p.id+'\')">⬇️ Télécharger la Photo</button></div><h2 style="margin:10px 0 5px">'+p.nom+'</h2><div style="color:#e60000;font-weight:bold;font-size:20px">'+formatPrix(p.prix)+' <span style="color:#888;text-decoration:line-through;font-size:14px">'+formatPrix(p.old)+'</span></div><p style="font-size:14px;line-height:1.6;margin:8px 0">'+p.desc+'</p><div class="guideBox"><b>📖 Comment acheter ? C\'est simple :</b><br>1️⃣ Choisis ton mode de paiement ci-dessous<br>2️⃣ Clique sur <b>Commander sur WhatsApp</b><br>3️⃣ Envoie ton nom + ta commune + ton quartier<br>4️⃣ On te confirme la livraison et le prix total<br>✅ Tu paies à la livraison ou avant, comme tu veux.</div><div class="paiementBox"><b>💳 Choisis ton paiement :</b><label><input type="radio" name="pay-'+p.id+'" value="Paiement à la livraison" checked> 💵 Paiement à la livraison</label><label><input type="radio" name="pay-'+p.id+'" value="Orange Money"> 🟠 Orange Money</label><label><input type="radio" name="pay-'+p.id+'" value="MTN MoMo"> 🟡 MTN MoMo</label><label><input type="radio" name="pay-'+p.id+'" value="Wave"> 🔵 Wave</label><label><input type="radio" name="pay-'+p.id+'" value="Virement bancaire"> 🏦 Virement bancaire</label></div><button class="btnCommander" onclick="commander(\''+p.id+'\')">💚 Commander sur WhatsApp</button><p style="font-size:12px;color:#666;text-align:center;margin-top:8px">💰 Les tarifs de livraison sont dans le bouton <b>Tarifs de Livraison</b> en haut du site.</p>';
 document.getElementById('modal').style.display='flex';
 }
 function fermerModal(){var v=document.querySelector('#modalBody video');if(v)v.pause();document.getElementById('modal').style.display='none';}
 function commander(id){var p=produits.find(function(x){return x.id===id;});var pay=document.querySelector('input[name="pay-'+id+'"]:checked').value;var msg='Bonjour ZANA GLOBAL MARKET 👋\n\nJe veux commander :\n📌 '+p.nom+'\n💰 Prix : '+formatPrix(p.prix)+'\n💳 Paiement : '+pay+'\n\nMon nom : \nMa commune : \nMon quartier : \n\nMerci de me confirmer la livraison 🙏';window.open('https://wa.me/2250707000000?text='+encodeURIComponent(msg),'_blank');}
-function ouvrirPopup(type){var c=document.getElementById('popupContent');if(type==='tarifs'){c.innerHTML='<h3>💰 Tarifs de Livraison</h3><p>📍 <b>Abidjan :</b><br>• Cocody, Plateau, Adjamé, Yopougon : <b>1 000 FCFA</b><br>• Abobo, Bingerville, Port-Bouët : <b>1 500 FCFA</b><br>• Anyama, Songon : <b>2 000 FCFA</b><br><br>📍 <b>Intérieur du pays :</b><br>• Bouaké, Yamoussoukro, San-Pédro, Korhogo : <b>3 000 FCFA</b><br>• Autres villes : <b>Nous consulter sur WhatsApp</b><br><br>⏰ Livraison en 24h à Abidjan, 48h à l\'intérieur.<br>✅ Tu paies le produit + la livraison à la réception.</p>';}if(type==='guide'){c.innerHTML='<h3>📖 Guide d\'Achat</h3><p>1️⃣ Cherche ton produit<br>2️⃣ Clique sur <b>Voir + Vidéo</b> pour voir la vraie vidéo avec son<br>3️⃣ Choisis ton paiement : à la livraison, Orange Money, MoMo, Wave<br>4️⃣ Clique sur <b>Commander sur WhatsApp</b><br>5️⃣ Envoie ton nom + commune + quartier<br>6️⃣ On te confirme et on livre ✅</p>';}if(type==='contact'){c.innerHTML='<h3>📞 Contact</h3><p>📱 WhatsApp : +225 07 07 00 00 00<br>📍 Abidjan, Côte d\'Ivoire<br>🕐 Ouvert : 8h - 21h, 7j/7</p>';}document.getElementById('popupTop').style.display='block';}
+function ouvrirPopup(type){var c=document.getElementById('popupContent');if(type==='tarifs'){c.innerHTML='<h3>💰 Tarifs de Livraison</h3><p>📍 <b>Abidjan :</b><br>• Cocody, Plateau, Adjamé, Yopougon : <b>1 000 FCFA</b><br>• Abobo, Bingerville, Port-Bouët : <b>1 500 FCFA</b><br>• Anyama, Songon : <b>2 000 FCFA</b><br><br>📍 <b>Intérieur du pays :</b><br>• Bouaké, Yamoussoukro, San-Pédro, Korhogo : <b>3 000 FCFA</b><br>• Autres villes : <b>Nous consulter sur WhatsApp</b><br><br>⏰ Livraison en 24h à Abidjan, 48h à l\'intérieur.<br>✅ Tu paies le produit + la livraison à la réception.</p>';}if(type==='guide'){c.innerHTML='<h3>📖 Guide d\'Achat</h3><p>1️⃣ Cherche ton produit<br>2️⃣ Clique sur <b>Voir + Vidéo</b><br>3️⃣ Tu peux <b>Télécharger la Photo / Vidéo</b><br>4️⃣ Choisis ton paiement : à la livraison, Orange Money, MoMo, Wave<br>5️⃣ Clique sur <b>Commander sur WhatsApp</b><br>6️⃣ Envoie ton nom + commune + quartier<br>7️⃣ On te confirme et on livre ✅</p>';}if(type==='contact'){c.innerHTML='<h3>📞 Contact</h3><p>📱 WhatsApp : +225 07 07 00 00 00<br>📍 Abidjan, Côte d\'Ivoire<br>🕐 Ouvert : 8h - 21h, 7j/7</p>';}document.getElementById('popupTop').style.display='block';}
 function fermerPopup(){document.getElementById('popupTop').style.display='none';}
 afficherCats();
 afficherProduits(produits);
