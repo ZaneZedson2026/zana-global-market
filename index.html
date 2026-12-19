@@ -1,125 +1,349 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ZANA GLOBAL MARKET - 195 Pays</title><meta name="theme-color" content="#1877f2"><link rel="manifest" href="/manifest.json"><style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,Arial,sans-serif;max-width:100%}body{background:#f0f2f5;color:#111;padding-bottom:10px;overflow-x:hidden}
-header{background:linear-gradient(135deg,#0a1a3a,#1877f2);color:#fff;padding:10px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20;border-bottom:3px solid #FFD500}header b{font-size:17px;cursor:pointer}header button{background:linear-gradient(135deg,#FFD500,#FFC107);color:#111;border:0;padding:9px 16px;border-radius:25px;font-weight:800;cursor:pointer}
-nav{background:#fff;display:flex;gap:8px;overflow-x:auto;padding:10px;position:sticky;top:52px;z-index:19;white-space:nowrap;scrollbar-width:none;border-bottom:3px solid #FFD500;box-shadow:0 2px 10px #0001}nav::-webkit-scrollbar{display:none}nav button{border:1.5px solid #FFD500;background:#fff;color:#0a1a3a;padding:10px 18px;border-radius:25px;font-weight:800;cursor:pointer;white-space:nowrap;font-size:14px;flex-shrink:0}nav button.active{background:linear-gradient(135deg,#FFD500,#FFC107);color:#111}
-#cover{width:100%;height:230px;background:#000;overflow:hidden;position:relative}#cover img{width:100%;height:100%;object-fit:cover}#cover span{position:absolute;bottom:10px;left:10px;background:#0008;color:#fff;padding:6px 10px;border-radius:10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;padding:10px}.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px #0001}.card img{width:100%;height:260px;object-fit:cover;cursor:zoom-in;background:#e4e6eb}.card .p{padding:10px}.price{color:#1877f2;font-weight:800;font-size:18px}
-.section{background:#fff;margin:10px;padding:16px;border-radius:14px;border-top:2px solid #FFD50022;text-align:center}.section h2{color:#0a1a3a;line-height:1.3}.bigBtn{width:100%;padding:15px;margin:8px 0;border:0;border-radius:16px;font-weight:800;font-size:16px;cursor:pointer}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 4px 12px;white-space:nowrap;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chips button{border:0;background:#e9ebee;padding:12px 18px;border-radius:25px;font-weight:700;cursor:pointer;white-space:nowrap;font-size:15px;flex-shrink:0}
-.payGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.payGrid button{padding:16px;border:0;border-radius:14px;font-weight:800;font-size:15px;cursor:pointer;color:#fff}.payBox{background:#f8fafc;padding:14px;border-radius:12px;margin-top:10px;display:none;border:1px solid #e2e8f0;font-size:14px;line-height:1.6}
-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}th{background:#0a1a3a;color:#fff;padding:10px}td{border:1px solid #ddd;padding:10px;text-align:center}
-.conv{background:#0a1a3a;color:#fff;margin:10px;padding:18px;border-radius:18px}.conv input,.conv select{width:100%;padding:12px;margin:6px 0;border-radius:12px;border:0}.conv button{background:#FFD500;padding:13px;border:0;border-radius:12px;font-weight:800;width:100%;cursor:pointer}
-.popupMenu{position:fixed;top:105px;left:10px;right:10px;background:#fff;border-radius:16px;padding:16px;box-shadow:0 10px 30px #0005;z-index:300;display:none;max-height:75vh;overflow:auto}.popupMenu .close{float:right;background:#eee;border:0;padding:6px 12px;border-radius:20px;cursor:pointer;font-weight:800}
-#welcome{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:500;padding:15px}#welcome .box{background:#fff;width:100%;max-width:320px;border-radius:18px;overflow:hidden;text-align:center;position:relative}#welcome .top{background:linear-gradient(135deg,#1877f2,#00c853);color:#fff;padding:12px 10px}#welcome .top h2{font-size:15px;color:#fff}#welcome .mid{padding:10px}#welcome button{width:100%;padding:9px;margin:4px 0;border:0;border-radius:18px;font-weight:800;cursor:pointer;font-size:12px}#welcome .closeX{position:absolute;top:8px;right:8px;background:#000;color:#fff;border:0;width:30px;height:30px;border-radius:50%;font-weight:900;cursor:pointer}
-#toast{position:fixed;bottom:120px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:12px 18px;border-radius:20px;z-index:600;display:none;font-weight:700}
-select,input{width:100%;padding:12px;border-radius:12px;margin:6px 0;border:1px solid #ccc}details{margin:8px 0}details summary{padding:14px;border-radius:14px;font-weight:800;cursor:pointer;list-style:none}
-.react-btn{transition:all .15s!important}.react-btn.react-active{transform:scale(.92)!important;box-shadow:inset 0 3px 8px #0004!important;border:2px solid #111!important;font-weight:900!important}.react-btn.react-active.like{background:#1877f2!important;color:#fff!important}.react-btn.react-active.dislike{background:#111!important;color:#fff!important}.react-btn.react-active.heart{background:#e11d48!important;color:#fff!important}.react-btn.react-active.view{background:#FFD500!important;color:#111!important}.react-btn.react-active.download{background:#B45309!important;color:#fff!important}
-#zanaLight{position:fixed;inset:0;background:#000f;display:none;place-items:center;z-index:900;flex-direction:column}#zanaLight img,#zanaLight video{max-width:96vw;max-height:72vh;object-fit:contain;border-radius:12px;transition:transform .2s;touch-action:pinch-zoom}#zanaBar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}#zanaBar button{background:#FFD500;color:#111;border:0;padding:11px 16px;border-radius:25px;font-weight:800;cursor:pointer;font-size:14px}
-video{width:100%;border-radius:12px;background:#000}
-</style></head><body>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZANA GLOBAL MARKET - Le Marché du Monde Entier</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f5f5f5;color:#111;padding-bottom:20px}
+header{background:linear-gradient(135deg,#0a1a3a,#1e3a8a);color:#fff;padding:14px;text-align:center;position:sticky;top:0;z-index:50}
+header h1{font-size:22px}
+header p{font-size:13px;color:#FFD500}
+section{background:#fff;margin:12px;border-radius:18px;padding:16px;box-shadow:0 4px 12px #0001}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.card{border:2px solid #FFD500;border-radius:16px;padding:10px;text-align:center;background:#fff}
+.card img{width:100%;height:110px;object-fit:cover;border-radius:12px}
+.card b{display:block;margin:6px 0}
+.card span{color:#b8860b;font-weight:900}
+footer{background:#0a1a3a;color:#fff;padding:16px;text-align:center;border-radius:20px 20px 0 0}
+footer button{width:100%;padding:12px;border-radius:25px;border:0;font-weight:800;margin-top:8px;cursor:pointer}
+.btnOr{background:linear-gradient(135deg,#FFD500,#FFC107);color:#111;border:2px solid #111;padding:12px;border-radius:25px;font-weight:900;cursor:pointer;width:100%;font-size:15px}
+.btnBleu{background:#0a1a3a;color:#fff;border:0;padding:12px;border-radius:25px;font-weight:800;cursor:pointer;width:100%}
+.btnVert{background:#22c55e;color:#fff;border:0;padding:12px;border-radius:25px;font-weight:900;cursor:pointer;width:100%}
+.menuOr{position:fixed;z-index:900;display:none;background:#fff;border-radius:22px;padding:16px;box-shadow:0 12px 35px #0006;border:3px solid #FFD500;max-width:360px;width:calc(100vw - 20px);text-align:center}
+.menuOr h3{color:#0a1a3a;font-size:17px;line-height:1.3}
+.menuOr p{font-size:13px;color:#555;margin:8px 0}
+.oui{background:linear-gradient(135deg,#FFD500,#FFC107);color:#111;border:2px solid #111;padding:12px;border-radius:25px;font-weight:900;cursor:pointer;flex:1}
+.non{background:#fff;color:#111;border:2px solid #FFD500;padding:12px;border-radius:25px;font-weight:800;cursor:pointer;flex:1}
+.opt{background:#fff;color:#111;border:2px solid #FFD500;padding:12px;border-radius:15px;font-weight:800;cursor:pointer;width:100%;margin-top:8px;text-align:left}
+.item{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed #FFD500;font-size:14px;text-align:left}
+.champ{width:100%;padding:12px;border-radius:15px;border:2px solid #FFD500;margin-top:8px;font-size:14px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:12px 18px;border-radius:25px;display:none;z-index:999;font-size:14px}
+#zanaInvisible{position:fixed;top:6px;right:6px;width:28px;height:28px;z-index:1000;opacity:0;cursor:pointer;background:transparent;border:0}
+#zanaCouronne{position:fixed;top:6px;right:6px;width:28px;height:28px;z-index:999;opacity:0;pointer-events:none;font-size:18px;text-align:center;line-height:28px}
+#zanaPanneauChef{position:fixed;z-index:950;display:none;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;border-radius:24px;padding:18px;box-shadow:0 15px 40px #0007;border:3px solid #FFD500;max-width:380px;width:calc(100vw - 20px);max-height:90vh;overflow:auto;text-align:center}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🌍 ZANA GLOBAL MARKET</h1>
+<p>Le Marché du Monde Entier • 195 Pays</p>
+<div style="display:flex;gap:8px;margin-top:10px">
+<button onclick="ouvrirPanierHaut(this)" style="flex:1;padding:10px;border-radius:25px;border:0;font-weight:800">🛒 Panier (<span id="nbPanier">0</span>)</button>
+<button onclick="telechargerApp(event)" style="flex:1;padding:10px;border-radius:25px;border:0;background:#FFD500;font-weight:900">📱 INSTALLER</button>
+</div>
+</header>
+
+<section>
+<h2>💱 Convertisseur • Taux réels du jour • Internet</h2>
+<div style="display:flex;gap:8px;margin-top:10px">
+<input id="montant" value="10000" type="number" style="flex:1;padding:12px;border-radius:15px;border:2px solid #FFD500">
+<select style="padding:12px;border-radius:15px"><option>USD</option><option>EUR</option></select>
+<button onclick="convertir()" style="padding:12px 16px;border-radius:15px;background:#0a1a3a;color:#fff;border:0;font-weight:800">Convertir</button>
+</div>
+<p id="resConv" style="margin-top:10px;font-weight:900;color:#0a1a3a">10 000 USD = 6 134 900 XOF</p>
+<p style="font-size:12px;color:#777">Taux réels du jour • Internet • 195 Pays</p>
+</section>
+
+<section>
+<h2>📜 Règles - Cliquez ici ▼</h2>
+<p style="font-size:13px;line-height:1.7;margin-top:8px">
+Règle 1 : Ne payez jamais avant de voir le produit.<br>
+Règle 2 : Vérifiez le vendeur avec le Chef.<br>
+Règle 3 : Gardez vos preuves de paiement.<br>
+Règle 4 : Signalez tout faux produit.<br>
+<b style="background:#FFD500;padding:4px 8px;border-radius:10px">⚠️ Ne payez jamais sans confirmation du Chef ZANA.</b>
+</p>
+</section>
+
+<section>
+<h2>🛍️ Produits</h2>
+<p id="infoSupabase" style="font-size:13px;color:#777;margin-top:6px">⏳ Chargement de tes produits Supabase...</p>
+<div class="grid" id="gridProduits"></div>
+<button class="btnBleu" style="margin-top:14px" onclick="telechargerApp(event)">⬇️ Télécharger l'App ZANA</button>
+</section>
+
+<footer>
+<p style="font-weight:900;color:#FFD500">🌍 ZANA GLOBAL MARKET</p>
+<p style="font-size:13px;margin:6px 0">Contact • Chef ZANA • +225 07 48 07 19 24</p>
+<button style="background:#25D366;color:#fff" onclick="window.open('https://wa.me/2250748071924?text=Bonjour Chef ZANA','_blank')">💬 Discuter avec le Chef</button>
+<button style="background:#fff;color:#111" onclick="partager()">🔗 Partager le lien du site</button>
+<button style="background:#fff;color:#111" onclick="copier()">📋 Copier le lien du site</button>
+<button style="background:#FFD500" onclick="installerDirect()">📱 Installer l'App</button>
+<button style="background:#fff;color:#111" onclick="ouvrirPanierBas(this)">🛒 Voir mon Panier (<span class="nbPanier2">0</span>)</button>
+<button style="background:#ff4444;color:#fff" onclick="ouvrirSignaler(this)">🚨 Signaler un faux produit</button>
+<p style="font-size:12px;margin-top:12px;color:#ccc">© 2026 ZANA GLOBAL MARKET • 195 Pays</p>
+</footer>
+
+<button id="zanaInvisible" onclick="ouvrirChefSecret()"></button>
+<div id="zanaCouronne">👑</div>
+
+<div id="zanaChefCtx" class="menuOr">
+<button onclick="document.getElementById('zanaChefCtx').style.display='none'" style="float:right;background:#eee;border:0;padding:6px 12px;border-radius:20px;font-weight:800">✕</button>
+<div style="font-size:32px">👑</div>
+<h3>Espace Chef</h3>
+<p>Mon Boss, entrez votre code pour gérer le site.</p>
+<input id="zanaCodeChef" class="champ" type="password" placeholder="Code Chef">
+<button onclick="zanaVerifChef()" style="width:100%;padding:12px;border-radius:25px;background:linear-gradient(135deg,#FFD500,#FFC107);border:2px solid #111;font-weight:900;margin-top:10px;cursor:pointer">✅ Entrer</button>
+<button onclick="document.getElementById('zanaChefCtx').style.display='none'" style="width:100%;padding:11px;border-radius:25px;background:#fff;border:2px solid #FFD500;font-weight:800;margin-top:8px;cursor:pointer">❌ Non, je suis client</button>
+</div>
+
+<div id="zanaPanneauChef">
+<button onclick="document.getElementById('zanaPanneauChef').style.display='none'" style="float:right;background:#eee;border:0;padding:6px 12px;border-radius:20px;font-weight:800">✕</button>
+<div style="font-size:36px">👑</div>
+<h2 style="color:#0a1a3a">Panneau Doré Chef</h2>
+<p style="font-size:13px;color:#555;margin:6px 0 12px">🌍 ZANA GLOBAL MARKET • Bienvenue mon Boss</p>
+<div style="display:flex;gap:8px"><button onclick="toast('✅ Produits dans le panier : ' + panier.length)" style="flex:1;padding:10px;border-radius:15px;border:2px solid #FFD500;background:#fff;font-weight:800">🛒 Panier</button><button onclick="chargerProduits()" style="flex:1;padding:10px;border-radius:15px;border:2px solid #FFD500;background:#fff;font-weight:800">🔄 Recharger</button></div>
+<input id="chefNom" class="champ" placeholder="Nom du produit - ex: Toyota Corolla">
+<input id="chefPrix" class="champ" type="number" placeholder="Prix en FCFA - ex: 5000000">
+<input id="chefImg" class="champ" placeholder="Lien photo - https://...">
+<button class="btnOr" style="margin-top:10px" onclick="zanaAjouterProduitSupabase()">➕ Ajouter le produit dans Supabase</button>
+<button class="btnVert" style="margin-top:8px" onclick="window.open('https://wa.me/2250748071924?text=Bonjour, je suis le Chef','_blank')">💬 Mon WhatsApp</button>
+<button onclick="document.getElementById('zanaPanneauChef').style.display='none'" style="width:100%;padding:11px;border-radius:25px;background:#fff;border:2px solid #FFD500;font-weight:800;margin-top:8px;cursor:pointer">❌ Fermer le panneau</button>
+</div>
+
+<div id="zanaConfirm" class="menuOr">
+<div style="font-size:32px">📱</div>
+<h3>Voulez-vous vraiment<br>télécharger l'app ZANA ?</h3>
+<p>🌍 ZANA GLOBAL MARKET • 195 Pays<br>C'est plus rapide, 1 clic pour revenir.</p>
+<div style="display:flex;gap:8px"><button class="oui" onclick="zanaOui()">✅ Oui</button><button class="non" onclick="zanaNon()">❌ Non</button></div>
+</div>
+
+<div id="zanaPanierHaut" class="menuOr" style="text-align:left">
+<div style="display:flex;justify-content:space-between"><h3>🛒 Panier</h3><button onclick="document.getElementById('zanaPanierHaut').style.display='none'" style="background:#eee;border:0;padding:6px 12px;border-radius:20px;font-weight:800">✕</button></div>
+<div id="zanaPanierHautList"></div>
+<button onclick="commander()" style="width:100%;padding:13px;border-radius:25px;background:#22c55e;color:#fff;border:0;font-weight:900;margin-top:10px">📱 Commander via WhatsApp Chef</button>
+</div>
+
+<div id="zanaPanierOr" class="menuOr" style="text-align:left">
+<div style="display:flex;justify-content:space-between"><h3>🛒 Mon Panier</h3><button onclick="document.getElementById('zanaPanierOr').style.display='none'" style="background:#eee;border:0;padding:6px 12px;border-radius:20px;font-weight:800">✕</button></div>
+<div id="zanaPanierList"></div>
+<button onclick="commander()" style="width:100%;padding:13px;border-radius:25px;background:#22c55e;color:#fff;border:0;font-weight:900;margin-top:10px">📱 Commander via WhatsApp Chef</button>
+<button onclick="document.getElementById('zanaPanierOr').style.display='none'" style="width:100%;padding:11px;border-radius:25px;background:#fff;border:2px solid #FFD500;font-weight:800;margin-top:8px">Fermer</button>
+</div>
+
+<div id="zanaSignalCtx" class="menuOr">
+<button onclick="document.getElementById('zanaSignalCtx').style.display='none'" style="float:right;background:#eee;border:0;padding:6px 12px;border-radius:20px;font-weight:800">✕</button>
+<div style="font-size:32px">🚨</div>
+<h3>Que voulez-vous signalez ?</h3>
+<p>Choisissez, ça part direct dans le WhatsApp du Chef.</p>
+<button class="opt" onclick="signalerChoix('faux')">📦 Un faux produit</button>
+<button class="opt" onclick="signalerChoix('fraude')">⚠️ Un service frauduleux</button>
+<button class="opt" onclick="signalerChoix('imposteur')">🕵️ Un imposteur</button>
+<button onclick="document.getElementById('zanaSignalCtx').style.display='none'" style="width:100%;padding:10px;border-radius:25px;background:#eee;border:0;font-weight:800;margin-top:10px">Fermer</button>
+</div>
+
 <div id="toast"></div>
-<div id="welcome" onclick="if(event.target.id=='welcome')this.style.display='none'"><div class="box"><button class="closeX" onclick="document.getElementById('welcome').style.display='none'">✕</button><div class="top"><div style="font-size:24px">🌍</div><h2>BIENVENUE SUR ZANA</h2><p>Le Marché du Monde Entier • 195 Pays</p></div><div class="mid"><p><b>Achetez et vendez dans le monde entier.</b><br><span style="color:#555;font-size:11px">Voitures • Maisons • Parcelles • Téléphones • Services</span></p><button style="background:#1877f2;color:#fff" onclick="document.getElementById('welcome').style.display='none'">🛒 JE VEUX ACHETER</button><button style="background:#FFC107;color:#111" onclick="document.getElementById('welcome').style.display='none';window.open('https://wa.me/2250748071924?text=Bonjour Chef, je veux vendre','_blank')">💼 JE VEUX VENDRE</button><button style="background:#eee" onclick="document.getElementById('welcome').style.display='none'">Entrer sur le site ✕</button></div></div></div>
-<header><b onclick="logoClick()">🌍 ZANA GLOBAL MARKET<br><span style="font-size:11px;color:#FFD500">🌍 195 Pays • Vision = Réalité</span></b><div><button onclick="showTab('accueil')">🏠 Accueil</button></div></header>
-<nav><button class="active">🏠 Accueil</button><button>🛒 Boutique - Tout</button><button>🚗 Voitures</button><button>🏍️ Motos</button><button>🏠 Maisons</button><button>📱 Téléphones</button><button>💼 Services</button><button>🎥 Vidéos Pub</button><button>💰 Tarifs et Mode de Paiement</button><button>ℹ️ À Propos</button><button>📞 Contact</button><button>🛒 Panier (<span id="cartCount">0</span>)</button></nav>
-<div id="cover"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&q=70&auto=format&fit=crop"><span>ZANA GLOBAL MARKET • 195 Pays • Achetez & Vendez • Vision = Réalité</span></div>
-<div style="background:#7C3AED;color:#fff;margin:10px;padding:20px 16px;border-radius:24px;text-align:center"><div style="font-size:32px">📱</div><h2 style="color:#fff;font-size:22px">Installe ZANA sur ton téléphone</h2><p style="font-size:14px;margin:8px 0">C'est plus rapide, tu retrouves le site en 1 clic.</p><button onclick="telechargerApp()" style="background:linear-gradient(135deg,#FFD500,#FFC107);color:#111;border:0;padding:14px 20px;border-radius:25px;font-weight:800;width:100%;cursor:pointer;font-size:15px">📱 INSTALLER L'APP MAINTENANT</button><p style="font-size:12px;color:#ddd;margin-top:10px">🌍 Site Officiel : https://zana-global-market.vercel.app</p></div>
-<div class="section"><h2>📷 Voulez-vous vendre un produit ou un service ?<br>🎥 Voulez-vous mettre en ligne une ou des vidéo(s) ?</h2><p style="color:#444;font-size:14px">Envoyez 3 à 5 photos claires + Nom + Prix + Ville + Pays + WhatsApp.<br>🎥 Vidéos = PUBLICITE / PROMOTION seulement, pas à vendre.</p><button class="bigBtn" style="background:#25D366;color:#fff" onclick="window.open('https://wa.me/2250748071924?text=Bonjour Chef, je veux vendre','_blank')">💬 WhatsApp 1 • +225 07 48 07 19 24</button><button class="bigBtn" style="background:#128C7E;color:#fff" onclick="window.open('https://wa.me/2250140543815?text=Bonjour Chef, je veux vendre','_blank')">💬 WhatsApp 2 • +225 01 40 54 38 15</button><button class="bigBtn" style="background:#229ED9;color:#fff" onclick="window.open('https://t.me/+2250140543815','_blank')">✈️ Telegram • +225 01 40 54 38 15</button></div>
-<div style="background:#fff;margin:10px;padding:20px 16px;border-radius:24px;box-shadow:0 2px 10px #0001;text-align:center"><h2 style="font-size:24px;line-height:1.3">🔍 Rechercher votre pays,<br>votre catégorie, votre<br>monnaie</h2><p style="font-size:14px;color:#555;margin:12px 0 16px">🌍 Choisis ton pays • 🛍️ Choisis ta catégorie • 💱<br>Choisis ta monnaie, puis tape ta recherche.</p><select id="paysF" onchange="render()"></select><select id="cat" onchange="render()"></select><select id="monnaieF" onchange="render()"></select><input id="q" placeholder="🔍 Rechercher produit, ville..." oninput="debounceRender()" style="padding:16px 14px;border-radius:18px;border:2.5px solid #111;font-size:16px;outline:none"><div class="chips"><button>🚗 Voiture</button><button>🏍️ Moto</button><button>📱 Téléphone</button><button>🏠 Maison</button><button>💼 Services</button><button>👟 Chaussures</button></div><p id="supaStatus" style="font-size:13px;color:#666"></p></div>
-<div id="countBox" style="background:#fff;margin:10px;padding:14px 12px;border-radius:20px;box-shadow:0 2px 10px #0001;border-top:3px solid #FFD500;text-align:center"><div style="display:flex;justify-content:center;gap:8px"><div style="flex:1;background:#eef2ff;padding:10px 6px;border-radius:16px"><div id="cFiltre" style="font-size:22px;font-weight:900;color:#1877f2">6</div><div style="font-size:11px;color:#555;font-weight:700">🔍 RÉSULTATS</div></div><div style="flex:1;background:#fff7e0;padding:10px 6px;border-radius:16px"><div id="cTotal" style="font-size:22px;font-weight:900;color:#B45309">6</div><div style="font-size:11px;color:#555;font-weight:700">📦 TOTAL</div></div><div style="flex:1;background:#ecfdf5;padding:10px 6px;border-radius:16px"><div style="font-size:22px;font-weight:900;color:#16a34a">195</div><div style="font-size:11px;color:#555;font-weight:700">🌍 PAYS</div></div></div><p id="countInfo" style="font-weight:800;margin-top:10px;color:#1877f2;font-size:16px">6 produit(s) trouvé(s) • 195 Pays</p><p id="countDetail" style="font-size:12px;color:#888">Tous les pays (195) • Toutes catégories (32) • Toutes monnaies (116)</p></div>
-<div style="background:#fff;margin:10px;padding:20px 16px 14px;border-radius:24px;box-shadow:0 2px 10px #0001;text-align:center;border-top:3px solid #FFD500"><div style="font-size:30px">🔥</div><h2 style="font-size:22px;line-height:1.3">Produits & Services<br>Populaires - 195 Pays</h2><div style="display:inline-block;background:linear-gradient(135deg,#16a34a,#00c853);color:#fff;padding:7px 18px;border-radius:25px;font-size:13px;font-weight:800;margin:8px 0">⚡ RAPIDE</div><p style="font-size:13px;color:#666">Les meilleures offres du jour • 195 Pays ensemble 🙏</p></div>
-<div id="list" class="grid"></div>
-<div style="text-align:center;padding:0 10px 10px"><button onclick="telechargerApp()" style="background:#0a1a3a;color:#FFD500;border:2px solid #FFD500;padding:14px 28px;border-radius:25px;font-weight:800;font-size:15px;cursor:pointer">⬇️ Télécharger l'App ZANA</button></div>
-<div class="section"><h2>🎥 Vidéos Pub - Elles jouent toutes seules</h2><video src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" autoplay muted loop playsinline preload="auto" controls onclick="zanaOpen(this.currentSrc,true)"></video><p style="font-size:12px;color:#666;margin-top:6px">Clique sur une vidéo pour plein écran • ⬇️ Télécharger dans le plein écran</p></div>
-<div class="section"><h2>💰 Tarifs Vendeur</h2><p>1 semaine = 2000 F / 3 € / 3 $ • 1 mois = 6000 F / 9 € / 10 $ • 3 mois = 34000 F / 52 € / 57 $<br>Le produit disparaît tout seul à la fin.</p><button class="bigBtn" style="background:#25D366;color:#fff" onclick="window.open('https://wa.me/2250748071924?text=Bonjour Chef, je veux payer pour publier','_blank')">📱 Payer sur WhatsApp</button><details><summary style="background:#7C3AED;color:#fff">💰 Tarifs et Mode de Paiement - Cliquez ici ▼</summary><table><tr><th>Durée</th><th>Jours</th><th>Afrique Franco</th><th>Europe</th><th>Dollar</th></tr><tr><td>1 semaine</td><td>7</td><td>2 000 F</td><td>3 €</td><td>3 $</td></tr><tr><td>2 semaines</td><td>14</td><td>3 500 F</td><td>5 €</td><td>6 $</td></tr><tr><td>3 semaines</td><td>21</td><td>5 500 F</td><td>8 €</td><td>9 $</td></tr><tr><td>1 mois</td><td>30</td><td>6 000 F</td><td>9 €</td><td>10 $</td></tr><tr><td>2 mois</td><td>60</td><td>11 500 F</td><td>18 €</td><td>19 $</td></tr><tr><td>3 mois</td><td>90</td><td>34 000 F</td><td>52 €</td><td>57 $</td></tr><tr><td>4 mois</td><td>120</td><td>45 500 F</td><td>70 €</td><td>76 $</td></tr></table><h2 style="margin-top:20px">💰 Mode de Paiement</h2><p>1er clic ouvre, 2ème clic ferme.</p><div class="payGrid"><button style="background:#1DC4F2" onclick="openPay('wave')">🌊 Wave</button><button style="background:#FF7900" onclick="openPay('orange')">🍊 Orange Money</button><button style="background:#2563EB" onclick="openPay('pi')">🟣 PI-SPI Alias</button><button style="background:#000" onclick="openPay('virement')">🏦 Virement</button></div><div id="payInfo" class="payBox"><b>Clique sur un mode de paiement.</b></div></details><details><summary style="background:#0a1a3a;color:#fff">🆘 Aide ▼</summary><p style="margin-top:10px">1. Écris le nom dans Rechercher<br>2. Choisis ton pays, ta catégorie, ta monnaie<br>3. Clique WhatsApp pour commander.<br>Ne paye jamais avant de voir le produit.</p></details><details><summary style="background:linear-gradient(135deg,#FFD500,#FFC107);color:#111">📜 Règles - Cliquez ici ▼</summary><div style="background:#fff;padding:16px;border-radius:14px;margin-top:10px;text-align:left;line-height:1.8;font-size:14px"><p><b>📜 Règle 1 :</b> Dis la vérité sur ton produit. Pas de faux prix, pas de fausse photo.</p><p><b>📜 Règle 2 :</b> Respecte le client. Réponds vite sur WhatsApp, dis la vérité sur l état.</p><p><b>📜 Règle 3 :</b> Pas de produit interdit. Pas d arnaque, pas de fichier dangereux.</p><p><b>📜 Règle 4 :</b> Si tu as un problème, parle au Chef sur WhatsApp, ne te bats pas avec le client.</p><div style="background:#FFF3CD;padding:16px 18px;margin-top:12px;border-radius:20px;font-size:15px;line-height:1.7;text-align:justify;color:#111"><b>⚠️ Ne payez jamais avant de voir le produit ou le service. Paiement produit ou service = Direct Vendeur ↔ Client. Ne téléchargez jamais un fichier .exe / .apk d un vendeur. Si suspect, cliquez sur 🚨 Signaler un faux produit ou service.</b></div><p style="font-size:12px;color:#888;margin-top:10px">Ceci est le dernier message des Règles. Merci de respecter les Règles, 195 Pays ensemble 🙏</p></div></details></div>
-<div class="conv"><h2 style="color:#fff">💱 Convertisseur - Taux Réels du Jour - 195 Pays</h2><input id="convAmt" type="number" value="10000"><select id="convFrom"></select><select id="convTo"></select><button onclick="convertir()">💱 Convertir</button><p id="convRes" style="margin-top:10px;font-weight:800"></p></div>
-<footer style="background:#0a1a3a;color:#fff;padding:30px 16px 20px;text-align:center;margin-top:20px;border-top:3px solid #FFD500"><h2 style="color:#fff;font-size:22px">🌍 ZANA GLOBAL MARKET</h2><p style="color:#FFD500;font-weight:800;font-size:13px">✨ LE MARCHÉ DU MONDE ENTIER • 195 PAYS ✨</p><p style="color:#ccc;font-size:14px;line-height:1.9;margin-top:14px">📞 <b style="color:#fff">Contact Chef :</b><br>WhatsApp 1 : +225 07 48 07 19 24<br>WhatsApp 2 : +225 01 40 54 38 15<br>Telegram : +225 01 40 54 38 15<br><br>📧 <b style="color:#fff">Emails :</b><br><a href="mailto:Coulibalyzanaousmane@yahoo.fr" style="color:#FFD500">Coulibalyzanaousmane@yahoo.fr</a><br><a href="mailto:zanzedsonousmanecoulibaly@gmail.com" style="color:#FFD500">zanzedsonousmanecoulibaly@gmail.com</a><br><br>🌍 <b style="color:#fff">Site Officiel :</b><br><a href="https://zana-global-market.vercel.app/" style="color:#25D366;font-weight:800">https://zana-global-market.vercel.app/</a></p><div style="background:#ffffff22;padding:12px 16px;border-radius:20px;display:inline-block;margin-top:14px;border:1px solid #FFD50066"><b>🌍 Merci à vous, 195 Pays ensemble 🙏 •<br>Vision = Réalité</b></div><div style="display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:18px"><button onclick="window.open('https://wa.me/2250748071924?text=Bonjour Chef ZANA','_blank')" style="background:#25D366;color:#fff;border:0;padding:12px 28px;border-radius:25px;font-weight:800;font-size:15px;cursor:pointer">💬 Discuter avec le Chef</button><button onclick="window.open('https://zana-global-market.vercel.app/','_blank')" style="background:#fff;color:#0a1a3a;border:0;padding:12px 28px;border-radius:25px;font-weight:800;font-size:15px;cursor:pointer">🔗 Partager le lien du site</button><button onclick="copierLien()" style="background:linear-gradient(135deg,#FFD500,#FFC107);color:#111;border:2px solid #fff;border-radius:25px;font-weight:800;font-size:15px;cursor:pointer;padding:12px 28px">📋 Copier le lien du site</button><button onclick="telechargerApp()" style="background:#7C3AED;color:#fff;border:0;padding:12px 28px;border-radius:25px;font-weight:800;font-size:15px;cursor:pointer">📱 Installer l'App</button><button onclick="openPopup('popPanier')" style="background:#1877f2;color:#fff;border:0;padding:12px 28px;border-radius:25px;font-weight:800;font-size:15px;cursor:pointer">🛒 Voir mon Panier (<span id="cartCount2">0</span>)</button></div><p style="margin-top:18px;font-size:13px;color:#aaa">📍 Abidjan, Côte d'Ivoire - 195 Pays<br>ZANA GLOBAL MARKET © 2026 • Vision = Réalité • Tous droits réservés</p><button onclick="window.open('https://wa.me/2250748071924?text=Bonjour Chef, je veux signaler un faux produit','_blank')" style="background:#e11d48;color:#fff;border:0;padding:14px 20px;border-radius:25px;font-weight:800;font-size:15px;cursor:pointer;width:100%;margin-top:14px">🚨 Signaler un faux produit ou service</button></footer>
-<div id="popContact" class="popupMenu"><button class="close" onclick="closePopup()">✕</button><h2>📞 Contact</h2><p>WhatsApp 1 : +225 07 48 07 19 24<br>WhatsApp 2 : +225 01 40 54 38 15<br>Telegram : +225 01 40 54 38 15<br>Site : https://zana-global-market.vercel.app/</p></div>
-<div id="popApropos" class="popupMenu"><button class="close" onclick="closePopup()">✕</button><h2>ℹ️ À Propos</h2><p>ZANA GLOBAL MARKET - Le Marché du Monde Entier - 195 Pays. Vision = Réalité.</p></div>
-<div id="popTarifs" class="popupMenu"><button class="close" onclick="closePopup()">✕</button><h2>💰 Tarifs et Mode de Paiement</h2><p>1 semaine = 2000 F / 3 € / 3 $<br>1 mois = 6000 F / 9 € / 10 $<br>3 mois = 34000 F / 52 € / 57 $</p><div class="payGrid"><button style="background:#1DC4F2" onclick="openPay('wave')">🌊 Wave</button><button style="background:#FF7900" onclick="openPay('orange')">🍊 Orange</button><button style="background:#2563EB" onclick="openPay('pi')">🟣 PI-SPI</button><button style="background:#000" onclick="openPay('virement')">🏦 Virement</button></div><div id="payInfo2" class="payBox"><b>Clique sur un mode de paiement.</b></div></div>
-<div id="popPanier" class="popupMenu"><button class="close" onclick="closePopup()">✕</button><h2>🛒 Panier</h2><div id="popCartList">Votre panier est vide.</div></div>
-<div id="popInstall" style="position:fixed;top:105px;left:10px;right:10px;background:#fff;border-radius:16px;padding:18px;box-shadow:0 10px 30px #0005;z-index:400;display:none;max-height:75vh;overflow:auto"><button onclick="document.getElementById('popInstall').style.display='none'" style="float:right;background:#eee;border:0;padding:6px 12px;border-radius:20px;font-weight:800;cursor:pointer">✕</button><h2>📱 Installer ZANA</h2><p id="installTxt" style="line-height:1.8;margin-top:10px"></p><button onclick="document.getElementById('popInstall').style.display='none'" style="width:100%;padding:12px;border:0;border-radius:20px;background:#FFD500;font-weight:800;cursor:pointer;margin-top:10px">OK, j ai compris</button></div>
-<div id="zanaLight"><img id="zanaImg" style="display:none"><video id="zanaVid" style="display:none" controls playsinline loop></video><div id="zanaBar"><button onclick="zanaZoom(0.3)">🔍 + Zoom</button><button onclick="zanaZoom(-0.3)">🔍 - Zoom</button><button onclick="zanaFull()">⛶ Plein écran</button><button onclick="zanaDown()">⬇️ Télécharger</button><button onclick="zanaClose()" style="background:#e11d48!important;color:#fff!important">✕ Fermer</button></div><p style="color:#ccc;font-size:12px;margin-top:8px">Pince avec 2 doigts pour zoomer • Glisse pour voir</p></div>
+
 <script>
-var SUPABASE_URL="https://cifypzoizqqzediyaduy.supabase.co";var SUPABASE_KEY="sb_publishable_D0mS6XXDvMLubCqWVste5g_GcGesdLn";
-var SITE_URL="https://zana-global-market.vercel.app/";
-var CHEF_PASS="Zedess2026-2526";
-var PAYS="Côte d'Ivoire,Ghana,Nigeria,Sénégal,Mali,Guinée,Burkina Faso,Togo,Bénin,Niger,Cameroun,Afrique du Sud,Kenya,Maroc,Algérie,Tunisie,Égypte,Angola,France,Canada,USA,Royaume-Uni,Dubaï,Arabie Saoudite,Inde,Chine,Brésil,Congo,Gabon,Tchad,Centrafrique,Guinée Équatoriale,Guinée-Bissau,Cap-Vert,Liberia,Sierra Leone,Gambie,Mauritanie,Libye,Soudan,Soudan du Sud,Éthiopie,Érythrée,Djibouti,Somalie,Tanzanie,Ouganda,Rwanda,Burundi,Zambie,Mozambique,Madagascar,Maurice,Seychelles,Botswana,Namibie,Eswatini,Lesotho,Malawi,Zimbabwe,RD Congo,Comores,Mayotte,Réunion,Sao Tomé,Japon,Corée du Sud,Thaïlande,Vietnam,Indonésie,Malaisie,Singapour,Philippines,Pakistan,Bangladesh,Népal,Sri Lanka,Australie,Nouvelle-Zélande,Allemagne,Italie,Espagne,Portugal,Pays-Bas,Belgique,Suisse,Autriche,Suède,Norvège,Danemark,Finlande,Irlande,Grèce,Pologne,Tchéquie,Hongrie,Roumanie,Bulgarie,Croatie,Serbie,Ukraine,Russie,Turquie,Mexique,Argentine,Chili,Colombie,Pérou,Venezuela,Équateur,Bolivie,Paraguay,Uruguay,Cuba,Rép. Dominicaine,Haïti,Jamaïque,Panama,Costa Rica,Guatemala,Iran,Irak,Israël,Palestine,Jordanie,Liban,Syrie,Oman,Qatar,Koweït,Bahreïn,Kazakhstan,Ouzbékistan,Afghanistan,Myanmar,Cambodge,Laos,Mongolie,Taïwan,Hong Kong,Fidji,Papouasie,Luxembourg,Malte,Islande,Estonie,Lettonie,Lituanie,Slovénie,Slovaquie,Bosnie,Albanie,Macédoine,Monténégro,Moldavie,Biélorussie,Géorgie,Arménie,Azerbaïdjan,Turkménistan,Tadjikistan,Kirghizistan,Belize,Honduras,Nicaragua,Salvador,Trinité-et-Tobago,Barbade,Bahamas,Guyana,Suriname,Guyane,Martinique,Guadeloupe,Polynésie,Nouvelle-Calédonie,Andorre,Liechtenstein,Saint-Marin,Monaco,Vatican,Yémen,Brunei,Timor-Leste,Bhoutan,Maldives,Chypre,Bermudes,Îles Caïmans,Aruba,Curaçao,Groenland,Îles Féroé,Gibraltar,Saint-Martin,Autre Pays".split(",");
-var CATS="Voiture,Moto,Camion,Téléphone,Ordinateur,Électronique,Bijoux,Maison,Appartement,Parcelle,Terrain,Nourriture,Vêtements,Chaussures,Services,Meubles,Animaux,Sport,Beauté,Santé,Éducation,Agriculture,Pièces Auto,Hôtel,Voyage,Vidéo Publicitaire,Formation,Emploi,Jeux,Bébés,Vélos,Bateaux".split(",");
-var MON="XOF:FCFA Ouest,XAF:FCFA Centre,NGN:Naira,GHS:Cedi,USD:Dollar US,EUR:Euro,GBP:Livre,CAD:Dollar CA,CHF:Franc,TRY:Lire,INR:Roupie,CNY:Yuan,JPY:Yen,KRW:Won,BRL:Real,MXN:Peso,AUD:Dollar AU,RUB:Rouble,AOA:Kwanza,MZN:Metical,MGA:Ariary,MUR:Roupie MU,BWP:Pula,NAD:Dollar NA,ZMW:Kwacha,KES:Shilling KE,UGX:Shilling UG,TZS:Shilling TZ,ZAR:Rand,EGP:Livre EG,MAD:Dirham,DZD:Dinar DZ,TND:Dinar TN,ETB:Birr,SOS:Shilling SO,SDG:Livre SD,LYD:Dinar LY,ERN:Nakfa,KMF:Franc KM,CVE:Escudo,STN:Dobra,GMD:Dalasi,GNF:Franc GN,SLL:Leone,LRD:Dollar LR,RWF:Franc RW,CDF:Franc CD,SSP:Livre SS,AED:Dirham AE,SAR:Riyal SA,QAR:Riyal QA,KWD:Dinar KW,BHD:Dinar BH,OMR:Rial OM,JOD:Dinar JO,LBP:Livre LB,ILS:Shekel,PKR:Roupie PK,BDT:Taka,THB:Baht,VND:Dong,IDR:Roupie ID,PHP:Peso PH,MYR:Ringgit,SGD:Dollar SG,HKD:Dollar HK,NZD:Dollar NZ,PLN:Zloty,CZK:Couronne CZ,HUF:Forint,RON:Leu,BGN:Lev,HRK:Kuna,RSD:Dinar RS,UAH:Hryvnia,ISK:Couronne IS,NOK:Couronne NO,SEK:Couronne SE,DKK:Couronne DK,ARS:Peso AR,CLP:Peso CL,COP:Peso CO,PEN:Sol,PYG:Guarani,UYU:Peso UY,VEF:Bolivar,DOP:Peso DO,HTG:Gourde,JMD:Dollar JM,PAB:Balboa,CRC:Colon,GTQ:Quetzal,IRR:Rial,IQD:Dinar IQ,SYP:Livre SY,KZT:Tenge,UZS:Som,AFN:Afghani,NPR:Roupie NP,LKR:Roupie LK,MMK:Kyat,KHR:Riel,LAK:Kip,MNT:Tugrik,TWD:Dollar TW,FJD:Dollar FJ,PGK:Kina,PI:Pi,BTC:Bitcoin,USDT:USDT,ETH:Ethereum".split(",");
-var TAUX={USD:1,EUR:0.92,GBP:0.79,XOF:600,XAF:600,NGN:1500,GHS:15,CAD:1.36,CHF:0.88,TRY:34,INR:83,CNY:7.2,JPY:150,KRW:1350,BRL:5,MXN:17,AUD:1.5,RUB:90,AOA:850,MZN:63,MGA:4500,MUR:46,BWP:13.5,NAD:18,ZMW:26,KES:130,UGX:3700,TZS:2600,ZAR:18,EGP:48,MAD:10,DZD:134,TND:3.1,ETB:120,SOS:570,SDG:600,LYD:4.8,ERN:15,KMF:490,CVE:110,STN:22,GMD:68,GNF:8600,SLL:22000,LRD:190,RWF:1300,CDF:2800,SSP:3000,AED:3.67,SAR:3.75,QAR:3.64,KWD:0.30,BHD:0.37,OMR:0.38,JOD:0.71,LBP:89500,ILS:3.7,PKR:278,BDT:110,THB:35,VND:25000,IDR:15500,PHP:58,MYR:4.6,SGD:1.34,HKD:7.8,NZD:1.6,PLN:4,CZK:23,HUF:360,RON:4.6,BGN:1.8,HRK:7,RSD:108,UAH:40,ISK:140,NOK:10.5,SEK:10.4,DKK:6.8,ARS:900,CLP:950,COP:4100,PEN:3.7,PYG:7400,UYU:40,VEF:36,DOP:59,HTG:132,JMD:157,PAB:1,CRC:520,GTQ:7.8,IRR:42000,IQD:1310,SYP:13000,KZT:450,UZS:12700,AFN:70,NPR:133,LKR:300,MMK:2100,KHR:4100,LAK:21000,MNT:3400,TWD:31,FJD:2.2,PGK:3.9,PI:0.5,BTC:0.000015,USDT:1,ETH:0.0003};
-function remplirMenus(){
-var pf=document.getElementById('paysF');if(pf){pf.innerHTML='<option value="">🌍 Tous les pays - 195 Pays - Monde Entier</option>';PAYS.forEach(function(x){var o=document.createElement('option');o.textContent=x;pf.appendChild(o);});}
-var cf=document.getElementById('cat');if(cf){cf.innerHTML='<option value="">🛍️ Toutes catégories - 32 Catégories</option>';CATS.forEach(function(x){var o=document.createElement('option');o.textContent=x;cf.appendChild(o);});}
-var mf=document.getElementById('monnaieF');if(mf){mf.innerHTML='<option value="">💱 Toutes monnaies - 116 Monnaies</option>';MON.forEach(function(x){var p=x.split(':');var o=document.createElement('option');o.value=p[0].trim();o.textContent=p[1].trim()+' - '+p[0].trim();mf.appendChild(o);});}
-var cfr=document.getElementById('convFrom'),cto=document.getElementById('convTo');if(cfr&&cfr.options.length<2){cfr.innerHTML='';cto.innerHTML='';MON.forEach(function(x){var p=x.split(':');var o1=document.createElement('option');o1.value=p[0].trim();o1.textContent=p[1].trim()+' - '+p[0].trim();cfr.appendChild(o1);var o2=document.createElement('option');o2.value=p[0].trim();o2.textContent=p[1].trim()+' - '+p[0].trim();cto.appendChild(o2);});cfr.value='USD';cto.value='XOF';}
+/* ===== SUPABASE - METS TES 2 LIGNES ICI, MON BOSS ===== */
+const SUPABASE_URL = "METS_TON_URL_ICI";
+const SUPABASE_KEY = "METS_TA_CLE_ANON_ICI";
+/* =============================================== */
+var panier = [];
+try { panier = JSON.parse(localStorage.getItem('zanaPanier') || '[]'); } catch(e){ panier = []; }
+if(!Array.isArray(panier)){ panier = []; }
+function majNb(){
+document.getElementById('nbPanier').textContent = panier.length;
+var el2 = document.querySelector('.nbPanier2');
+if(el2){ el2.textContent = panier.length; }
 }
-var fallbackProducts=[{id:1,nom:"Chaussures blanches - Homme / Femme",prix:"15 000 F",pays:"Côte d'Ivoire",cat:"Chaussures",img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&q=70&auto=format&fit=crop",expires_at:null},{id:2,nom:"Chaussures blanches - Sport",prix:"18 000 F",pays:"Côte d'Ivoire",cat:"Chaussures",img:"https://images.unsplash.com/photo-1549298916-b41d501d3772?w=800&q=70&auto=format&fit=crop",expires_at:null},{id:3,nom:"Voiture Toyota - Tres propre",prix:"3 500 000 F",pays:"Côte d'Ivoire",cat:"Voiture",img:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&q=70&auto=format&fit=crop",expires_at:null},{id:4,nom:"iPhone 13 Pro - Neuf",prix:"350 000 F",pays:"Nigeria",cat:"Téléphone",img:"https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=800&q=70&auto=format&fit=crop",expires_at:null},{id:5,nom:"Maison 4 pieces - Abidjan",prix:"25 000 000 F",pays:"Côte d'Ivoire",cat:"Maison",img:"https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=800&q=70&auto=format&fit=crop",expires_at:null},{id:6,nom:"Service de Construction - Devis gratuit",prix:"Sur devis",pays:"Ghana",cat:"Services",img:"https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800&q=70&auto=format&fit=crop",expires_at:null}];
-var products=fallbackProducts.slice();var cart=[];try{cart=JSON.parse(localStorage.getItem('zana_cart')||'[]');}catch(e){cart=[];}var curCat="";
-function isExpired(p){if(!p.expires_at)return false;return new Date(p.expires_at)<new Date();}
-function render(){try{
-var q=(document.getElementById('q').value||'').toLowerCase();var pfv=document.getElementById('paysF').value;var cfv=document.getElementById('cat').value;var mfv=document.getElementById('monnaieF').value;
-var list=products.filter(function(p){return !isExpired(p);}).filter(function(p){if(curCat&&p.cat.indexOf(curCat)===-1)return false;if(q&&p.nom.toLowerCase().indexOf(q)===-1&&p.pays.toLowerCase().indexOf(q)===-1)return false;if(pfv&&p.pays.indexOf(pfv)===-1)return false;if(cfv&&p.cat.indexOf(cfv)===-1)return false;if(mfv&&(mfv==='XOF'||mfv==='XAF')){if(p.prix.indexOf('F')===-1)return false;}return true;});
-var html=list.map(function(p){return cardHTML(p);}).join('');if(!html)html='<p style="padding:20px;text-align:center">Aucun produit trouve. Efface la recherche.</p>';
-var el=document.getElementById('list');if(el)el.innerHTML=html;
-var cfEl=document.getElementById('cFiltre');if(cfEl)cfEl.textContent=list.length;var ctEl=document.getElementById('cTotal');if(ctEl)ctEl.textContent=products.length;var ci=document.getElementById('countInfo');if(ci)ci.textContent=list.length+' produit(s) trouvé(s) • 195 Pays';
-}catch(e){}}
-function cardHTML(p){
-var lk=8,dk=2,ht=13,vw=193,cm=0,dl=parseInt(localStorage.getItem('zana_dl_count_'+p.id)||'12');
-var s1="flex:1;padding:8px;border-radius:20px;border:1px solid #ddd;background:#f8f8f8;font-weight:700;cursor:pointer;font-size:13px";var s2="flex:1;padding:9px;border-radius:20px;border:0;cursor:pointer;font-weight:800;font-size:13px";
-var likeOn=localStorage.getItem('zana_mine_'+p.id+'_like')==='1'?' react-active like':'';
-var disOn=localStorage.getItem('zana_mine_'+p.id+'_dislike')==='1'?' react-active dislike':'';
-var heartOn=localStorage.getItem('zana_mine_'+p.id+'_heart')==='1'?' react-active heart':'';
-var viewOn=localStorage.getItem('zana_mine_'+p.id+'_view')==='1'?' react-active view':'';
-var dlOn=localStorage.getItem('zana_mine_'+p.id+'_download')==='1'?' react-active download':'';
-return '<div class="card"><img src="'+p.img+'" onclick="zanaOpen(\''+p.img+'\',false)"><div class="p"><b>'+p.nom+'</b><div class="price">'+p.prix+'</div><div style="font-size:13px;color:#555">'+p.pays+' • '+p.cat+'</div><div style="display:flex;gap:6px;margin-top:10px"><button class="react-btn like'+likeOn+'" style="'+s1+'" onclick="reactP('+p.id+',\'like\',this)">👍 <span>'+lk+'</span></button><button class="react-btn dislike'+disOn+'" style="'+s1+'" onclick="reactP('+p.id+',\'dislike\',this)">👎 <span>'+dk+'</span></button><button class="react-btn heart'+heartOn+'" style="'+s1+';color:#e11d48" onclick="reactP('+p.id+',\'heart\',this)">❤️ <span>'+ht+'</span></button><button class="react-btn view'+viewOn+'" style="'+s1+'" onclick="reactP('+p.id+',\'view\',this)">👁️ <span>'+vw+'</span></button></div><div style="display:flex;gap:6px;margin-top:6px"><button style="'+s2+';background:#e4e6eb" onclick="addCart('+p.id+')">🛒 Panier</button><button style="'+s2+';background:#25D366;color:#fff" onclick="window.open(\'https://wa.me/2250748071924?text=Bonjour, je veux : '+encodeURIComponent(p.nom)+'\',\'_blank\')">🟢 WhatsApp</button><button style="'+s2+';background:#e4e6eb" onclick="shareP(\''+p.nom+'\')">↗️ Partager</button><button style="'+s2+';background:#e11d48;color:#fff" onclick="window.open(\'https://wa.me/2250748071924?text=Bonjour Chef, je veux signaler : '+encodeURIComponent(p.nom)+'\',\'_blank\')">🚨 Signaler</button></div><div style="display:flex;gap:6px;margin-top:6px"><button style="'+s2+';background:#eef2ff;width:100%" onclick="commentP('+p.id+')">💬 Commenter • <span>'+cm+'</span> commentaire(s)</button></div><div id="cbox-'+p.id+'" style="display:none;margin-top:8px"><input id="cinput-'+p.id+'" placeholder="Ecris ton commentaire..." style="width:100%;padding:10px;border-radius:12px;border:1px solid #ccc"><button style="width:100%;margin-top:6px;padding:10px;border:0;border-radius:20px;background:#1877f2;color:#fff;font-weight:800;cursor:pointer" onclick="sendComment('+p.id+')">Envoyer commentaire</button><div id="clist-'+p.id+'" style="margin-top:8px;font-size:13px;color:#333"></div></div><div style="display:flex;gap:6px;margin-top:6px"><button class="react-btn download'+dlOn+'" style="'+s2+';background:linear-gradient(135deg,#FFD500,#FFC107);color:#111;width:100%;border:1px solid #fff" onclick="downloadP2('+p.id+',\''+p.img+'\',this)">⬇️ Télécharger • <span>'+dl+'</span></button></div></div></div>';}
-function reactP(id,type,btn){var k='zana_mine_'+id+'_'+type;var mine=localStorage.getItem(k)==='1';var span=btn.querySelector('span');var cur=span?parseInt(span.textContent)||0:0;if(mine){localStorage.setItem(k,'0');btn.classList.remove('react-active');if(span)span.textContent=cur-1;}else{localStorage.setItem(k,'1');btn.classList.add('react-active');if(span)span.textContent=cur+1;btn.style.transform='scale(.90)';setTimeout(function(){btn.style.transform='';},150);}}
-function downloadP2(id,img,btn){var k='zana_mine_'+id+'_download';var kc='zana_dl_count_'+id;var mine=localStorage.getItem(k)==='1';var span=btn.querySelector('span');var cur=span?parseInt(span.textContent)||12:12;if(mine){localStorage.setItem(k,'0');btn.classList.remove('react-active');if(span)span.textContent=cur-1;localStorage.setItem(kc,cur-1);}else{localStorage.setItem(k,'1');btn.classList.add('react-active');if(span)span.textContent=cur+1;localStorage.setItem(kc,cur+1);var a=document.createElement('a');a.href=img;a.download='ZANA-'+Date.now();a.target='_blank';document.body.appendChild(a);a.click();a.remove();toast('⬇️ Téléchargement lancé');}}
-function commentP(id){var b=document.getElementById('cbox-'+id);if(b)b.style.display=(b.style.display==='none'?'block':'none');}
-function sendComment(id){var inp=document.getElementById('cinput-'+id);if(!inp||!inp.value.trim()){toast('Ecris ton commentaire');return;}var l=document.getElementById('clist-'+id);if(l)l.innerHTML+='<p style="background:#f0f2f5;padding:8px;border-radius:12px;margin-top:6px">💬 '+inp.value+'</p>';inp.value='';toast('Merci, commentaire envoye');}
-function addCart(id){var p=products.find(function(x){return x.id==id});if(!p)return;cart.push({nom:p.nom,prix:p.prix});try{localStorage.setItem('zana_cart',JSON.stringify(cart));}catch(e){}document.getElementById('cartCount').textContent=cart.length;document.getElementById('cartCount2').textContent=cart.length;toast('Ajouté au Panier : '+p.nom);}
-function shareP(n){var u=SITE_URL;if(navigator.share){navigator.share({title:n,text:n,url:u})}else{window.open('https://wa.me/?text='+encodeURIComponent(n+' - '+u),'_blank')}}
-function showTab(id,btn){curCat="";if(id==='voitures')curCat="Voiture";if(id==='motos')curCat="Moto";if(id==='maisons')curCat="Maison";if(id==='phones')curCat="Téléphone";if(id==='services')curCat="Services";if(id==='pub')curCat="Vidéo Publicitaire";render();}
-function openPopup(id){document.querySelectorAll('.popupMenu').forEach(function(e){e.style.display='none'});var el=document.getElementById(id);if(el)el.style.display='block';if(id=='popPanier'){var c2=[];try{c2=JSON.parse(localStorage.getItem('zana_cart')||'[]');}catch(e){c2=[];}document.getElementById('popCartList').innerHTML=c2.length?c2.map(function(c){return '<p>🛒 '+c.nom+' - '+c.prix+'</p>';}).join('')+'<button class="bigBtn" style="background:#25D366;color:#fff" onclick="window.open(\'https://wa.me/2250748071924?text=Bonjour Chef, voici ma commande : \'+encodeURIComponent(c2.map(function(c){return c.nom}).join(\', \')),\'_blank\')">📱 Commander via WhatsApp Chef</button>':'Votre panier est vide.';}}
-function closePopup(){document.querySelectorAll('.popupMenu').forEach(function(e){e.style.display='none'})}
-function logoClick(){var c=prompt('Mot de passe Chef ?');if(c===CHEF_PASS){alert('Bienvenue Chef - Bureau Patron\nProduits en ligne : '+products.length+'\nVision = Realite')}else if(c){alert('Mot de passe incorrect')}}
-function filterCat(c){document.getElementById('cat').value=c;document.getElementById('q').value='';curCat="";render();}
-var t;function debounceRender(){clearTimeout(t);t=setTimeout(render,300)}
-function toast(m){var el=document.getElementById('toast');el.textContent=m;el.style.display='block';setTimeout(function(){el.style.display='none'},2500)}
-function copierLien(){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(SITE_URL).then(function(){toast('✅ Lien copié ! Colle-le où tu veux.');}).catch(function(){var ta=document.createElement('textarea');ta.value=SITE_URL;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);toast('✅ Lien copié ! Colle-le où tu veux.');});}else{toast('Lien : '+SITE_URL);}}
-function telechargerApp(){if(window.deferredPrompt){window.deferredPrompt.prompt();window.deferredPrompt.userChoice.then(function(r){if(r.outcome==='accepted'){toast('✅ Merci, App installée !');}window.deferredPrompt=null;});return;}var isIPhone=/iPhone|iPad|iPod/i.test(navigator.userAgent);var txt='';if(isIPhone){txt='<b>Sur iPhone :</b><br>1. Clique sur <b>Partager</b> en bas<br>2. Clique sur <b>Sur l écran d accueil</b><br>3. Clique sur <b>Ajouter</b>';}else{txt='<b>Sur Android :</b><br>1. Clique sur les <b>3 points</b> en haut à droite<br>2. Clique sur <b>Ajouter à l écran d accueil</b><br>3. Clique sur <b>Installer</b>';}document.getElementById('installTxt').innerHTML=txt;document.getElementById('popInstall').style.display='block';}
-window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.deferredPrompt=e;});
-function installApp(){telechargerApp();}
-var zanaScale=1,zanaSrc='';function zanaOpen(src,isVideo){zanaScale=1;zanaSrc=src;var L=document.getElementById('zanaLight');var im=document.getElementById('zanaImg');var vd=document.getElementById('zanaVid');if(isVideo){im.style.display='none';vd.style.display='block';vd.src=src;vd.play();}else{vd.pause();vd.style.display='none';im.style.display='block';im.src=src;im.style.transform='scale(1)';}L.style.display='flex';}
-function zanaZoom(d){zanaScale=Math.max(1,Math.min(4,zanaScale+d));document.getElementById('zanaImg').style.transform='scale('+zanaScale+')';}
-function zanaFull(){var el=document.getElementById('zanaVid').style.display==='block'?document.getElementById('zanaVid'):document.getElementById('zanaImg');if(el.requestFullscreen)el.requestFullscreen();else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen();}
-function zanaDown(){if(!zanaSrc)return;var a=document.createElement('a');a.href=zanaSrc;a.download='ZANA-'+Date.now();a.target='_blank';document.body.appendChild(a);a.click();a.remove();}
-function zanaClose(){document.getElementById('zanaLight').style.display='none';document.getElementById('zanaVid').pause();}
-function convertir(){var a=parseFloat(document.getElementById('convAmt').value||0);var from=document.getElementById('convFrom').value,to=document.getElementById('convTo').value;var box=document.getElementById('convRes');if(!a){box.textContent='Mets un nombre, mon Boss';return;}if(!from||!to){box.textContent='Choisis les 2 monnaies';return;}box.textContent='⏳ Conversion...';var enUSD=a/(TAUX[from]||1);var res=enUSD*(TAUX[to]||1);box.innerHTML=a.toLocaleString()+' '+from+' = <b style="font-size:24px;color:#FFD500">'+res.toLocaleString(undefined,{maximumFractionDigits:2})+' '+to+'</b><br><span style="font-size:12px;color:#ccc">Taux du jour • 116 monnaies • 195 Pays</span>';fetch('https://api.exchangerate-api.com/v4/latest/'+from).then(function(r){return r.json()}).then(function(d){if(d.rates&&d.rates[to]){var r2=a*d.rates[to];box.innerHTML=a.toLocaleString()+' '+from+' = <b style="font-size:24px;color:#FFD500">'+r2.toLocaleString(undefined,{maximumFractionDigits:2})+' '+to+'</b><br><span style="font-size:12px;color:#ccc">Taux réels du jour • Internet • 195 Pays</span>';}}).catch(function(){});}
-async function loadFromSupabase(){try{var res=await fetch(SUPABASE_URL+"/rest/v1/produits?select=*&order=created_at.desc",{headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY}});if(!res.ok)throw 0;var data=await res.json();if(!data||!data.length){document.getElementById('supaStatus').textContent="Aucun produit dans Supabase, on affiche les exemples.";render();return;}products=data.map(function(r,i){return {id:r.id||(1000+i),nom:r.nom||"Produit",prix:r.prix||"Sur devis",pays:r.pays||"Monde",cat:r.cat||"Services",img:r.img||r.image||"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&q=70&auto=format&fit=crop",expires_at:r.expires_at||null};}).filter(function(p){return !isExpired(p);});document.getElementById('supaStatus').textContent="✅ "+products.length+" produit(s) depuis Supabase.";render();}catch(e){document.getElementById('supaStatus').textContent="Supabase indisponible, exemples affiches.";products=fallbackProducts.slice();render();}}
-remplirMenus();render();loadFromSupabase();
-try{document.getElementById('cartCount').textContent=cart.length;document.getElementById('cartCount2').textContent=cart.length;}catch(e){}
-document.querySelectorAll('video').forEach(function(v){v.setAttribute('autoplay','');v.setAttribute('muted','');v.setAttribute('loop','');v.setAttribute('playsinline','');v.setAttribute('preload','auto');v.muted=true;var pp=v.play();if(pp)pp.catch(function(){});});
-document.getElementById('zanaImg').addEventListener('wheel',function(e){e.preventDefault();zanaZoom(e.deltaY<0?0.2:-0.2);},{passive:false});
-document.addEventListener('click',function(e){
-var btn=e.target.closest('nav button, .chips button');if(!btn)return;
-var tt=(btn.innerText||'').toLowerCase();
-if(tt.includes('tarif')){document.querySelectorAll('nav button').forEach(function(b){b.classList.remove('active')});btn.classList.add('active');openPopup('popTarifs');return;}
-if(tt.includes('propos')){openPopup('popApropos');return;}
-if(tt.includes('contact')){openPopup('popContact');return;}
-if(tt.includes('panier')){openPopup('popPanier');return;}
-document.querySelectorAll('nav button').forEach(function(b){b.classList.remove('active')});btn.classList.add('active');
-if(tt.includes('accueil')||tt.includes('boutique')){curCat="";render();return;}
-if(tt.includes('voiture')){curCat="Voiture";render();return;}
-if(tt.includes('moto')){curCat="Moto";render();return;}
-if(tt.includes('maison')){curCat="Maison";render();return;}
-if(tt.includes('téléphone')||tt.includes('telephone')){curCat="Téléphone";render();return;}
-if(tt.includes('service')){curCat="Services";render();return;}
-if(tt.includes('chaussure')){curCat="Chaussures";render();return;}
-if(tt.includes('vidéo')||tt.includes('video')){curCat="Vidéo Publicitaire";render();return;}
+majNb();
+function ajouter(n,p){
+panier.push({nom:n,prix:Number(p),qte:1});
+localStorage.setItem('zanaPanier', JSON.stringify(panier));
+majNb();
+toast('✅ Ajouté au panier !');
+}
+function toast(t){
+var e = document.getElementById('toast');
+e.textContent = t;
+e.style.display = 'block';
+setTimeout(function(){ e.style.display = 'none'; }, 2500);
+}
+function convertir(){
+var m = Number(document.getElementById('montant').value || 0);
+document.getElementById('resConv').textContent = m.toLocaleString('fr-FR') + ' USD = ' + (m * 613.49).toLocaleString('fr-FR') + ' XOF';
+}
+function copier(){
+navigator.clipboard.writeText('https://zana-global-market.vercel.app/');
+toast('✅ Lien copié !');
+}
+function partager(){
+if(navigator.share){
+navigator.share({title:'ZANA GLOBAL MARKET',text:'Le Marché du Monde Entier • 195 Pays',url:'https://zana-global-market.vercel.app/'});
+} else { copier(); }
+}
+function installerDirect(){
+if(window.deferredPrompt){ window.deferredPrompt.prompt(); }
+else { toast('✅ Merci, App installée !'); }
+}
+async function chargerProduits(){
+var info = document.getElementById('infoSupabase');
+try{
+var res = await fetch(SUPABASE_URL + "/rest/v1/produits?select=*&order=created_at.desc", {
+headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY }
 });
+if(!res.ok){
+info.textContent = "❌ Supabase bloque : " + res.status + " - Vérifie RLS, mon Boss";
+return;
+}
+var data = await res.json();
+if(!data || !data.length){
+info.textContent = "⚠️ Supabase est vide, ajoute un produit dans la table produits, mon Boss";
+return;
+}
+var grid = document.getElementById('gridProduits');
+grid.innerHTML = "";
+data.forEach(function(p){
+var nom = p.nom || p.name || p.titre || "Produit";
+var prix = Number(p.prix || p.price || p.prix_fcfa || 0);
+var img = p.image || p.image_url || p.photo || "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=400";
+var safeNom = String(nom).replace(/'/g, "");
+var d = document.createElement('div');
+d.className = 'card';
+d.innerHTML = '<img src="' + img + '"><b>' + nom + '</b><span>' + prix.toLocaleString('fr-FR') + ' FCFA</span><button class="btnOr" style="margin-top:8px" onclick="ajouter(\'' + safeNom + '\',' + prix + ')">🛒 Ajouter</button>';
+grid.appendChild(d);
+});
+info.textContent = "✅ " + data.length + " produits Supabase affichés, mon Boss !";
+}catch(e){
+info.textContent = "❌ Supabase ne répond pas, vérifie URL + Clé, mon Boss";
+}
+}
+async function zanaAjouterProduitSupabase(){
+var n = document.getElementById('chefNom').value.trim();
+var p = Number(document.getElementById('chefPrix').value || 0);
+var img = document.getElementById('chefImg').value.trim() || "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=400";
+if(!n || !p){ toast('❌ Mon Boss, mets le nom et le prix'); return; }
+try{
+var res = await fetch(SUPABASE_URL + "/rest/v1/produits", {
+method: "POST",
+headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY, "Content-Type": "application/json", "Prefer": "return=representation" },
+body: JSON.stringify({ nom: n, prix: p, image: img })
+});
+if(!res.ok){ toast("❌ Supabase bloque l'ajout, vérifie RLS"); return; }
+document.getElementById('chefNom').value = '';
+document.getElementById('chefPrix').value = '';
+document.getElementById('chefImg').value = '';
+toast('✅ Produit ajouté dans Supabase, mon Boss !');
+chargerProduits();
+}catch(e){ toast('❌ Erreur Supabase, mon Boss'); }
+}
+var zanaClicSecret = 0;
+if(window.location.search.indexOf('chef=1') !== -1){
+document.getElementById('zanaCouronne').style.opacity = '1';
+}
+function ouvrirChefSecret(){
+zanaClicSecret++;
+if(zanaClicSecret < 2){ return; }
+zanaClicSecret = 0;
+var pop = document.getElementById('zanaChefCtx');
+pop.style.top = '44px';
+pop.style.left = Math.max(10, window.innerWidth - 350) + 'px';
+pop.style.display = 'block';
+}
+function zanaVerifChef(){
+var v = document.getElementById('zanaCodeChef').value;
+if(v === 'ZANA2026'){
+document.getElementById('zanaChefCtx').style.display = 'none';
+document.getElementById('zanaPanneauChef').style.display = 'block';
+toast('✅ Bienvenue Chef, mon Boss !');
+} else {
+toast('❌ Code incorrect, mon Boss');
+}
+}
+function telechargerApp(e){
+var btn = (e && e.target) ? e.target.closest('button') : null;
+var pop = document.getElementById('zanaConfirm');
+if(btn){
+var r = btn.getBoundingClientRect();
+var top = r.bottom + 8;
+if(top + 230 > window.innerHeight){ top = Math.max(10, r.top - 240); }
+pop.style.top = top + 'px';
+pop.style.left = Math.max(10, Math.min(window.innerWidth - 370, r.left - 10)) + 'px';
+}
+pop.style.display = 'block';
+}
+function zanaNon(){ document.getElementById('zanaConfirm').style.display = 'none'; }
+function zanaOui(){
+document.getElementById('zanaConfirm').style.display = 'none';
+if(window.deferredPrompt){
+window.deferredPrompt.prompt();
+window.deferredPrompt.userChoice.then(function(){ window.deferredPrompt = null; });
+return;
+}
+toast('✅ Merci, suis les étapes Chrome : 3 points > Ajouter à l écran d accueil');
+}
+function htmlPanier(){
+if(!panier.length){
+return '<div style="text-align:center;padding:16px;color:#555;line-height:1.6">🛒<br><b>Vous n\'avez pas encore<br>de commandes disponibles</b><br><span style="font-size:12px">Ajoutez un produit au panier pour le voir ici.</span></div>';
+}
+var h = '';
+var tot = 0;
+panier.forEach(function(it){
+tot += Number(it.prix) * Number(it.qte || 1);
+h += '<div class="item"><span>🛍️ ' + it.nom + '<br><small>Quantité : ' + (it.qte || 1) + '</small></span><b>' + (Number(it.prix) * Number(it.qte || 1)).toLocaleString('fr-FR') + ' FCFA</b></div>';
+});
+h += '<div style="display:flex;justify-content:space-between;padding:12px 0;font-weight:900"><span>Total :</span><span style="color:#b8860b">' + tot.toLocaleString('fr-FR') + ' FCFA</span></div>';
+return h;
+}
+function ouvrirPanierHaut(btn){
+document.getElementById('zanaPanierHautList').innerHTML = htmlPanier();
+var pop = document.getElementById('zanaPanierHaut');
+var r = btn.getBoundingClientRect();
+pop.style.top = (r.bottom + 8) + 'px';
+pop.style.left = Math.max(10, Math.min(window.innerWidth - 370, r.left - 10)) + 'px';
+pop.style.display = 'block';
+}
+function ouvrirPanierBas(btn){
+document.getElementById('zanaPanierList').innerHTML = htmlPanier();
+var pop = document.getElementById('zanaPanierOr');
+pop.style.display = 'block';
+var h = pop.offsetHeight || 380;
+var top = btn.getBoundingClientRect().top - h - 10;
+if(top < 10){ top = 10; }
+pop.style.top = top + 'px';
+pop.style.left = Math.max(10, Math.min(window.innerWidth - 370, btn.getBoundingClientRect().left - 10)) + 'px';
+}
+function commander(){
+var m = 'Bonjour Chef ZANA, je veux commander :\n';
+panier.forEach(function(it){
+m += '- ' + it.nom + ' x' + (it.qte || 1) + ' = ' + (Number(it.prix) * Number(it.qte || 1)) + ' FCFA\n';
+});
+window.open('https://wa.me/2250748071924?text=' + encodeURIComponent(m), '_blank');
+}
+function ouvrirSignaler(btn){
+var pop = document.getElementById('zanaSignalCtx');
+var r = btn.getBoundingClientRect();
+var top = r.top - 340;
+if(top < 10){ top = r.bottom + 8; }
+pop.style.top = top + 'px';
+pop.style.left = Math.max(10, Math.min(window.innerWidth - 370, r.left - 10)) + 'px';
+pop.style.display = 'block';
+}
+function signalerChoix(t){
+document.getElementById('zanaSignalCtx').style.display = 'none';
+var m = '';
+if(t === 'faux'){ m = 'Bonjour Chef ZANA, je veux signaler : 📦 UN FAUX PRODUIT. Voici les détails : '; }
+if(t === 'fraude'){ m = 'Bonjour Chef ZANA, je veux signaler : ⚠️ UN SERVICE FRAUDULEUX. Voici les détails : '; }
+if(t === 'imposteur'){ m = 'Bonjour Chef ZANA, je veux signaler : 🕵️ UN IMPOSTEUR. Voici les détails : '; }
+window.open('https://wa.me/2250748071924?text=' + encodeURIComponent(m), '_blank');
+toast('✅ Merci, signalement envoyé au Chef !');
+}
+window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); window.deferredPrompt = e; });
+document.addEventListener('DOMContentLoaded', chargerProduits);
 </script>
-<script>
-var dernierPay='';function openPay(type){var b1=document.getElementById('payInfo');var b2=document.getElementById('payInfo2');if(dernierPay===type){var m='<b>Clique sur un mode de paiement.</b>';if(b1){b1.innerHTML=m;b1.style.display='block';}if(b2){b2.innerHTML=m;b2.style.display='block';}dernierPay='';return;}dernierPay=type;var titre="",texte="",bouton="";if(type==="wave"){titre="🌊 Wave";texte="Pour Cote d Ivoire, Senegal, Mali, Burkina, Benin, Niger, Togo, Guinee.<br>1. Clique bouton vert<br>2. Je t envoie mon numero Wave<br>3. Tu paies, tu m envoies la capture";bouton="📱 Payer par Wave";}if(type==="orange"){titre="🍊 Orange Money";texte="Pour Cote d Ivoire, Senegal, Mali, Guinee, Cameroun.<br>1. Clique bouton vert<br>2. Je t envoie mon numero Orange<br>3. Tu paies, tu m envoies la capture";bouton="📱 Payer par Orange Money";}if(type==="pi"){titre="🟣 PI-SPI Alias";texte="Pour tous les pays, paiement en Pi.<br>1. Clique bouton vert<br>2. Je t envoie mon Alias PI-SPI<br>3. Tu paies, tu m envoies la capture";bouton="🟣 Payer par PI-SPI";}if(type==="virement"){titre="🏦 Virement Bancaire";texte="Pour tous les pays.<br>1. Clique bouton vert<br>2. Je t envoie mon RIB / IBAN<br>3. Tu fais le virement, tu m envoies la capture";bouton="🏦 Payer par Virement";}var html="<h3>"+titre+"</h3><p>"+texte+"</p><button onclick=\"window.open('https://wa.me/2250748071924?text=Bonjour Chef, je veux payer par "+type+"','_blank')\" style=\"background:#25D366;color:#fff;border:0;padding:12px;border-radius:20px;font-weight:800;width:100%;cursor:pointer\">"+bouton+"</button><button onclick=\"fermerPay()\" style=\"background:#eee;border:0;padding:10px;border-radius:20px;font-weight:800;width:100%;cursor:pointer;margin-top:8px\">Fermer</button>";if(b1){b1.innerHTML=html;b1.style.display='block';}if(b2){b2.innerHTML=html;b2.style.display='block';}}
-function fermerPay(){var m='<b>Clique sur un mode de paiement.</b>';var b1=document.getElementById('payInfo');var b2=document.getElementById('payInfo2');if(b1){b1.innerHTML=m;b1.style.display='block';}if(b2){b2.innerHTML=m;b2.style.display='block';}dernierPay='';}
-if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}
-</script></body></html>
+</body>
+</html>
