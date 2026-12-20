@@ -100,15 +100,158 @@ if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.deferredPrompt=e});
 window.addEventListener('appinstalled',function(){window.deferredPrompt=null;toast('✅ App ZANA installée !');var m=document.getElementById('menuInstallZana');if(m)cacherDore(m)});
 document.addEventListener('DOMContentLoaded',function(){initDevises();initCalcMonnaies();renderProducts(allProducts);calculerResultat(true);majTotalPanierHeaderZana();setTimeout(loadFromSupabase,800);var inp=document.getElementById('searchInput');if(inp){inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();lancerRechercheZana()}})}try{var pr=localStorage.getItem('zana_profil');if(pr)document.getElementById('photoProfilZana').src=pr;if(localStorage.getItem('zana_chef_connecte')==='1')document.body.classList.add('chef-connecte')}catch(e){}var a=document.getElementById('nouvelAccueil');if(a)a.style.display='flex'});
-</script>
-<!-- REPARE RAPIDE - SANS TOUCHER DISPOSITIONS -->
+</script><!-- PARTIE 6 : TOUS LES NOUVEAUX PATCHS REUNIS -->
+<style>
+.post-actions button.actifLikeProd{background:#FFD500!important;color:#111!important;border:2px solid #111!important}
+.post-actions button.actifDislikeProd{background:#111!important;color:#fff!important;border:2px solid #FFD500!important}
+.nbProd{display:inline-block;background:#111;color:#FFD500;font-size:11px;font-weight:900;min-width:20px;height:20px;line-height:20px;border-radius:20px;text-align:center;margin-left:6px;padding:0 4px}
+.post-actions button.actifLikeProd .nbProd{background:#fff;color:#111}
+.post-actions button.actifDislikeProd .nbProd{background:#FFD500;color:#111}
+.ligneTracesZana{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;font-size:12px;font-weight:800}
+.ligneTracesZana span{background:#fff7e6;border:2px solid #FFD500;border-radius:20px;padding:5px 10px;color:#111;white-space:nowrap}
+.ligneTracesZana span b{color:#b8860b}
+#oeilSiteZana{display:inline-block;background:#0a1a3a;color:#FFD500;border:2px solid #FFD500;border-radius:20px;padding:4px 12px;font-size:12px;font-weight:900;margin-top:6px}
+#oeilSiteHeaderZana{display:inline-block;background:#FFD500;color:#111;border-radius:20px;padding:2px 10px;font-size:12px;font-weight:900;margin-left:6px}
+#zanaZoomFull{position:fixed!important;z-index:99999!important;top:0!important;left:0!important;width:100%!important;height:100%!important;background:#000!important;display:none!important;align-items:center!important;justify-content:center!important;flex-direction:column!important;overflow:hidden!important}
+#zanaZoomFull img,#zanaZoomFull video{max-width:100%!important;max-height:78vh!important;border-radius:14px!important;border:3px solid #FFD500!important;touch-action:none!important;transform-origin:center center!important}
+#zanaZoomFull .btnZoomBar{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;justify-content:center}
+#zanaZoomFull .btnZoomBar button{padding:11px 16px;border-radius:25px;border:0;background:#FFD500;font-weight:900;cursor:pointer}
+#zanaZoomFull .btnZoomBar button.btnFermer{background:#fff}
+</style>
+<div id="zanaZoomFull"><img id="zanaZoomFullImg" src="" style="display:none"><video id="zanaZoomFullVideo" src="" controls playsinline muted loop style="display:none"></video><div class="btnZoomBar"><button onclick="tournerZoomFull()">🔄 Rotation</button><button onclick="pleinEcranZoomFull()">⛶ Plein écran</button><button onclick="resetZoomFull()">↩️ Normal</button><button class="btnFermer" onclick="fermerZoomFull()">❌ Fermer</button></div><p style="color:#fff;font-size:12px;margin-top:10px">👆 Pince avec 2 doigts pour zoomer • Tape 2 fois pour revenir</p></div>
 <script>
 (function(){
- document.querySelectorAll("input").forEach(function(i){i.setAttribute("autocomplete","off");i.setAttribute("autocorrect","off");i.setAttribute("autocapitalize","off");i.setAttribute("spellcheck","false");});
- var _oR=window.rechercher; var _oL=window.lancerRechercheZana;
- window.rechercher=function(){ var inp=document.getElementById("searchInput"); if(inp) inp.blur(); if(_oR) _oR(); else if(_oL) _oL(); setTimeout(function(){ var p=document.querySelector("#gridProduits .post, .feed .post"); if(p) p.scrollIntoView({behavior:"smooth",block:"center"}); },300); };
- window.partagerProduit=async function(nom,img,prixText){ var texte="🌍 ZANA GLOBAL MARKET\n🛍️ "+nom+" - "+(prixText||"")+"\n👑 Chef ZANA • Vérifié ✅\n👉 "+location.href; try{ if(navigator.share){ await navigator.share({title:"🌍 ZANA - "+nom, text:texte, url:location.href}); return; } }catch(e){} try{ await navigator.clipboard.writeText(texte); }catch(e){} var t=document.getElementById("toast"); if(t){ t.textContent="✅ Lien copié ! Colle-le sur WhatsApp"; t.style.display="block"; setTimeout(function(){t.style.display="none"},2500); } };
- var _oV=window.zanaVerifOr; window.zanaVerifOr=function(){ var v=document.getElementById("zanaCodeOr"); if(v && v.value==="ZanaOr2026#98Boss"){ if(_oV) _oV(); setTimeout(function(){ var pan=document.getElementById("zanaPanneauOr"); if(pan) pan.style.display="none"; document.body.classList.remove("chef-connecte"); }, 5*60*1000); return; } if(_oV) _oV(); };
+  // --- A : Abidjan coupe + Rechercher direct ---
+  document.querySelectorAll("input").forEach(function(i){i.setAttribute("autocomplete","off");i.setAttribute("autocorrect","off");i.setAttribute("autocapitalize","off");i.setAttribute("spellcheck","false");});
+  var _oR=window.rechercher; var _oL=window.lancerRechercheZana;
+  window.rechercher=function(){ var inp=document.getElementById("searchInput"); if(inp) inp.blur(); if(_oR) _oR(); else if(_oL) _oL(); setTimeout(function(){ var p=document.querySelector("#gridProduits .post, .feed .post"); if(p) p.scrollIntoView({behavior:"smooth",block:"center"}); },300); };
+  // --- B : Verrou Chef 5 min ---
+  var _oV=window.zanaVerifOr;
+  window.zanaVerifOr=function(){ var v=document.getElementById("zanaCodeOr"); if(v && v.value==="ZanaOr2026#98Boss"){ if(_oV) _oV(); setTimeout(function(){ var pan=document.getElementById("zanaPanneauOr"); if(pan) pan.style.display="none"; document.body.classList.remove("chef-connecte"); }, 5*60*1000); return; } if(_oV) _oV(); };
+  // --- C : Traces vraies : vues / dl / partage / like / dislike / commentaires ---
+  function getStats(){ var s={}; try{ s=JSON.parse(localStorage.getItem('zana_stats_prod')||'{}') }catch(e){ s={} } return s; }
+  function saveStats(s){ try{ localStorage.setItem('zana_stats_prod',JSON.stringify(s)) }catch(e){} }
+  function getReactProd(){ var r={}; try{ r=JSON.parse(localStorage.getItem('zana_react_prod')||'{}') }catch(e){ r={} } return r; }
+  function saveReactProd(r){ try{ localStorage.setItem('zana_react_prod',JSON.stringify(r)) }catch(e){} }
+  function incrStat(nom, cle){ if(!nom) return; var s=getStats(); if(!s[nom]) s[nom]={vue:0,dl:0,partage:0}; s[nom][cle]=(s[nom][cle]||0)+1; saveStats(s); majTraces(); }
+  function majTraces(){
+    var stats=getStats(); var react=getReactProd(); var comms={}; try{ comms=JSON.parse(localStorage.getItem('zana_comments')||'{}') }catch(e){}
+    document.querySelectorAll('.post').forEach(function(post){
+      var b=post.querySelector('.post-body b'); if(!b) return;
+      var nom=b.textContent.trim();
+      var st=stats[nom]||{vue:0,dl:0,partage:0};
+      var rc=react[nom]||{like:0,dislike:0,moi:''};
+      var nbComm=(comms[nom]||[]).length;
+      // Boutons Liker / Dislike avec nombre + reste enfoncé
+      post.querySelectorAll('.post-actions button').forEach(function(btn){
+        var t=btn.textContent||'';
+        if(t.indexOf('Liker')!==-1 || t.indexOf('Liké')!==-1){ btn.innerHTML='❤️ Liker <span class="nbProd">'+(rc.like||0)+'</span>'; btn.classList.toggle('actifLikeProd', rc.moi==='like'); }
+        if(t.indexOf('Dislike')!==-1 || t.indexOf('Disliké')!==-1){ btn.innerHTML='👎 Dislike <span class="nbProd">'+(rc.dislike||0)+'</span>'; btn.classList.toggle('actifDislikeProd', rc.moi==='dislike'); }
+      });
+      var old=post.querySelector('.ligneTracesZana'); if(old) old.remove();
+      var old2=post.querySelector('.ligneStatsZana'); if(old2) old2.remove();
+      var div=document.createElement('div'); div.className='ligneTracesZana';
+      div.innerHTML='<span>👁️ Vues <b>'+(st.vue||0)+'</b></span><span>❤️ Liker <b>'+(rc.like||0)+'</b></span><span>👎 Dislike <b>'+(rc.dislike||0)+'</b></span><span>⬇️ Téléchargé <b>'+(st.dl||0)+'</b></span><span>🔗 Partagé <b>'+(st.partage||0)+'</b></span><span>💬 Commentaires <b>'+nbComm+'</b></span>';
+      var body=post.querySelector('.post-body'); if(body) body.appendChild(div);
+    });
+    afficherOeilSite();
+  }
+  window.liker=function(nom,btn){
+    var all=getReactProd(); if(!all[nom]) all[nom]={like:0,dislike:0,moi:''}; var r=all[nom];
+    if(r.moi==='like'){ r.like=Math.max(0,r.like-1); r.moi=''; } else { if(r.moi==='dislike') r.dislike=Math.max(0,r.dislike-1); r.like++; r.moi='like'; }
+    saveReactProd(all); majTraces();
+  };
+  window.disliker=function(nom,btn){
+    var all=getReactProd(); if(!all[nom]) all[nom]={like:0,dislike:0,moi:''}; var r=all[nom];
+    if(r.moi==='dislike'){ r.dislike=Math.max(0,r.dislike-1); r.moi=''; } else { if(r.moi==='like') r.like=Math.max(0,r.like-1); r.dislike++; r.moi='dislike'; }
+    saveReactProd(all); majTraces();
+  };
+  // --- D : Partage partout, 1 seul lien, grande image ---
+  window.partagerProduit=async function(nom, img, prixText){
+    var lien=location.href;
+    var texte='🌍 ZANA GLOBAL MARKET\n🛍️ '+nom+' - '+(prixText||'')+'\n👑 Chef ZANA • Vérifié ✅\n👉 Regarde ça sur ZANA : '+lien;
+    try{
+      if(navigator.share && img){
+        var res=await fetch(img); var blob=await res.blob();
+        var file=new File([blob], String(nom).replace(/[^a-z0-9]/gi,'_')+'.jpg', {type:'image/jpeg'});
+        if(navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({title:'🌍 ZANA - '+nom, text:texte, files:[file]}); if(nom) incrStat(nom,'partage'); return; }
+      }
+    }catch(e){}
+    try{ if(navigator.share){ await navigator.share({title:'🌍 ZANA - '+nom, text:texte}); if(nom) incrStat(nom,'partage'); return; } }catch(e){}
+    try{ await navigator.clipboard.writeText(texte); }catch(e){}
+    if(nom) incrStat(nom,'partage');
+    var t=document.getElementById('toast'); if(t){ t.textContent='✅ Lien copié, 1 seul lien !'; t.style.display='block'; setTimeout(function(){t.style.display='none'},2500); }
+  };
+  window.partager=async function(){
+    var texte='🌍 ZANA GLOBAL MARKET\nLe Marché du Monde Entier • 195 Pays\n👑 Chef ZANA • Vérifié ✅\n👉 '+location.href;
+    try{ if(navigator.share){ await navigator.share({title:'ZANA GLOBAL MARKET', text:texte}); return; } }catch(e){}
+    try{ await navigator.clipboard.writeText(texte); }catch(e){}
+  };
+  // --- E : Vues / Téléchargements vrais ---
+  var _origVoir=window.voirArticle;
+  window.voirArticle=function(i){ try{ var p=window.allProducts && window.allProducts[i]; if(p) incrStat(p.nom,'vue'); }catch(e){} if(_origVoir) _origVoir(i); };
+  var _origDl=window.telechargerImg;
+  window.telechargerImg=function(src,nom){ if(nom) incrStat(nom,'dl'); if(_origDl) _origDl(src,nom); };
+  // --- F : Oeil du site + Oeil profil, vrais ---
+  try{
+    if(!sessionStorage.getItem('zana_site_compte')){ var v=Number(localStorage.getItem('zana_site_vues')||0)+1; localStorage.setItem('zana_site_vues', String(v)); sessionStorage.setItem('zana_site_compte','1'); }
+    if(!sessionStorage.getItem('zana_profil_compte')){ var pv=Number(localStorage.getItem('zana_profil_vues')||0)+1; localStorage.setItem('zana_profil_vues', String(pv)); sessionStorage.setItem('zana_profil_compte','1'); }
+  }catch(e){}
+  function afficherOeilSite(){
+    var v=0; try{ v=Number(localStorage.getItem('zana_site_vues')||0) }catch(e){}
+    var info=document.getElementById('profilInfos');
+    if(info && !document.getElementById('oeilSiteZana')){ var div=document.createElement('div'); div.id='oeilSiteZana'; div.textContent='👁️ '+v+' vues site'; info.appendChild(div); }
+    else if(document.getElementById('oeilSiteZana')){ document.getElementById('oeilSiteZana').textContent='👁️ '+v+' vues site'; }
+    var h1=document.querySelector('header h1');
+    if(h1 && !document.getElementById('oeilSiteHeaderZana')){ var sp=document.createElement('span'); sp.id='oeilSiteHeaderZana'; sp.textContent='👁️ '+v; h1.appendChild(sp); }
+    else if(document.getElementById('oeilSiteHeaderZana')){ document.getElementById('oeilSiteHeaderZana').textContent='👁️ '+v; }
+  }
+  // --- G : Video lecture auto fluide ---
+  var obsVideo=null;
+  function demarrerVideos(){
+    var videos=document.querySelectorAll('.post video');
+    videos.forEach(function(v){ v.muted=true; v.playsInline=true; v.setAttribute('playsinline',''); v.setAttribute('preload','metadata'); v.loop=true; v.controls=true; if(v.dataset.src && !v.src){ v.src=v.dataset.src; } });
+    if(!('IntersectionObserver' in window)) return;
+    if(obsVideo) obsVideo.disconnect();
+    obsVideo=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ var v=en.target; if(en.isIntersecting){ if(v.dataset.src && !v.src){ v.src=v.dataset.src; } if(v.paused){ var pr=v.play(); if(pr) pr.catch(function(){}); } } else { if(!v.paused) v.pause(); } });
+    },{threshold:0.5, rootMargin:'100px 0px'});
+    videos.forEach(function(v){ obsVideo.observe(v); });
+  }
+  // --- H : Zoom doigts + plein ecran + rotation ---
+  var zScale=1, zRot=0, zLastDist=0, zLastX=0, zLastY=0, zPosX=0, zPosY=0, zDragging=false;
+  var zImg=document.getElementById('zanaZoomFullImg'); var zVid=document.getElementById('zanaZoomFullVideo'); var zBox=document.getElementById('zanaZoomFull');
+  function zAppliquer(){ var el = zImg.style.display!=='none' ? zImg : zVid; el.style.transform='translate('+zPosX+'px,'+zPosY+'px) scale('+zScale+') rotate('+zRot+'deg)'; }
+  window.tournerZoomFull=function(){ zRot=(zRot+90)%360; zAppliquer(); };
+  window.resetZoomFull=function(){ zScale=1; zRot=0; zPosX=0; zPosY=0; zAppliquer(); };
+  window.fermerZoomFull=function(){ zBox.style.display='none'; if(zVid){ zVid.pause(); zVid.src=''; } zImg.src=''; resetZoomFull(); };
+  window.pleinEcranZoomFull=function(){ try{ if(zBox.requestFullscreen) zBox.requestFullscreen(); else if(zBox.webkitRequestFullscreen) zBox.webkitRequestFullscreen(); }catch(e){} };
+  window.zoomer=function(src){
+    resetZoomFull();
+    var isVideo = String(src||'').toLowerCase().indexOf('.mp4')!==-1;
+    try{
+      var post=null; document.querySelectorAll('.post').forEach(function(pt){ var im=pt.querySelector('img'); if(im && im.src===src) post=pt; });
+      if(post){ var b=post.querySelector('.post-body b'); if(b) incrStat(b.textContent.trim(),'vue'); }
+    }catch(e){}
+    if(isVideo){ zImg.style.display='none'; zVid.style.display='block'; zVid.src=src; zVid.muted=false; var pr=zVid.play(); if(pr) pr.catch(function(){}); }
+    else { zVid.style.display='none'; zVid.pause(); zImg.style.display='block'; zImg.src=src; }
+    zBox.style.display='flex';
+  };
+  var zLastTap=0;
+  zBox.addEventListener('touchstart', function(e){
+    if(e.touches.length===2){ zLastDist=Math.hypot(e.touches[0].clientX-e.touches[1].clientX, e.touches[0].clientY-e.touches[1].clientY); }
+    else if(e.touches.length===1){ zDragging=true; zLastX=e.touches[0].clientX; zLastY=e.touches[0].clientY; var now=Date.now(); if(now-zLastTap<300){ resetZoomFull(); } zLastTap=now; }
+  }, {passive:true});
+  zBox.addEventListener('touchmove', function(e){
+    if(e.touches.length===2 && zLastDist>0){ var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX, e.touches[0].clientY-e.touches[1].clientY); zScale=Math.max(1, Math.min(4, zScale*(d/zLastDist))); zLastDist=d; zAppliquer(); e.preventDefault(); }
+    else if(e.touches.length===1 && zDragging && zScale>1){ zPosX+=e.touches[0].clientX-zLastX; zPosY+=e.touches[0].clientY-zLastY; zLastX=e.touches[0].clientX; zLastY=e.touches[0].clientY; zAppliquer(); }
+  }, {passive:false});
+  zBox.addEventListener('touchend', function(){ zDragging=false; zLastDist=0; }, {passive:true});
+  // --- I : Apres chaque affichage, on remet tout ---
+  var _origRender2=window.renderProducts;
+  window.renderProducts=function(list){ if(_origRender2) _origRender2(list); setTimeout(function(){ majTraces(); demarrerVideos(); },120); };
+  document.addEventListener('click', function(){ setTimeout(majTraces,300); });
+  setTimeout(function(){ majTraces(); demarrerVideos(); },1000);
 })();
 </script>
 </body></html>
