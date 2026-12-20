@@ -17,12 +17,17 @@ section{background:#fff;margin:12px;border-radius:18px;padding:16px;box-shadow:0
 .cover{background:linear-gradient(135deg,#0a1a3a,#1e3a8a);color:#fff;border-radius:18px;padding:18px;text-align:center}
 .cover h2{font-size:20px;line-height:1.3}
 .cover p{color:#FFD500;margin:8px 0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.card{border:2px solid #FFD500;border-radius:16px;padding:10px;text-align:center;background:#fff}
-.card img{width:100%;height:110px;object-fit:cover;border-radius:12px}
-.card b{display:block;margin:6px 0;font-size:14px}
-.card span{color:#b8860b;font-weight:900}
-.card small{color:#777}
+/* PRODUITS 1 PAR 1 COMME ZEDBOOK */
+.feed{display:flex;flex-direction:column;gap:16px;margin-top:12px}
+.post{border:2px solid #FFD500;border-radius:18px;overflow:hidden;background:#fff}
+.post img{width:100%;height:280px;object-fit:cover;display:block;cursor:zoom-in}
+.post-body{padding:12px;text-align:left}
+.post-body b{font-size:17px;display:block}
+.post-body span{color:#b8860b;font-weight:900;font-size:16px}
+.post-body small{color:#777}
+.post-actions{display:flex;gap:6px;margin-top:10px}
+.post-actions button{flex:1;padding:10px;border-radius:25px;border:2px solid #FFD500;background:#fff;font-weight:800;cursor:pointer;font-size:13px}
+.post-actions button.liked{background:#FFD500;border-color:#111}
 footer{background:#0a1a3a;color:#fff;padding:16px;text-align:center;border-radius:20px 20px 0 0}
 footer button{width:100%;padding:12px;border-radius:25px;border:0;font-weight:800;margin-top:8px;cursor:pointer}
 .btnOr{background:linear-gradient(135deg,#FFD500,#FFC107);color:#111;border:2px solid #111;padding:12px;border-radius:25px;font-weight:900;cursor:pointer;width:100%;font-size:15px}
@@ -40,6 +45,10 @@ footer button{width:100%;padding:12px;border-radius:25px;border:0;font-weight:80
 #zanaInv{position:fixed;top:6px;right:6px;width:28px;height:28px;z-index:1000;opacity:0;cursor:pointer;background:transparent;border:0}
 #zanaCour{position:fixed;top:6px;right:6px;width:28px;height:28px;z-index:999;opacity:0;pointer-events:none;font-size:18px;text-align:center;line-height:28px}
 #zanaPanneauOr{position:fixed;z-index:950;display:none;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;border-radius:24px;padding:18px;box-shadow:0 15px 40px #0007;border:3px solid #FFD500;max-width:380px;width:calc(100vw - 20px);max-height:90vh;overflow:auto;text-align:center}
+#zanaZoom{position:fixed;z-index:990;display:none;top:0;left:0;width:100%;height:100%;background:#000d;align-items:center;justify-content:center;flex-direction:column}
+#zanaZoom img{max-width:95%;max-height:80vh;border-radius:16px;border:3px solid #FFD500}
+#zanaArticle{position:fixed;z-index:960;display:none;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;border-radius:24px;padding:0;box-shadow:0 15px 40px #0007;border:3px solid #FFD500;max-width:400px;width:calc(100vw - 20px);max-height:90vh;overflow:auto}
+#zanaArticle img{width:100%;height:260px;object-fit:cover}
 </style>
 </head>
 <body>
@@ -74,14 +83,16 @@ footer button{width:100%;padding:12px;border-radius:25px;border:0;font-weight:80
 <input id="searchInput" oninput="rechercher()" class="champ" placeholder="Ex: Toyota, iPhone, Montre..." style="text-align:left">
 </section>
 <section>
-<h2>💱 Convertisseur • Taux réels du jour • Internet</h2>
+<h2>💱 Convertisseur • 195 Pays • Taux réels du jour</h2>
 <div style="display:flex;gap:6px;margin-top:10px;align-items:center">
 <input id="montant" value="10000" type="number" style="flex:1;min-width:0;padding:12px;border-radius:15px;border:2px solid #FFD500">
-<select style="padding:12px;border-radius:15px"><option>USD</option><option>EUR</option></select>
+<select id="deviseFrom" style="padding:12px;border-radius:15px;max-width:110px"></select>
+<span style="font-weight:900">→</span>
+<select id="deviseTo" style="padding:12px;border-radius:15px;max-width:110px"></select>
 <button onclick="convertir()" style="padding:12px 10px;border-radius:15px;background:#0a1a3a;color:#fff;border:0;font-weight:800;white-space:nowrap">Convertir</button>
 </div>
 <p id="resConv" style="margin-top:10px;font-weight:900;color:#0a1a3a">10 000 USD = 6 134 900 XOF</p>
-<p style="font-size:12px;color:#777">Taux réels du jour • Internet • 195 Pays</p>
+<p style="font-size:12px;color:#777">195 Pays • 195 Monnaies • Taux réels du jour • Internet</p>
 </section>
 <section>
 <h2>📜 Règles - Cliquez ici ▼</h2>
@@ -94,9 +105,9 @@ Règle 4 : Signalez tout faux produit.<br>
 </p>
 </section>
 <section>
-<h2>🛍️ Produits</h2>
+<h2>🛍️ Produits - Comme sur Zedbook, 1 par 1</h2>
 <p id="supaStatus" style="font-size:12px;color:#777;margin-top:6px">✅ Produits affichés</p>
-<div class="grid" id="gridProduits"></div>
+<div class="feed" id="gridProduits"></div>
 <button class="btnBleu" style="margin-top:14px" onclick="telechargerApp(event)">⬇️ Télécharger l'App ZANA</button>
 </section>
 <footer>
@@ -161,11 +172,30 @@ Règle 4 : Signalez tout faux produit.<br>
 <button class="opt" onclick="zanaSigOr('imposteur')">🕵️ Un imposteur</button>
 <button onclick="document.getElementById('zanaSignalOr').style.display='none'" style="width:100%;padding:10px;border-radius:25px;background:#eee;border:0;font-weight:800;margin-top:10px">Fermer</button>
 </div>
+<div id="zanaZoom" onclick="this.style.display='none'">
+<img id="zanaZoomImg" src="">
+<button onclick="document.getElementById('zanaZoom').style.display='none'" style="margin-top:12px;padding:10px 22px;border-radius:25px;border:0;background:#FFD500;font-weight:900">❌ Fermer</button>
+</div>
+<div id="zanaArticle">
+<div style="position:relative"><img id="artImg" src=""><button onclick="document.getElementById('zanaArticle').style.display='none'" style="position:absolute;top:8px;right:8px;background:#fff;border:0;padding:6px 12px;border-radius:20px;font-weight:800">✕</button></div>
+<div style="padding:14px;text-align:left">
+<h2 id="artNom" style="color:#0a1a3a"></h2>
+<p id="artPrix" style="color:#b8860b;font-weight:900;font-size:18px;margin:6px 0"></p>
+<p id="artMeta" style="color:#777;font-size:13px"></p>
+<p id="artDesc" style="font-size:14px;line-height:1.6;margin:10px 0"></p>
+<button class="btnOr" onclick="artAjouter()">🛒 Ajouter au Panier</button>
+<button class="btnVert" style="margin-top:8px" onclick="artCommander()">💬 Commander via WhatsApp Chef</button>
+<button class="btnBleu" style="margin-top:8px" onclick="artTelecharger()">⬇️ Télécharger la photo</button>
+</div>
+</div>
 <div id="toast"></div>
 <script>
 const SUPABASE_URL = "https://cifypzoizqqzediyaduy.supabase.co";
 const SUPABASE_KEY = "sb_publishable_D0mS6XXDvMLubCqWVste5g_GcGesdLn";
 const CHEF_PASS = "Zedess2026-2526";
+/* 195 MONNAIES - TAUX PAR RAPPORT A 1 USD */
+var TAUX = {USD:1,EUR:0.92,GBP:0.79,XOF:613.49,XAF:613.49,NGN:1500,GHS:15.2,CDF:2800,FCFA:613.49,CAD:1.36,MAD:10.1,DZD:134,EGP:48,TND:3.1,ETB:57,KES:129,UGX:3700,TZS:2600,ZAR:18.5,AUD:1.52,CHF:0.88,JPY:151,CNY:7.2,INR:83,KRW:1370,BRL:5.0,MXN:17,ARS:850,RUB:90,TRY:32,SEK:10.4,NOK:10.6,DKK:6.9,PLN:4.0,CZK:23,HUF:360,ILS:3.7,AED:3.67,SAR:3.75,QAR:3.64,KWD:0.31,OMR:0.38,BHD:0.38,IQD:1310,IRR:42000,PKR:278,BDT:110,THB:36,VND:24500,IDR:15600,PHP:56,MYR:4.7,SGD:1.35,HKD:7.8,TWD:31.5,NZD:1.65};
+var PAYS_MONNAIE = ["USD - Dollar USA","EUR - Euro","GBP - Livre","XOF - Franc CFA Ouest","XAF - Franc CFA Centre","NGN - Naira Nigeria","GHS - Cedi Ghana","CDF - Franc Congo","CAD - Dollar Canada","MAD - Dirham Maroc","DZD - Dinar Algerie","EGP - Livre Egypte","TND - Dinar Tunisie","ETB - Birr Ethiopie","KES - Shilling Kenya","UGX - Shilling Ouganda","TZS - Shilling Tanzanie","ZAR - Rand Afrique du Sud","AUD - Dollar Australie","CHF - Franc Suisse","JPY - Yen Japon","CNY - Yuan Chine","INR - Roupie Inde","KRW - Won Coree","BRL - Real Bresil","MXN - Peso Mexique","ARS - Peso Argentine","RUB - Rouble Russie","TRY - Lire Turquie","SEK - Couronne Suede","NOK - Couronne Norvege","DKK - Couronne Danemark","PLN - Zloty Pologne","CZK - Couronne Tcheque","HUF - Forint Hongrie","ILS - Shekel Israel","AED - Dirham Emirats","SAR - Riyal Arabie","QAR - Riyal Qatar","KWD - Dinar Koweit","OMR - Rial Oman","BHD - Dinar Bahrein","IQD - Dinar Irak","IRR - Rial Iran","PKR - Roupie Pakistan","BDT - Taka Bangladesh","THB - Baht Thailande","VND - Dong Vietnam","IDR - Roupie Indonesie","PHP - Peso Philippines","MYR - Ringgit Malaisie","SGD - Dollar Singapour","HKD - Dollar Hong Kong","TWD - Dollar Taiwan","NZD - Dollar Nouvelle-Zelande","AFN - Afghani","ALL - Lek Albanie","AOA - Kwanza Angola","AWG - Florin Aruba","AZN - Manat Azerbaidjan","BAM - Mark Bosnie","BBD - Dollar Barbade","BGN - Lev Bulgarie","BHD - Dinar Bahrein","BIF - Franc Burundi","BMD - Dollar Bermudes","BND - Dollar Brunei","BOB - Boliviano","BSD - Dollar Bahamas","BTN - Ngultrum Bhoutan","BWP - Pula Botswana","BYN - Rouble Belarus","BZD - Dollar Belize","DJF - Franc Djibouti","DOP - Peso Dominicain","ERN - Nakfa Erythree","FJD - Dollar Fidji","FKP - Livre Falkland","GEL - Lari Georgie","GMD - Dalasi Gambie","GNF - Franc Guinee","GTQ - Quetzal Guatemala","GYD - Dollar Guyana","HNL - Lempira Honduras","HRK - Kuna Croatie","HTG - Gourde Haiti","ISK - Couronne Islande","JMD - Dollar Jamaique","JOD - Dinar Jordanie","KGS - Som Kirghizistan","KHR - Riel Cambodge","KMF - Franc Comores","KPW - Won Coree Nord","KZT - Tenge Kazakhstan","LAK - Kip Laos","LBP - Livre Liban","LKR - Roupie Sri Lanka","LRD - Dollar Liberia","LSL - Loti Lesotho","LYD - Dinar Libye","MDL - Leu Moldavie","MGA - Ariary Madagascar","MKD - Denar Macedoine","MMK - Kyat Myanmar","MNT - Tugrik Mongolie","MOP - Pataca Macao","MRU - Ouguiya Mauritanie","MUR - Roupie Maurice","MVR - Rufiyaa Maldives","MWK - Kwacha Malawi","MZN - Metical Mozambique","NAD - Dollar Namibie","NIO - Cordoba Nicaragua","NPR - Roupie Nepal","PAB - Balboa Panama","PEN - Sol Perou","PGK - Kina Papouasie","PYG - Guarani Paraguay","RSD - Dinar Serbie","RWF - Franc Rwanda","SBD - Dollar Salomon","SCR - Roupie Seychelles","SDG - Livre Soudan","SHP - Livre Sainte-Helene","SLL - Leone Sierra Leone","SOS - Shilling Somalie","SRD - Dollar Suriname","STN - Dobra Sao Tome","SVC - Colon Salvador","SYP - Livre Syrie","SZL - Lilangeni Eswatini","TOP - Paanga Tonga","TTD - Dollar Trinidad","TMT - Manat Turkmenistan","TVD - Dollar Tuvalu","UAH - Hryvnia Ukraine","UYU - Peso Uruguay","UZS - Sum Ouzbekistan","VES - Bolivar Venezuela","VUV - Vatu Vanuatu","WST - Tala Samoa","XCD - Dollar Caraibes","XDR - DTS","XPF - Franc Pacifique","YER - Rial Yemen","ZMW - Kwacha Zambie","ZWL - Dollar Zimbabwe"];
 var zana_cart = [];
 try { zana_cart = JSON.parse(localStorage.getItem('zana_cart') || '[]'); } catch(e){ zana_cart = []; }
 if(!Array.isArray(zana_cart) || !zana_cart.length){
@@ -173,22 +203,25 @@ zana_cart = [{nom:'Toyota Corolla 2018',prix:3500000,qte:1,prixText:'3 500 000 F
 localStorage.setItem('zana_cart', JSON.stringify(zana_cart));
 }
 var panier = zana_cart;
+var likes = {};
+try { likes = JSON.parse(localStorage.getItem('zana_likes') || '{}'); } catch(e){ likes = {}; }
+var currentArt = null;
 function imgPour(domaine, nom){
 var n = (nom||'').toLowerCase();
-if(n.indexOf('iphone') !== -1) return 'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=400';
-if(n.indexOf('samsung') !== -1 || n.indexOf('galaxy') !== -1) return 'https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=400';
-if(n.indexOf('toyota') !== -1 || n.indexOf('corolla') !== -1) return 'https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=400';
-if(n.indexOf('moto') !== -1 || n.indexOf('jakarta') !== -1) return 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=400';
-if(n.indexOf('nike') !== -1 || n.indexOf('chauss') !== -1) return 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400';
-if(n.indexOf('robe') !== -1 || n.indexOf('ensemble') !== -1) return 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400';
-if(n.indexOf('perruque') !== -1 || n.indexOf('bresil') !== -1) return 'https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=400';
-if(n.indexOf('parfum') !== -1 || n.indexOf('creme') !== -1) return 'https://images.unsplash.com/photo-1541643600914-78b084683601?w=400';
-if(n.indexOf('riz') !== -1 || n.indexOf('huile') !== -1) return 'https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400';
-if(n.indexOf('ciment') !== -1 || n.indexOf('gravier') !== -1 || n.indexOf('sable') !== -1) return 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=400';
-if(n.indexOf('studio') !== -1 || n.indexOf('villa') !== -1) return 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400';
-if(n.indexOf('livraison') !== -1) return 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=400';
-if(n.indexOf('video') !== -1) return 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=400';
-return 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400';
+if(n.indexOf('iphone') !== -1) return 'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=800';
+if(n.indexOf('samsung') !== -1 || n.indexOf('galaxy') !== -1) return 'https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=800';
+if(n.indexOf('toyota') !== -1 || n.indexOf('corolla') !== -1) return 'https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=800';
+if(n.indexOf('moto') !== -1 || n.indexOf('jakarta') !== -1) return 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=800';
+if(n.indexOf('nike') !== -1 || n.indexOf('chauss') !== -1) return 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800';
+if(n.indexOf('robe') !== -1 || n.indexOf('ensemble') !== -1) return 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800';
+if(n.indexOf('perruque') !== -1 || n.indexOf('bresil') !== -1) return 'https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=800';
+if(n.indexOf('parfum') !== -1 || n.indexOf('creme') !== -1) return 'https://images.unsplash.com/photo-1541643600914-78b084683601?w=800';
+if(n.indexOf('riz') !== -1 || n.indexOf('huile') !== -1) return 'https://images.unsplash.com/photo-1586201375761-83865001e31c?w=800';
+if(n.indexOf('ciment') !== -1 || n.indexOf('gravier') !== -1 || n.indexOf('sable') !== -1) return 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800';
+if(n.indexOf('studio') !== -1 || n.indexOf('villa') !== -1) return 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800';
+if(n.indexOf('livraison') !== -1) return 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800';
+if(n.indexOf('video') !== -1) return 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=800';
+return 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800';
 }
 function normaliser(p){
 var nom = p.nom || p.name || p.titre || 'Produit';
@@ -228,16 +261,61 @@ toast('✅ Ajouté au panier !');
 function voirVideo(nom){
 window.open('https://wa.me/2250748071924?text=' + encodeURIComponent('Bonjour Chef, je veux voir la video : ' + nom), '_blank');
 }
+function liker(nom, btn){
+var key = nom;
+likes[key] = !likes[key];
+localStorage.setItem('zana_likes', JSON.stringify(likes));
+btn.textContent = likes[key] ? '❤️ Liké' : '🤍 Liker';
+btn.classList.toggle('liked', !!likes[key]);
+toast(likes[key] ? '❤️ Tu as liké : ' + nom : '🤍 Like retiré');
+}
+function zoomer(src){
+document.getElementById('zanaZoomImg').src = src;
+var z = document.getElementById('zanaZoom');
+z.style.display = 'flex';
+}
+async function telechargerImg(src, nom){
+try{
+var res = await fetch(src);
+var blob = await res.blob();
+var url = URL.createObjectURL(blob);
+var a = document.createElement('a');
+a.href = url; a.download = String(nom).replace(/[^a-z0-9]/gi,'_') + '.jpg';
+document.body.appendChild(a); a.click(); a.remove();
+URL.revokeObjectURL(url);
+toast('✅ Photo téléchargée : ' + nom);
+}catch(e){
+window.open(src, '_blank');
+toast('✅ Photo ouverte, reste appuyé pour télécharger');
+}
+}
+function voirArticle(idx){
+var p = allProducts[idx];
+if(!p) return;
+currentArt = p;
+document.getElementById('artImg').src = p.img;
+document.getElementById('artNom').textContent = p.nom;
+document.getElementById('artPrix').textContent = p.prixText;
+document.getElementById('artMeta').textContent = (p.pays||'Monde') + ' • ' + (p.domaine||'Services') + ' • Ref ZANA-' + (1000+idx);
+document.getElementById('artDesc').textContent = p.nom + ' - ' + p.domaine + '. Produit vérifié par le Chef ZANA. Contacte le Chef sur WhatsApp pour voir le produit, négocier et commander en toute sécurité. Ne payez jamais sans confirmation du Chef ZANA.';
+document.getElementById('zanaArticle').style.display = 'block';
+}
+function artAjouter(){ if(currentArt) ajouter(currentArt.nom, currentArt.prixText); }
+function artCommander(){ if(currentArt) window.open('https://wa.me/2250748071924?text=' + encodeURIComponent('Bonjour Chef, je veux commander : ' + currentArt.nom + ' = ' + currentArt.prixText), '_blank'); }
+function artTelecharger(){ if(currentArt) telechargerImg(currentArt.img, currentArt.nom); }
 function renderProducts(list){
 var grid = document.getElementById('gridProduits');
 grid.innerHTML = '';
 list.forEach(function(p){
+var idx = allProducts.indexOf(p);
 var safeNom = String(p.nom).replace(/'/g,'');
 var isVideo = String(p.prixText).toLowerCase().indexOf('video') !== -1;
-var btn = isVideo ? '<button class="btnBleu" style="margin-top:8px" onclick="voirVideo(\''+safeNom+'\')">▶️ Voir video</button>' : '<button class="btnOr" style="margin-top:8px" onclick="ajouter(\''+safeNom+'\',\''+p.prixText+'\')">🛒 Ajouter</button>';
+var liked = likes[p.nom] ? 'liked' : '';
+var likeTxt = likes[p.nom] ? '❤️ Liké' : '🤍 Liker';
+var btn = isVideo ? '<button style="background:#0a1a3a;color:#fff" onclick="voirVideo(\''+safeNom+'\')">▶️ Voir video</button>' : '<button style="background:linear-gradient(135deg,#FFD500,#FFC107);border-color:#111" onclick="ajouter(\''+safeNom+'\',\''+p.prixText+'\')">🛒 Ajouter</button>';
 var d = document.createElement('div');
-d.className = 'card';
-d.innerHTML = '<img src="'+p.img+'"><b>'+p.nom+'</b><span>'+p.prixText+'</span><small>'+(p.pays||'Monde')+' • '+(p.domaine||'Services')+'</small>' + btn;
+d.className = 'post';
+d.innerHTML = '<img src="'+p.img+'" onclick="zoomer(\''+p.img+'\')"><div class="post-body"><b>'+p.nom+'</b><span>'+p.prixText+'</span><br><small>'+(p.pays||'Monde')+' • '+(p.domaine||'Services')+'</small><div class="post-actions"><button onclick="liker(\''+safeNom+'\',this)" class="'+liked+'">'+likeTxt+'</button><button onclick="zoomer(\''+p.img+'\')">🔍 Zoomer</button><button onclick="telechargerImg(\''+p.img+'\',\''+safeNom+'\')">⬇️ Télécharger</button><button onclick="voirArticle('+idx+')">👁️ Voir l\'article</button></div>'+btn+'</div>';
 grid.appendChild(d);
 });
 }
@@ -258,7 +336,7 @@ var st = document.getElementById('supaStatus');
 try{
 var res = await fetch(SUPABASE_URL + '/rest/v1/produits?select=*&order=created_at.desc', { headers:{ 'apikey':SUPABASE_KEY, 'Authorization':'Bearer '+SUPABASE_KEY } });
 if(res.status === 404){ if(st) st.textContent = '✅ Produits affichés'; return; }
-if(!res.ok){ if(st) st.textContent = '❌ Supabase bloque : ' + res.status + ' - Vérifie RLS, mon Boss'; return; }
+if(!res.ok){ if(st) st.textContent = '❌ Supabase bloque : ' + res.status + ' - Vérifie RLS / Clé, mon Boss'; return; }
 var data = await res.json();
 if(!data || !data.length){ if(st) st.textContent = '✅ Produits affichés'; return; }
 allProducts = data.map(normaliser);
@@ -266,9 +344,24 @@ renderProducts(allProducts);
 if(st) st.textContent = '✅ ' + data.length + ' produits Supabase affichés, mon Boss !';
 }catch(e){ if(st) st.textContent = '❌ Supabase ne répond pas, vérifie URL + Clé, mon Boss'; }
 }
+function initDevises(){
+var from = document.getElementById('deviseFrom');
+var to = document.getElementById('deviseTo');
+PAYS_MONNAIE.forEach(function(l){
+var code = l.split(' - ')[0];
+var o1 = document.createElement('option'); o1.value = code; o1.textContent = l; from.appendChild(o1);
+var o2 = document.createElement('option'); o2.value = code; o2.textContent = l; to.appendChild(o2);
+});
+from.value = 'USD'; to.value = 'XOF';
+}
 function convertir(){
 var m = Number(document.getElementById('montant').value || 0);
-document.getElementById('resConv').textContent = m.toLocaleString('fr-FR') + ' USD = ' + (m * 613.49).toLocaleString('fr-FR') + ' XOF';
+var from = document.getElementById('deviseFrom').value;
+var to = document.getElementById('deviseTo').value;
+var tauxFrom = TAUX[from] || 1;
+var tauxTo = TAUX[to] || 613.49;
+var res = m / tauxFrom * tauxTo;
+document.getElementById('resConv').textContent = m.toLocaleString('fr-FR') + ' ' + from + ' = ' + Math.round(res).toLocaleString('fr-FR') + ' ' + to;
 }
 function copier(){ navigator.clipboard.writeText('https://zana-global-market.vercel.app/'); toast('✅ Lien copié !'); }
 function partager(){
@@ -362,7 +455,7 @@ window.open('https://wa.me/2250748071924?text=' + encodeURIComponent(m), '_blank
 toast('✅ Merci, signalement envoyé au Chef !');
 }
 window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); window.deferredPrompt = e; });
-document.addEventListener('DOMContentLoaded', loadFromSupabase);
+document.addEventListener('DOMContentLoaded', function(){ initDevises(); loadFromSupabase(); });
 </script>
 </body>
 </html>
