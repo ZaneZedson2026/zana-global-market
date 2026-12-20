@@ -23,28 +23,35 @@ header b{font-size:20px} header b span{color:#FFD500}
 <header><b>Z<span>ANA</span></b><span>👁️ <span id="vuesTotal">0</span></span></header>
 <div class="hero"><h1>Bienvenue sur ZANA</h1><p>Tout ce qu'il vous faut, en un seul endroit.</p></div>
 <div class="search"><input id="rechercheZana" placeholder="Rechercher un produit..."><button onclick="filtrerZana()">🔍</button></div>
-<div class="cats"><span>🛍️ Tous</span><span>🚗 Voitures</span><span>📱 Téléphones</span><span>🏠 Maisons</span><span>👗 Mode</span></div><section style="padding:12px 12px 80px 12px">
+<div class="cats"><span>🛍️ Tous</span><span>🚗 Voitures</span><span>📱 Téléphones</span><span>🏠 Maisons</span><span>👗 Mode</span></div>
+<section style="padding:12px 12px 80px 12px">
 <h2>🛍️ Catalogue ZANA</h2>
 <p style="font-size:12px;color:#777;font-weight:800;margin-top:4px">Produits vérifiés par le Chef ZANA • 195 Pays</p>
-<div id="listeProduits" style="margin-top:12px"></div><style>
-.post{border:1px solid #eee;border-radius:14px;overflow:hidden;background:#fff;margin-bottom:14px}
-.post img,.post video{width:100%;display:block;object-fit:cover}
+<div id="listeProduits" style="margin-top:12px"></div>
+</section><style>
+.post{border:1px solid #eee;border-radius:14px;background:#fff;margin-bottom:14px;overflow:visible}
+.post img{width:100%;display:block;object-fit:cover;border-radius:14px 14px 0 0;cursor:zoom-in}
+.post video{width:100%;display:block;border-radius:14px 14px 0 0}
 .sousPhotoZana{display:flex;gap:5px;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;padding:6px 8px 4px 8px}
 .sousPhotoZana span{flex:0 0 auto;font-size:11px;line-height:1;padding:4px 8px;border:1px solid #FFD500;border-radius:20px;background:#fff7e6;color:#111}
 .post-body{padding:10px}
 .post-body b{font-size:16px;color:#111}
 .post-body small{font-size:12px;color:#777}
-.btnZana{display:inline-flex;align-items:center;gap:3px;background:#f2f2f2;border:0;border-radius:20px;padding:7px 10px;font-size:13px;font-weight:800;color:#111;cursor:pointer;margin:2px}
-.btnZana.actif{background:#FFD500}
-.miniCount{font-size:9px;line-height:1;font-weight:900;color:#b8860b;vertical-align:super}
+.btnReactZana{display:inline-flex;align-items:center;gap:3px;background:#f2f2f2;border:0;border-radius:20px;padding:7px 10px;font-size:13px;font-weight:800;color:#111;cursor:pointer;margin:2px}
+.btnReactZana.actif{background:#FFD500;box-shadow:inset 0 2px 4px rgba(0,0,0,.2)}
+.miniCountZana{font-size:9px;line-height:1;font-weight:900;color:#b8860b;vertical-align:super}
 .inpComm{width:68%;padding:8px;border:1px solid #ddd;border-radius:20px;font-size:12px}
 .btnComm{background:#FFD500;border:0;padding:8px 12px;border-radius:20px;font-weight:900;font-size:12px}
 .commItem{font-size:12px;background:#f7f7f7;padding:6px 8px;border-radius:10px;margin-bottom:5px}
-</style><script>
+#zoomZana{position:fixed;inset:0;background:#000;z-index:999;display:none;align-items:center;justify-content:center}
+#zoomZana img,#zoomZana video{max-width:100%;max-height:100%;touch-action:pan-x pan-y pinch-zoom;transition:transform .2s}
+</style>
+<div id="zoomZana" onclick="this.style.display='none'"><img id="zoomImgZana"><video id="zoomVideoZana" controls></video></div><script>
+var LIEN_ZANA='https://zana-global-market.vercel.app/';
 var PRODUITS_ZANA=[
-{nom:"Toyota Corolla",prix:"8 500 000 FCFA",img:"https://via.placeholder.com/600x350?text=Toyota+Corolla",desc:"Voiture propre, vérifiée"},
+{nom:"Toyota Corolla",prix:"3 500 000 FCFA",img:"https://via.placeholder.com/600x350?text=Toyota+Corolla",desc:"Voiture propre, vérifiée"},
 {nom:"iPhone 14",prix:"450 000 FCFA",img:"https://via.placeholder.com/600x350?text=iPhone+14",desc:"Téléphone propre, vérifié"},
-{nom:"Canapé Moderne",prix:"250 000 FCFA",img:"https://via.placeholder.com/600x350?text=Canap%C3%A9",desc:"Canapé propre, vérifié"}
+{nom:"Canapé Moderne",prix:"250 000 FCFA",img:"https://via.placeholder.com/600x350?text=Canape",desc:"Canapé propre, vérifié"}
 ];
 function lire(k,d){ try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d))}catch(e){return d} }
 function ecrire(k,v){ localStorage.setItem(k,JSON.stringify(v)) }
@@ -54,8 +61,7 @@ function getReact(n){ return lire('zana_react_prod',{})[n]||{like:0,dislike:0,mo
 function saveReact(n,r){ var o=lire('zana_react_prod',{}); o[n]=r; ecrire('zana_react_prod',o) }
 function getComms(n){ return lire('zana_comments',{})[n]||[] }
 function renderProducts(filtre){
-  var box=document.getElementById('listeProduits'); if(!box) return; box.innerHTML='';
-  var total=0;
+  var box=document.getElementById('listeProduits'); if(!box) return; box.innerHTML=''; var total=0;
   PRODUITS_ZANA.forEach(function(p){
     if(filtre && p.nom.toLowerCase().indexOf(filtre.toLowerCase())===-1) return;
     var st=getStats(p.nom), rc=getReact(p.nom), comms=getComms(p.nom);
@@ -63,15 +69,14 @@ function renderProducts(filtre){
     var d=document.createElement('div'); d.className='post';
     var commsHtml=''; comms.forEach(function(c){ commsHtml+='<div class="commItem">💬 '+c+'</div>'; });
     d.innerHTML=
-    '<img src="'+p.img+'" alt="'+p.nom+'">'+
-    '<div class="sousPhotoZana"><span>👁️ Vues '+st.vue+'</span><span>⬇️ Téléchargé '+(st.dl||0)+'</span><span>🔗 Partagé '+(st.partage||0)+'</span><span>💬 Commentaires '+comms.length+'</span></div>'+
+    '<img src="'+p.img+'" alt="'+p.nom+'" onclick="ouvrirZoomZana(\''+p.img+'\',\'img\')">'+
+    '<div class="sousPhotoZana"><span>👁️ '+st.vue+'</span><span>⬇️ '+(st.dl||0)+'</span><span>🔗 '+(st.partage||0)+'</span><span>💬 '+comms.length+'</span></div>'+
     '<div class="post-body"><b>'+p.nom+'</b><br><small>'+p.desc+'<br>'+p.prix+'</small><br><br>'+
-    '<button class="btnZana '+(rc.moi==='like'?'actif':'')+'" onclick="reagirZana(\''+p.nom+'\',\'like\')">❤️ Liker <span class="miniCount">'+(rc.like||0)+'</span></button>'+
-    '<button class="btnZana '+(rc.moi==='dislike'?'actif':'')+'" onclick="reagirZana(\''+p.nom+'\',\'dislike\')">👎 Dislike <span class="miniCount">'+(rc.dislike||0)+'</span></button>'+
-    '<button class="btnZana" onclick="partagerZana(\''+p.nom+'\')">🔗 Partager <span class="miniCount">'+(st.partage||0)+'</span></button>'+
-    '<button class="btnZana" onclick="telechargerZana(\''+p.nom+'\')">⬇️ Télécharger <span class="miniCount">'+(st.dl||0)+'</span></button>'+
-    '<div style="margin-top:10px">'+commsHtml+'<input class="inpComm" id="inp-'+p.nom+'" placeholder="Écrire un commentaire..."> <button class="btnComm" onclick="ajouterCommZana(\''+p.nom+'\')">Envoyer</button></div>'+
-    '</div>';
+    '<button class="btnReactZana '+(rc.moi==='like'?'actif':'')+'" onclick="reagirZana(\''+p.nom+'\',\'like\')">👍 Liker <span class="miniCountZana">'+(rc.like||0)+'</span></button>'+
+    '<button class="btnReactZana '+(rc.moi==='dislike'?'actif':'')+'" onclick="reagirZana(\''+p.nom+'\',\'dislike\')">👎 Dislike <span class="miniCountZana">'+(rc.dislike||0)+'</span></button>'+
+    '<button class="btnReactZana" onclick="partagerZana(\''+p.nom+'\',\''+p.prix+'\',\''+p.img+'\')">🔗 Partager <span class="miniCountZana">'+(st.partage||0)+'</span></button>'+
+    '<button class="btnReactZana" onclick="telechargerZana(\''+p.nom+'\')">⬇️ Télécharger <span class="miniCountZana">'+(st.dl||0)+'</span></button>'+
+    '<div style="margin-top:10px">'+commsHtml+'<input class="inpComm" id="inp-'+p.nom+'" placeholder="Écrire un commentaire..."> <button class="btnComm" onclick="ajouterCommZana(\''+p.nom+'\')">Envoyer</button></div></div>';
     box.appendChild(d);
   });
   document.getElementById('vuesTotal').textContent=total;
@@ -88,11 +93,33 @@ function ajouterCommZana(nom){
   var o=lire('zana_comments',{}); if(!o[nom]) o[nom]=[]; o[nom].push(inp.value.trim()); ecrire('zana_comments',o);
   renderProducts(document.getElementById('rechercheZana').value);
 }
-function partagerZana(nom){ var st=getStats(nom); st.partage=(st.partage||0)+1; saveStats(nom,st); alert('Lien copié : '+nom); renderProducts(document.getElementById('rechercheZana').value); }
+function partagerZana(nom,prix,img){
+  var st=getStats(nom); st.partage=(st.partage||0)+1; saveStats(nom,st);
+  var texte='🌍 ZANA GLOBAL MARKET\n🛍️ '+nom+' - '+prix+'\n👑 Chef ZANA • Vérifié ✅\n👉 Regarde ça sur ZANA : '+LIEN_ZANA;
+  var carte=document.createElement('div');
+  carte.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:999;display:flex;align-items:center;justify-content:center;padding:16px';
+  carte.innerHTML='<div style="background:#fff;border-radius:16px;overflow:hidden;width:100%;max-width:360px;text-align:center;padding-bottom:14px">'+
+  '<img src="'+img+'" style="width:100%;display:block">'+
+  '<b style="font-size:17px;display:block;margin-top:10px">'+nom+' - '+prix+'</b>'+
+  '<p style="font-size:12px;color:#777;margin-top:4px">ZANA • Tout ce qu\'il vous faut, en un seul endroit.</p>'+
+  '<p style="font-size:12px;background:#f2f2f2;border-radius:20px;padding:8px;margin:10px;word-break:break-all">'+LIEN_ZANA+'</p>'+
+  '<button onclick="this.parentNode.parentNode.remove()" style="background:#FFD500;border:0;padding:10px 18px;border-radius:20px;font-weight:900">Fermer</button> '+
+  '<button onclick="navigator.clipboard.writeText(\''+texte.replace(/\n/g,'\\n')+'\');alert(\'Lien copié\')" style="background:#0B1D51;color:#fff;border:0;padding:10px 18px;border-radius:20px;font-weight:900">Copier le lien</button></div>';
+  carte.onclick=function(e){ if(e.target===carte) carte.remove(); };
+  document.body.appendChild(carte);
+  if(navigator.share){ navigator.share({title:'ZANA GLOBAL MARKET',text:texte,url:LIEN_ZANA}); }
+  renderProducts(document.getElementById('rechercheZana').value);
+}
 function telechargerZana(nom){ var st=getStats(nom); st.dl=(st.dl||0)+1; saveStats(nom,st); renderProducts(document.getElementById('rechercheZana').value); }
 function filtrerZana(){ renderProducts(document.getElementById('rechercheZana').value); }
+function ouvrirZoomZana(src,type){
+  var z=document.getElementById('zoomZana'); var zi=document.getElementById('zoomImgZana'); var zv=document.getElementById('zoomVideoZana');
+  if(type==='img'){ zv.style.display='none'; zi.style.display='block'; zi.src=src; zi.style.transform='scale(1)'; }
+  else{ zi.style.display='none'; zv.style.display='block'; zv.src=src; }
+  z.style.display='flex';
+}
+var scaleZ=1; document.getElementById('zoomImgZana').addEventListener('dblclick',function(){ scaleZ=scaleZ===1?2:1; this.style.transform='scale('+scaleZ+')'; });
 renderProducts();
 setTimeout(function(){ var s=document.getElementById('splashZana'); if(s){ s.style.opacity='0'; setTimeout(function(){ s.style.display='none'; },300); } },800);
 </script>
 </body></html>
-</section>
