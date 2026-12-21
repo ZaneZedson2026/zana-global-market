@@ -189,5 +189,68 @@ if(prod){if(compterVueZana(prod.nom)){setTimeout(function(){renderProducts(allPr
 if(_ancienZoom)_ancienZoom(s);
 else{document.getElementById('zanaZoomImg').src=s;document.getElementById('zanaZoom').style.display='flex';}
 };
+</script><script>
+(function(){
+var vieux=document.getElementById('oeilSiteZana');if(vieux)vieux.remove();
+var vieux2=document.getElementById('oeilSiteZana2');if(vieux2)vieux2.remove();
+var h=document.querySelector('header');if(!h)return;
+var oeil=document.createElement('div');oeil.id='oeilSiteZana2';
+oeil.style.cssText='display:flex;justify-content:flex-end;align-items:center;margin:2px 2px 0 0;padding:0;background:transparent;border:0;box-shadow:none;position:static;float:none';
+function totalVuesSite(){var tot=0;try{var st=JSON.parse(localStorage.getItem('zana_stats_prod')||'{}');for(var k in st){tot+=(st[k].vues||0)}}catch(e){}return tot;}
+function majOeil(){
+var t=totalVuesSite();
+oeil.innerHTML='<span style="background:#fff;border:1px solid #FFD500;border-radius:20px;padding:2px 7px;font-size:11px;font-weight:800;color:#111;line-height:1;display:inline-flex;gap:4px;align-items:center">👁️ '+t.toLocaleString('fr-FR')+' vues</span>';
+}
+var h1=h.querySelector('h1');
+if(h1&&h1.parentNode)h1.parentNode.insertBefore(oeil,h1.nextSibling);
+else h.appendChild(oeil);
+majOeil();setInterval(majOeil,2000);
+})();
+</script><script>
+(function(){
+var modal=document.getElementById('modalModifierDore');
+if(modal){
+var h3=modal.querySelector('h3');if(h3&&!h3.id)h3.id='titreModalDore';
+var btns=modal.querySelectorAll('button');
+for(var i=0;i<btns.length;i++){
+if(btns[i].getAttribute('onclick')&&btns[i].getAttribute('onclick').indexOf('validerModifierDore')!==-1){btns[i].id='btnValiderModalDore';}
+}
+}
+window.fermerMenuCom=function(){var m=document.getElementById('menuDoreComActif');if(m)m.remove();};
+window.modifierCom=function(nom,idx,isRep){
+fermerMenuCom();
+var anc=isRep?((reponsesPatron[nom]&&reponsesPatron[nom][idx])?reponsesPatron[nom][idx].texte:''):((commentaires[nom]&&commentaires[nom][idx])?commentaires[nom][idx].texte:'');
+_modifEnCours={nom:nom,idx:idx,isRep:isRep};_suppEnCours=null;
+var t=document.getElementById('titreModalDore');if(t)t.textContent='✏️ Modifier';
+var b=document.getElementById('btnValiderModalDore');if(b)b.textContent='✅ Modifier';
+var inp=document.getElementById('inputModifierDore');if(inp){inp.style.display='block';inp.value=anc;}
+var mo=document.getElementById('modalModifierDore');if(mo){mo.style.display='flex';}
+setTimeout(function(){if(inp)inp.focus()},100);
+};
+window.supprimerCom=function(nom,idx,isRep){
+fermerMenuCom();
+_suppEnCours={nom:nom,idx:idx,isRep:isRep};_modifEnCours=null;
+var t=document.getElementById('titreModalDore');if(t)t.textContent='🗑️ Supprimer vraiment ?';
+var b=document.getElementById('btnValiderModalDore');if(b)b.textContent='🗑️ Supprimer';
+var inp=document.getElementById('inputModifierDore');if(inp)inp.style.display='none';
+var mo=document.getElementById('modalModifierDore');if(mo){mo.style.display='flex';}
+};
+})();
+</script><style>
+#nouvelAccueil{display:flex!important;align-items:center!important;justify-content:center!important;padding:12px!important;background:rgba(0,0,0,.55)!important;position:fixed!important;top:0!important;left:0!important;width:100%!important;height:100%!important;z-index:9999!important}
+#nouvelAccueilBox{max-width:340px!important;width:calc(100% - 24px)!important;max-height:82vh!important;overflow-y:auto!important;transform:scale(.94)!important;margin:auto!important;border-width:2px!important}
+#nouvelAccueilTop{padding:14px 12px 10px!important}
+#nouvelAccueilTop h2{font-size:19px!important;line-height:1.2!important;margin:8px 0 4px!important}
+#nouvelAccueilTop .logoBox{padding:10px!important;font-size:18px!important}
+#carteDoreeMilieuBande{padding:6px 8px!important;font-size:12px!important;margin:8px auto 0!important}
+</style>
+<script>
+(function(){
+var a=document.getElementById('nouvelAccueil');
+if(a){
+a.style.display='flex';
+var btn=a.querySelector('button');
+}
+})();
 </script>
 </body></html>
