@@ -150,5 +150,41 @@ function zanaCreerParametrePublic(){
   };
   var header=document.querySelector('header');if(header){header.style.position='relative';header.style.overflow='visible';header.appendChild(b);}else{document.body.appendChild(b);}
 }
-setTimeout(zanaCreerParametrePublic,2000);
+setTimeout(zanaCreerParametrePublic,2000);// VOIR L'ARTICLE - ON REMPLACE PAR NOTRE MODAL, EXACTEMENT COMME NIKE
+document.addEventListener('click', function(e){
+  var btn=e.target.closest('button'); if(!btn) return;
+  var txt=(btn.textContent||'').trim();
+  if(txt.indexOf('Voir')===-1 || txt.indexOf('article')===-1) return;
+  e.stopPropagation(); e.preventDefault(); e.stopImmediatePropagation();
+  var post=btn.closest('.post'); if(!post) return;
+  var titreEl=post.querySelector('.post-body b'); var nom=titreEl?titreEl.textContent.trim():'Article';
+  var imgEl=post.querySelector('img'); var imgSrc=imgEl?imgEl.src:'';
+  var prixTxt=''; var catTxt='Monde';
+  post.querySelectorAll('.post-body span').forEach(function(s){ if((s.textContent||'').indexOf('FCFA')!==-1) prixTxt=s.textContent.trim(); });
+  post.querySelectorAll('.post-body div, .post-body span, .post-body p').forEach(function(s){ var t=(s.textContent||'').trim(); if(t.indexOf('Monde')!==-1 && t.length<60) catTxt=t; });
+  var desc=nom+' - Vérifié par le Chef ZANA. Ne payez jamais sans confirmation du Chef.';
+  post.querySelectorAll('.post-body p, .post-body div').forEach(function(s){ var t=(s.textContent||'').trim(); if(t.length>20 && t.indexOf('FCFA')===-1 && t.indexOf(nom)===-1 && t.indexOf('Monde')===-1 && t.indexOf('Vérifié')!==-1) desc=t; });
+  var ancien=document.getElementById('zanaVoirNike'); if(ancien) ancien.remove();
+  var m=document.createElement('div'); m.id='zanaVoirNike';
+  m.style.cssText='position:fixed;inset:8px;left:8px;right:8px;top:8px;bottom:8px;z-index:20000;background:#fff;border:3px solid #FFD500;border-radius:20px;overflow-y:auto;overflow-x:hidden;box-shadow:0 10px 30px rgba(0,0,0,.4);display:flex;flex-direction:column;padding:0';
+  m.innerHTML='<div style="position:relative;flex-shrink:0"><img src="'+imgSrc+'" style="width:100%;height:auto;max-height:52vh;object-fit:cover;display:block;border-radius:16px 16px 0 0"><button id="zanaFermerVoirNike" style="position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;background:#fff;color:#000;border:none;font-size:18px;font-weight:800">✕</button></div><div style="padding:16px"><b style="font-size:26px;display:block;line-height:1.2">'+nom+'</b><div style="color:#C89600;font-weight:800;font-size:22px;margin:8px 0">'+prixTxt+'</div><div style="color:#888;font-size:16px">'+catTxt+'</div><p style="font-size:17px;line-height:1.5;margin:14px 0">'+desc+'</p><button id="zanaVoirAjouter" style="width:100%;background:#FFD500;color:#000;border:2px solid #000;padding:14px;border-radius:50px;font-weight:800;font-size:17px;margin-bottom:10px">🛒 Ajouter au Panier</button><button id="zanaVoirWhats" style="width:100%;background:#25D366;color:#fff;border:none;padding:14px;border-radius:50px;font-weight:800;font-size:17px;margin-bottom:10px">💬 Commander via WhatsApp Chef</button><button id="zanaVoirTele" style="width:100%;background:#0A1A3A;color:#fff;border:none;padding:14px;border-radius:50px;font-weight:800;font-size:17px;margin-bottom:10px">⬇️ Télécharger la photo</button><div style="display:flex;gap:8px;margin-top:8px"><input id="zanaVoirComInput" placeholder="Ecris ton commentaire..." style="flex:1;padding:12px 14px;border-radius:50px;border:2px solid #FFD500;font-size:15px"><button id="zanaVoirEnvoyer" style="background:#0A1A3A;color:#fff;border:none;padding:12px 18px;border-radius:50px;font-weight:800">Envoyer</button></div></div>';
+  document.body.appendChild(m);
+  document.getElementById('zanaFermerVoirNike').onclick=function(){m.remove();};
+  document.getElementById('zanaVoirAjouter').onclick=function(){
+    var num=parseInt((prixTxt||'').replace(/\D/g,'')||'0',10)||0; var c=[]; try{c=JSON.parse(localStorage.getItem('zana_cart')||'[]');}catch(err){c=[];}
+    var deja=c.find(function(x){return x.nom===nom;}); if(deja){deja.qte=Number(deja.qte||1)+1;}else{c.push({nom:nom,prix:num,qte:1,prixText:prixTxt});}
+    localStorage.setItem('zana_cart',JSON.stringify(c)); try{zana_cart=c;panier=c;majNb();}catch(err2){} toast('✅ '+nom+' ajouté au panier');
+  };
+  document.getElementById('zanaVoirWhats').onclick=function(){
+    var msg=encodeURIComponent('Bonjour Chef ZANA, je veux commander : '+nom+' - '+prixTxt);
+    window.open('https://wa.me/2250700000000?text='+msg,'_blank');
+  };
+  document.getElementById('zanaVoirTele').onclick=function(){
+    var a=document.createElement('a'); a.href=imgSrc; a.download=nom+'.jpg'; a.target='_blank'; document.body.appendChild(a); a.click(); a.remove(); toast('✅ Photo téléchargée');
+  };
+  document.getElementById('zanaVoirEnvoyer').onclick=function(){
+    var v=document.getElementById('zanaVoirComInput').value.trim(); if(!v){toast('Écris un commentaire d\'abord');return;}
+    toast('✅ Commentaire envoyé : '+v); document.getElementById('zanaVoirComInput').value='';
+  };
+}, true);
 })();
