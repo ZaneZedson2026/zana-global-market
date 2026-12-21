@@ -107,5 +107,27 @@ document.addEventListener('DOMContentLoaded',function(){initDevises();initCalcMo
  var _oV=window.zanaVerifOr; window.zanaVerifOr=function(){ var v=document.getElementById("zanaCodeOr"); if(v && v.value===CHEF_PASS){ if(_oV) _oV(); setTimeout(function(){ var pan=document.getElementById("zanaPanneauOr"); if(pan) pan.style.display="none"; document.body.classList.remove("chef-connecte"); }, 5*60*1000); return; } if(_oV) _oV(); };
  var tm=null;function rst(){if(tm)clearTimeout(tm);tm=setTimeout(function(){try{document.body.classList.remove('chef-connecte');localStorage.removeItem('zana_chef_connecte');var pan=document.getElementById('zanaPanneauOr');if(pan)pan.style.display='none'}catch(e){}},5*60*1000)}['click','keydown','touchstart'].forEach(function(e){document.addEventListener(e,rst)});rst();
 })();
+</script><style>
+html,body{overflow-y:auto!important;overflow-x:hidden!important;height:auto!important;max-height:none!important;position:static!important;overscroll-behavior:auto!important;scroll-behavior:auto!important;-webkit-overflow-scrolling:auto!important}
+header{position:static!important;top:auto!important}
+.post{content-visibility:visible!important;contain:none!important;transform:none!important;will-change:auto!important}
+.post img,.post video{touch-action:pan-y!important;min-height:200px!important;max-height:500px!important;will-change:auto!important;transform:none!important}
+video{will-change:auto!important;transform:none!important}
+#nouvelAccueil{display:none!important}
+#toast{display:none!important}
+</style>
+<script>
+(function(){
+try{if(window._obsVideo)window._obsVideo.disconnect()}catch(e){}
+try{if(typeof _obsVideo!=='undefined'&&_obsVideo)_obsVideo.disconnect()}catch(e){}
+document.querySelectorAll('video').forEach(function(v){try{v.pause();v.removeAttribute('autoplay');v.preload='none'}catch(e){}});
+document.body.style.overflow='auto';document.documentElement.style.overflow='auto';
+var lastY=0;window.addEventListener('scroll',function(){lastY=window.scrollY}, {passive:true});
+setInterval(function(){
+var a=document.getElementById('nouvelAccueil');if(a&&a.style.display!=='none')a.style.display='none';
+var t=document.getElementById('toast');if(t&&t.style.display==='block')t.style.display='none';
+document.body.style.overflow='auto';document.documentElement.style.overflow='auto';
+},1000);
+})();
 </script>
 </body></html>
