@@ -129,5 +129,16 @@ var t=document.getElementById('toast');if(t&&t.style.display==='block')t.style.d
 document.body.style.overflow='auto';document.documentElement.style.overflow='auto';
 },1000);
 })();
+</script><script>
+(function(){
+var m=document.getElementById('menuInstallZana');
+if(m){
+m.innerHTML='<button onclick="document.getElementById(\'menuInstallZana\').style.display=\'none\'" style="float:right;background:#eee;border:0;padding:6px 12px;border-radius:20px;font-weight:800">✕</button><div style="font-size:32px">📱</div><h3>Installer ZANA</h3><p style="font-size:13px;line-height:1.6">1. Clique sur <b>Installer maintenant</b><br>2. Puis <b>Ajouter / Installer</b><br>3. ZANA sera sur ton écran d\'accueil</p><button onclick="confirmerInstallZana()" style="width:100%;padding:13px;border-radius:25px;border:0;background:#FFD500;font-weight:900;margin-top:10px">📱 Installer maintenant</button><button onclick="window.open(\'https://wa.me/2250748071924?text=Bonjour Chef, aide-moi à installer ZANA\',\'_blank\')" style="width:100%;padding:12px;border-radius:25px;border:0;background:#22c55e;color:#fff;font-weight:900;margin-top:8px">💬 Aide WhatsApp</button><button onclick="document.getElementById(\'menuInstallZana\').style.display=\'none\'" style="width:100%;padding:11px;border-radius:25px;border:0;background:#eee;font-weight:800;margin-top:8px">❌ Fermer</button>';
+}
+window.ouvrirMenuInstallZana=function(btn){
+var menu=document.getElementById('menuInstallZana');if(!menu)return;
+menu.style.display='block';menu.style.position='fixed';menu.style.zIndex='99999';menu.style.top='120px';menu.style.left='10px';menu.style.right='10px';menu.style.margin='0 auto';
+};
+})();
 </script>
 </body></html>
