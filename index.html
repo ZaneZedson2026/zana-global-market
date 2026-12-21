@@ -276,5 +276,33 @@ if(btns[j].textContent.indexOf('Entrer')!==-1){entrer=btns[j];break;}
 if(entrer){entrer.addEventListener('click',function(){fermer();});}
 a.addEventListener('click',function(e){if(e.target===a)fermer();});
 })();
+</script><style>
+#nouvelAccueil{display:flex}
+#nouvelAccueil.zana-cache{display:none!important}
+#nouvelAccueilBox{max-width:310px!important;width:calc(100% - 28px)!important;max-height:78vh!important;overflow-y:auto!important}
+</style>
+<script>
+(function(){
+function fermerVrai(){
+var a=document.getElementById('nouvelAccueil');if(!a)return;
+a.classList.add('zana-cache');
+a.style.setProperty('display','none','important');
+var b=document.getElementById('btnDebloquerAccueilZana');if(b)b.remove();
+try{sessionStorage.setItem('zana_accueil_vu','1')}catch(e){}
+}
+window.fermerNouvelAccueil=fermerVrai;
+var rouge=document.getElementById('btnDebloquerAccueilZana');
+if(rouge){rouge.onclick=function(){fermerVrai();};}
+var a=document.getElementById('nouvelAccueil');if(a){
+var btns=a.querySelectorAll('button');
+for(var i=0;i<btns.length;i++){
+btns[i].addEventListener('click',function(e){
+var t=this.textContent||'';
+if(t.indexOf('Entrer')!==-1||t.indexOf('✕')!==-1||t.indexOf('ACHETER')!==-1||t.indexOf('VENDRE')!==-1){fermerVrai();}
+},true);
+}
+a.addEventListener('click',function(e){if(e.target===a)fermerVrai();});
+}
+})();
 </script>
 </body></html>
