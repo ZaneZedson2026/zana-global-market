@@ -252,5 +252,29 @@ a.style.display='flex';
 var btn=a.querySelector('button');
 }
 })();
+</script><style>
+#nouvelAccueil{pointer-events:auto!important;display:flex!important;align-items:center!important;justify-content:center!important}
+#nouvelAccueilBox{pointer-events:auto!important;position:relative!important}
+#btnDebloquerAccueilZana{position:fixed!important;top:8px!important;right:8px!important;z-index:100000!important;background:#ff4444!important;color:#fff!important;border:2px solid #fff!important;padding:10px 14px!important;border-radius:25px!important;font-weight:900!important;font-size:13px!important;box-shadow:0 6px 16px #0005!important;cursor:pointer!important}
+</style>
+<button id="btnDebloquerAccueilZana" onclick="document.getElementById('nouvelAccueil').style.display='none';this.remove();try{sessionStorage.setItem('zana_accueil_vu','1')}catch(e){}">✕ Fermer l'accueil</button>
+<script>
+(function(){
+var a=document.getElementById('nouvelAccueil');if(!a)return;
+a.style.pointerEvents='auto';
+var box=document.getElementById('nouvelAccueilBox');if(box)box.style.pointerEvents='auto';
+function fermer(){a.style.display='none';var b=document.getElementById('btnDebloquerAccueilZana');if(b)b.remove();try{sessionStorage.setItem('zana_accueil_vu','1')}catch(e){}}
+window.fermerNouvelAccueil=fermer;
+var btns=a.querySelectorAll('button');
+for(var i=0;i<btns.length;i++){
+btns[i].addEventListener('click',function(e){e.stopPropagation();},true);
+}
+var entrer=null;
+for(var j=0;j<btns.length;j++){
+if(btns[j].textContent.indexOf('Entrer')!==-1){entrer=btns[j];break;}
+}
+if(entrer){entrer.addEventListener('click',function(){fermer();});}
+a.addEventListener('click',function(e){if(e.target===a)fermer();});
+})();
 </script>
 </body></html>
