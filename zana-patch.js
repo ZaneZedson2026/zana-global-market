@@ -250,57 +250,18 @@ document.addEventListener('click', function(e){
     document.getElementById('zanaVoirEnvoyer').onclick=function(){ var v=document.getElementById('zanaVoirComInput').value.trim(); if(!v){toast('Écris un commentaire d\'abord');return;} toast('✅ Commentaire envoyé : '+v); document.getElementById('zanaVoirComInput').value=''; };
     return;
   }
-}, true);// PARAMETRE BLOQUE EN HAUT - COMME CAPTURE BOSS
-setTimeout(()=>{
-  var b=[...document.querySelectorAll('button,div,span')].find(e=>e.textContent.trim().startsWith('Paramètre')||e.textContent.trim().startsWith('⚙️ Paramètre'));
-  if(b){
-    b.style.cssText='position:fixed !important;top:8px !important;left:8px !important;z-index:9999 !important;background:#fff !important;color:#000 !important;font-weight:800 !important;font-size:13px !important;padding:6px 12px !important;border-radius:20px !important;border:2px solid #FFD500 !important;box-shadow:0 2px 6px rgba(0,0,0,.2) !important;width:auto !important;height:auto !important;';
-  }
-},500);
-})();// ZANA - PARAMETRE COMME SUR LA PHOTO DU CHEF
+}, true);
+})();
+// SUPPRIMER PARAMETRE - VERSION PROPRE DU BOSS - NE PAS EFFACER
 (function(){
-function placerParametre(){
-  var header=document.querySelector('header');
-  if(!header)return;
-
-  // Enlever l'ancien qui cachait le Z
-  var ancien=document.getElementById('zanaBtnParametre');
-  if(ancien&&ancien.dataset.photoChef!=='1')ancien.remove();
-  if(document.getElementById('zanaLigneParametre'))return;
-
-  // Ligne speciale tout en haut, elle pousse ZANA en dessous
-  var ligne=document.createElement('div');
-  ligne.id='zanaLigneParametre';
-  ligne.style.cssText='width:100%;display:flex;justify-content:flex-start;align-items:center;padding:10px 12px 4px 12px;box-sizing:border-box;position:relative;z-index:9999';
-
-  var b=document.createElement('button');
-  b.id='zanaBtnParametre';
-  b.dataset.photoChef='1';
-  b.innerHTML='⚙️ Paramètre';
-  b.style.cssText='background:#fff;color:#000;font-weight:800;font-size:17px;padding:7px 18px;border-radius:50px;border:3px solid #FFD500;box-shadow:0 3px 10px rgba(0,0,0,.25);cursor:pointer';
-
-  b.onclick=function(){
-    var old=document.getElementById('zanaBoxParametre');
-    if(old){old.remove();return;}
-    var box=document.createElement('div');
-    box.id='zanaBoxParametre';
-    box.style.cssText='position:fixed;top:110px;left:12px;z-index:20000;background:#fff;border:3px solid #FFD500;border-radius:18px;padding:16px;width:300px;max-width:90vw;box-shadow:0 10px 30px rgba(0,0,0,.35);color:#000';
-    box.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px">⚙️ Paramètre Public</b><button id="zFermerParam2" style="background:#000;color:#fff;border:none;width:30px;height:30px;border-radius:50%;font-weight:800">X</button></div>'
-    +'<p style="font-size:14px;line-height:1.6">🌍 ZANA GLOBAL MARKET<br>Le Marché du Monde Entier • 195 Pays<br>👑 Chef ZANA • Vérifié ✅</p>'
-    +'<button id="zNotif2" style="width:100%;background:#FFD500;border:2px solid #000;padding:12px;border-radius:50px;font-weight:800">🔔 Activer les notifications</button>';
-    document.body.appendChild(box);
-    document.getElementById('zFermerParam2').onclick=function(){box.remove();};
-    document.getElementById('zNotif2').onclick=async function(){
-      try{var p=await Notification.requestPermission();alert(p==='granted'?'✅ Notifications activées':'❌ Notifications refusées');}
-      catch(e){alert('📱 ⋮ → Paramètres du site → Notifications → Autoriser');}
-      box.remove();
-    };
-  };
-
-  ligne.appendChild(b);
-  header.style.paddingTop='0px';
-  header.insertBefore(ligne,header.firstChild);
-}
-placerParametre();
-setInterval(placerParametre,1000);
+  var css=document.createElement('style');
+  css.innerHTML='#zanaBtnParametre,#zanaBoxParametre,#zanaLigneParametre{display:none!important;}';
+  document.head.appendChild(css);
+  setInterval(function(){
+    var a=document.getElementById('zanaBtnParametre'); if(a) a.remove();
+    var b=document.getElementById('zanaBoxParametre'); if(b) b.remove();
+    var c=document.getElementById('zanaLigneParametre'); if(c) c.remove();
+    var d=document.querySelectorAll('button');
+    d.forEach(function(x){ if(x.textContent.trim()==='⚙️ Paramètre'||x.textContent.trim()==='Paramètre') x.remove(); });
+  },200);
 })();
