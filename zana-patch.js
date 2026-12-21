@@ -151,4 +151,62 @@ function zanaCreerParametrePublic(){
   document.body.appendChild(b);
 }
 setTimeout(zanaCreerParametrePublic,2000);
-})();
+// FIX DEFINITIF - LIKE COMMENTAIRE + AJOUTER + TELECHARGER NE FERMENT PLUS
+document.addEventListener('click', function(e){
+  var btn=e.target.closest('button'); if(!btn) return;
+  var txt=(btn.textContent||'').trim();
+  var sy=window.scrollY;
+  var comOuverts={};
+  document.querySelectorAll('.post').forEach(function(post){
+    var t=post.querySelector('.post-body b'); if(!t) return;
+    var z=post.querySelector('.zana-zone-com');
+    if(z && z.style.display==='block') comOuverts[t.textContent.trim()]=1;
+  });
+  function rouvrir(){
+    document.querySelectorAll('.post').forEach(function(post){
+      var t=post.querySelector('.post-body b'); if(!t) return;
+      if(comOuverts[t.textContent.trim()] || window.zanaComOuverts[t.textContent.trim()]){
+        var z=post.querySelector('.zana-zone-com'); if(z) z.style.display='block';
+        var b2=post.querySelector('.zana-btn-com'); if(b2) b2.textContent='💬 Commentaires - Clique ici pour fermer 👆';
+      }
+    });
+    window.scrollTo(0, sy);
+  }
+  // 1. LIKE / DISLIKE DANS COMMENTAIRE - petit bouton avec chiffre, dans la zone commentaires
+  var estPetitLike=(txt.indexOf('👍')!==-1 || txt.indexOf('👎')!==-1) && btn.closest('.zana-zone-com');
+  if(estPetitLike){
+    e.stopPropagation();
+    // On change le chiffre tout de suite, sans attendre le site
+    var m=txt.match(/\d+/); var nb=m?parseInt(m[0],10):0;
+    var emoji=txt.indexOf('👍')!==-1?'👍':'👎';
+    // Si deja clique, on enleve, sinon on ajoute
+    if(btn.getAttribute('data-moi')==='1'){ btn.setAttribute('data-moi','0'); nb=Math.max(0,nb-1); }
+    else { btn.setAttribute('data-moi','1'); nb=nb+1; }
+    btn.textContent=emoji+' '+nb;
+    setTimeout(rouvrir,300); setTimeout(rouvrir,1000); setTimeout(rouvrir,2000);
+    return;
+  }
+  // 2. AJOUTER AU PANIER - on le fait nous-meme, on ne laisse pas le site planter
+  if(txt.indexOf('Ajouter au panier')!==-1){
+    e.stopPropagation();
+    var post=btn.closest('.post'); if(!post) return;
+    var titre=post.querySelector('.post-body b'); if(!titre) return;
+    var nom=titre.textContent.trim();
+    var prixTxt=''; var sp=post.querySelector('.post-body span'); if(sp) prixTxt=sp.textContent.trim();
+    var num=parseInt(prixTxt.replace(/\D/g,'')||'0',10)||0;
+    var c=[]; try{c=JSON.parse(localStorage.getItem('zana_cart')||'[]');}catch(err){c=[];}
+    var deja=c.find(function(x){return x.nom===nom;});
+    if(deja){deja.qte=Number(deja.qte||1)+1;}else{c.push({nom:nom,prix:num,qte:1,prixText:prixTxt});}
+    localStorage.setItem('zana_cart',JSON.stringify(c));
+    try{zana_cart=c; panier=c; majNb();}catch(err2){}
+    toast('✅ '+nom+' ajouté au panier');
+    setTimeout(rouvrir,300);
+    return;
+  }
+  // 3. TELECHARGER - on telecharge, on ne ferme pas
+  if(txt.indexOf('Télécharger')!==-1){
+    e.stopPropagation();
+    setTimeout(rouvrir,500); setTimeout(rouvrir,1500);
+    return;
+  }
+}, true);})();
