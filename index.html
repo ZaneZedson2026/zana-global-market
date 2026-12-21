@@ -140,5 +140,54 @@ var menu=document.getElementById('menuInstallZana');if(!menu)return;
 menu.style.display='block';menu.style.position='fixed';menu.style.zIndex='99999';menu.style.top='120px';menu.style.left='10px';menu.style.right='10px';menu.style.margin='0 auto';
 };
 })();
+</script><script>
+(function(){
+var ancien=document.getElementById('oeilSiteZana');if(ancien)ancien.remove();
+var oeil=document.createElement('div');oeil.id='oeilSiteZana';
+oeil.style.cssText='position:fixed;top:62px;right:10px;z-index:100;background:#fff;border:2px solid #FFD500;border-radius:25px;padding:6px 12px;font-weight:900;font-size:13px;box-shadow:0 4px 12px #0003;display:flex;gap:6px;align-items:center';
+function totalVuesSite(){
+var tot=0;try{var st=JSON.parse(localStorage.getItem('zana_stats_prod')||'{}');for(var k in st){tot+=(st[k].vues||0)}}catch(e){}
+return tot;
+}
+function majOeil(){
+var t=totalVuesSite();
+oeil.innerHTML='👁️ <span id="nbVuesSiteZana">'+t.toLocaleString('fr-FR')+'</span> <small style="color:#777;font-weight:800">vues</small>';
+}
+oeil.onclick=function(){majOeil();alert('👁️ Vues totales du site : '+totalVuesSite().toLocaleString('fr-FR'))};
+document.body.appendChild(oeil);majOeil();
+setInterval(majOeil,2000);
+})();
+</script><script>
+function compterVueZana(nom){
+try{
+if(localStorage.getItem('zana_chef_connecte')==='1')return false;
+var cle='zana_vu_'+nom+'_'+Date.now();
+var derniere=Number(localStorage.getItem('zana_dernier_vu_'+nom)||0);
+if(Date.now()-derniere<10000)return false;
+localStorage.setItem('zana_dernier_vu_'+nom,String(Date.now()));
+var st=JSON.parse(localStorage.getItem('zana_stats_prod')||'{}');
+if(!st[nom])st[nom]={vues:0,dl:0,partage:0};
+st[nom].vues=(st[nom].vues||0)+1;
+localStorage.setItem('zana_stats_prod',JSON.stringify(st));
+return true;
+}catch(e){return false}
+}
+var _ancienVoir=window.voirArticle;
+window.voirArticle=function(i){
+var p=allProducts[i];if(!p)return;
+var aAugmente=compterVueZana(p.nom);
+if(_ancienVoir)_ancienVoir(i);
+else{
+currentArt=p;document.getElementById('artImg').src=p.img;document.getElementById('artNom').textContent=p.nom;document.getElementById('artPrix').textContent=p.prixText;document.getElementById('artMeta').textContent=(p.pays||'Monde')+' • '+(p.domaine||'Services');document.getElementById('artDesc').textContent=p.nom+' - '+p.domaine+'. Vérifié par le Chef ZANA.';document.getElementById('zanaArticle').style.display='block';
+}
+if(aAugmente){setTimeout(function(){renderProducts(allProducts)},300);}
+};
+var _ancienZoom=window.zoomer;
+window.zoomer=function(s){
+var prod=allProducts.find(function(x){return x.img===s});
+if(prod){if(compterVueZana(prod.nom)){setTimeout(function(){renderProducts(allProducts)},300);}}
+if(_ancienZoom)_ancienZoom(s);
+else{document.getElementById('zanaZoomImg').src=s;document.getElementById('zanaZoom').style.display='flex';}
+};
 </script>
 </body></html>
