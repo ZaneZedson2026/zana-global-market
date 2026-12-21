@@ -250,5 +250,11 @@ document.addEventListener('click', function(e){
     document.getElementById('zanaVoirEnvoyer').onclick=function(){ var v=document.getElementById('zanaVoirComInput').value.trim(); if(!v){toast('Écris un commentaire d\'abord');return;} toast('✅ Commentaire envoyé : '+v); document.getElementById('zanaVoirComInput').value=''; };
     return;
   }
-}, true);
+}, true);// PARAMETRE BLOQUE EN HAUT - COMME CAPTURE BOSS
+setTimeout(()=>{
+  var b=[...document.querySelectorAll('button,div,span')].find(e=>e.textContent.trim().startsWith('Paramètre')||e.textContent.trim().startsWith('⚙️ Paramètre'));
+  if(b){
+    b.style.cssText='position:fixed !important;top:8px !important;left:8px !important;z-index:9999 !important;background:#fff !important;color:#000 !important;font-weight:800 !important;font-size:13px !important;padding:6px 12px !important;border-radius:20px !important;border:2px solid #FFD500 !important;box-shadow:0 2px 6px rgba(0,0,0,.2) !important;width:auto !important;height:auto !important;';
+  }
+},500);
 })();
