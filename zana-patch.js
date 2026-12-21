@@ -264,4 +264,80 @@ document.addEventListener('click', function(e){
     var d=document.querySelectorAll('button');
     d.forEach(function(x){ if(x.textContent.trim()==='⚙️ Paramètre'||x.textContent.trim()==='Paramètre') x.remove(); });
   },200);
+})();// VOIR PANIER - CALCULATEUR COLLE A DROITE - VERSION DU CHEF
+(function(){
+  function toastDore(msg){
+    var old=document.getElementById('zanaToastDore'); if(old) old.remove();
+    var t=document.createElement('div'); t.id='zanaToastDore';
+    t.textContent=msg;
+    t.style.cssText='position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:30000;background:linear-gradient(135deg,#FFD500,#FFAA00);color:#000;font-weight:800;font-size:16px;padding:14px 22px;border-radius:50px;border:2px solid #000;box-shadow:0 10px 30px rgba(0,0,0,.35);text-align:center';
+    document.body.appendChild(t);
+    setTimeout(function(){ t.remove(); },1800);
+  }
+
+  function ouvrirPanierChef(){
+    var old=document.getElementById('zanaPanierChef'); if(old) old.remove();
+    var c=[]; try{ c=JSON.parse(localStorage.getItem('zana_cart')||'[]'); }catch(e){ c=[]; }
+    var box=document.createElement('div'); box.id='zanaPanierChef';
+    box.style.cssText='position:fixed;top:0;right:0;bottom:0;width:92%;max-width:340px;z-index:25000;background:#fff;border-left:3px solid #FFD500;box-shadow:-10px 0 30px rgba(0,0,0,.3);padding:16px;overflow-y:auto';
+
+    var html='<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:20px">🛒 Mon Panier</b><button id="zanaFermerPanierChef" style="background:#000;color:#fff;border:none;width:30px;height:30px;border-radius:50%;font-weight:800">X</button></div><p style="color:#888;font-size:13px">Calculateur - Total automatique</p><div id="zanaListePanierChef"></div><div id="zanaTotalPanierChef" style="display:flex;justify-content:space-between;margin:16px 0;padding-top:12px;border-top:2px solid #FFD500"><b>Total</b><b id="zanaTotalValChef" style="color:#C89600;font-size:19px">0 FCFA</b></div><button id="zanaCommanderChef" style="width:100%;background:#25D366;color:#fff;border:none;padding:14px;border-radius:50px;font-weight:800">💬 Commander via WhatsApp Chef</button>';
+    box.innerHTML=html;
+    document.body.appendChild(box);
+
+    function rendre(){
+      var liste=document.getElementById('zanaListePanierChef');
+      var totalEl=document.getElementById('zanaTotalValChef');
+      var total=0;
+      if(c.length===0){ liste.innerHTML='<p style="margin:14px 0">Panier vide pour le moment.</p>'; }
+      else{
+        liste.innerHTML='';
+        c.forEach(function(it,idx){
+          var p=Number(it.prix||0)*Number(it.qte||1); total+=p;
+          var ligne=document.createElement('div');
+          ligne.style.cssText='display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #eee;gap:8px';
+          ligne.innerHTML='<span style="flex:1"><b>'+it.nom+'</b><br><span style="color:#888;font-size:13px">'+Number(it.prix||0).toLocaleString()+' FCFA'+(Number(it.qte||1)>1?' • x'+it.qte:'')+'</span></span><b>'+p.toLocaleString()+' FCFA</b><button data-idx="'+idx+'" class="zanaPoubelleChef" style="background:#fff;border:2px solid #FFD500;width:38px;height:38px;border-radius:50%;font-size:18px">🗑️</button>';
+          liste.appendChild(ligne);
+        });
+      }
+      if(totalEl) totalEl.textContent=total.toLocaleString()+' FCFA';
+      // Corbeille en face
+      box.querySelectorAll('.zanaPoubelleChef').forEach(function(btn){
+        btn.onclick=function(e){
+          e.stopPropagation();
+          var idx=Number(btn.getAttribute('data-idx'));
+          var oldM=document.getElementById('zanaMenuSuppChef'); if(oldM) oldM.remove();
+          var r=btn.getBoundingClientRect();
+          var m=document.createElement('div'); m.id='zanaMenuSuppChef';
+          m.style.cssText='position:fixed;top:'+Math.max(10,r.top-10)+'px;right:56px;z-index:30000;background:#fff;border:3px solid #FFD500;border-radius:16px;padding:14px;width:250px;box-shadow:0 10px 30px rgba(0,0,0,.4);text-align:center';
+          m.innerHTML='<b>Voulez-vous supprimer cette commande ?</b><br><span style="color:#888;font-size:13px">'+c[idx].nom+'</span><div style="display:flex;gap:8px;margin-top:12px"><button id="zanaOuiSuppChef" style="flex:1;background:#FFD500;border:2px solid #000;padding:11px;border-radius:50px;font-weight:800">Oui</button><button id="zanaAnnulerSuppChef" style="flex:1;background:#fff;border:2px solid #FFD500;padding:11px;border-radius:50px;font-weight:800">Annuler</button></div>';
+          document.body.appendChild(m);
+          document.getElementById('zanaAnnulerSuppChef').onclick=function(){ m.remove(); };
+          document.getElementById('zanaOuiSuppChef').onclick=function(){
+            c.splice(idx,1);
+            localStorage.setItem('zana_cart',JSON.stringify(c));
+            try{ zana_cart=c; panier=c; }catch(err){}
+            m.remove(); rendre();
+            toastDore('✅ Commande bien supprimée');
+          };
+        };
+      });
+    }
+    rendre();
+    document.getElementById('zanaFermerPanierChef').onclick=function(){ box.remove(); };
+    document.getElementById('zanaCommanderChef').onclick=function(){
+      var msg=encodeURIComponent('Bonjour Chef ZANA, je veux commander : '+c.map(function(x){return x.nom+' x'+x.qte;}).join(', '));
+      window.open('https://wa.me/2250700000000?text='+msg,'_blank');
+    };
+  }
+
+  // Ecoute Voir panier partout
+  document.addEventListener('click',function(e){
+    var btn=e.target.closest('button'); if(!btn) return;
+    var txt=(btn.textContent||'').trim();
+    if(txt.indexOf('Voir panier')!==-1){
+      e.preventDefault(); e.stopPropagation();
+      ouvrirPanierChef();
+    }
+  },true);
 })();
