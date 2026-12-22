@@ -7,26 +7,21 @@ async function fbInc(c){try{var r=await fetch(ZANA_FB+'/'+c+'.json');var v=await
 async function fbGet(c){try{var r=await fetch(ZANA_FB+'/'+c+'.json');return Number(await r.json())||0;}catch(e){return 0;}}
 function toast2(m){try{toast(m);}catch(e){alert(m);}}
 window.zanaComOuverts=window.zanaComOuverts||{};
-
 var css=document.createElement('style');
 css.innerHTML="*{box-sizing:border-box}body{overflow-x:hidden!important}.post{width:100%!important;max-width:100%!important;margin:0 0 20px 0!important;border-radius:20px!important;overflow:hidden!important;background:#fff!important;box-shadow:0 4px 16px rgba(0,0,0,.10)!important;grid-column:1/-1!important}.post img,.post video{width:100%!important;height:auto!important;object-fit:contain!important;background:#f5f5f5!important;display:block!important}.post-body{padding:14px 16px!important}.post-body b{font-size:26px!important}.post-body span{font-size:24px!important;font-weight:800}.post-actions button{padding:13px 8px!important;font-size:15px!important;border-radius:14px!important}.products,#products,#productsGrid,.grid,.product-grid{display:grid!important;grid-template-columns:1fr!important;gap:20px!important;width:100%!important}#zanaViewer{position:fixed;inset:0;background:#000;z-index:20000;display:none;align-items:center;justify-content:center}#zanaViewer img{max-width:100%;max-height:100%;object-fit:contain}#zanaViewerBtn{position:fixed;top:12px;right:12px;z-index:20001;background:#FFD500;border:none;width:44px;height:44px;border-radius:50%;font-size:22px;font-weight:800}body.zana-panier-ouvert #zanaBtnParametre{display:none!important}.zana-dore{background:linear-gradient(135deg,#FFE27A,#FFD500,#D4AF37)!important;color:#000!important}";
 document.head.appendChild(css);
-
 // ZOOM PHOTO
 var viewer=document.createElement('div');viewer.id='zanaViewer';
 viewer.innerHTML='<img id="zanaViewerImg"><button id="zanaViewerBtn">X</button>';
 document.body.appendChild(viewer);
 document.getElementById('zanaViewerBtn').onclick=function(){viewer.style.display='none';document.body.style.overflow='';};
 setInterval(function(){document.querySelectorAll('.post img').forEach(function(im){if(im.dataset.zv)return;im.dataset.zv=1;im.style.cursor='zoom-in';im.onclick=function(e){e.stopPropagation();document.getElementById('zanaViewerImg').src=im.src;viewer.style.display='flex';document.body.style.overflow='hidden';};});},2000);
-
 // VUES SITE + PRODUIT + REACTIONS
 try{if(localStorage.getItem('zana_chef_connecte')!=='1'&&!sessionStorage.getItem('zana_vue_site')){sessionStorage.setItem('zana_vue_site','1');fbInc('stats_site/vues_total');}}catch(e){}
 window.compterVueZana=function(nom){try{if(localStorage.getItem('zana_chef_connecte')==='1')return;}catch(e){}var d=Number(sessionStorage.getItem('vu_'+nom)||0);if(Date.now()-d<10000)return;sessionStorage.setItem('vu_'+nom,Date.now());fbInc('stats_prod/'+key(nom)+'/vues');};
 window.reagirZana=function(nom,type){var cle='zana_moi_'+key(nom),moi=localStorage.getItem(cle)||'';if(moi===type){fbInc('reacts/'+key(nom)+'/'+type+'_moins');localStorage.removeItem(cle);}else{if(moi)fbInc('reacts/'+key(nom)+'/'+moi+'_moins');fbInc('reacts/'+key(nom)+'/'+type);localStorage.setItem(cle,type);}fetch(ZANA_FB+'/notifications.json',{method:'POST',body:JSON.stringify({msg:'❤️ Quelqu\'un a réagi sur '+nom,temps:Date.now(),produit:nom})}).catch(function(){});toast2('✅ Réaction enregistrée');};
-
 // PARTAGER
 window.partagerProduit=function(nom,img,prix){var lien='https://zana-global-market.vercel.app/';var txt='🌍 ZANA GLOBAL MARKET\n🛍️ '+nom+' - '+(prix||'')+'\n👉 '+lien;fbInc('stats_prod/'+key(nom)+'/partage');if(navigator.share)navigator.share({title:'ZANA GLOBAL MARKET',text:txt,url:lien}).catch(function(){});else{navigator.clipboard.writeText(txt);toast2('✅ Lien copié');}};
-
 // PANIER : 1 SEULE SOURCE, TOTAL AUTOMATIQUE, SUPPRIMER SANS RECHARGER
 function lirePanier(){try{return JSON.parse(localStorage.getItem('zana_cart')||'[]');}catch(e){return[];}}
 function ecrirePanier(c){localStorage.setItem('zana_cart',JSON.stringify(c));localStorage.setItem('panier',JSON.stringify(c));try{zana_cart=c;panier=c;majNb();}catch(e){}}
@@ -47,7 +42,6 @@ function afficherPanier(){
   box.querySelectorAll('[data-sup-panier]').forEach(function(b){b.onclick=function(){var cc=lirePanier();var nom=cc[Number(b.dataset.supPanier)].nom;if(confirm('Supprimer '+nom+' du panier ?')){cc.splice(Number(b.dataset.supPanier),1);ecrirePanier(cc);afficherPanier();toast2('✅ Supprimé, total recalculé');}};});
   var cmd=document.getElementById('zanaCmdPanier');if(cmd)cmd.onclick=function(){window.open('https://wa.m
 function telechargerPhoto(src,nom){if(!src){toast2('❌ Pas de photo');return;}fetch(src).then(function(r){return r.blob();}).then(function(b){var u=URL.createObjectURL(b);var a=document.createElem
-
 // COMMENTAIRES : 1 CLIQUE OUVRE, 1 CLIQUE FERME
 setInterval(function(){
   document.querySelectorAll('.post').forEach(function(post){
@@ -272,7 +266,6 @@ document.addEventListener('click',function(e){
     btn.dataset.zanaAjoute=1;setTimeout(function(){delete btn.dataset.zanaAjoute;},800);
   }
 },true);
-
 // INSTALLER
 window.deferredPrompt=null;
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.deferredPrompt=e;});
@@ -287,7 +280,6 @@ function installer(btn){
 }
 window.telechargerApp=window.installerDirect=window.confirmerInstallZana=function(e){installer(e&&e.target);};
 setInterval(function(){document.querySelectorAll('button').forEach(function(b){if((b.textContent||'').toUpperCase().indexOf('INSTALLER')!==-1&&!b.dataset.zInst){b.dataset.zInst=1;b.onclick=function(e){e.preventDefault();e.stopPropagation();installer(b);};}});},2000);
-
 // PARAMETRE EN HAUT, NE CACHE NI LOGO NI Z
 setTimeout(function(){
   if(document.getElementById('zanaBtnParametre'))return;
