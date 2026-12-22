@@ -474,3 +474,29 @@ document.addEventListener('click', function(e){
     };
   },true);
 })();
+// ZANA - PARAMETRE FIXE IMMOBILE COMME L'OEIL 17 VUES
+(function(){
+function fixer(){
+  // Enlever les anciennes lignes qui bougeaient
+  var ligne=document.getElementById('zanaLigneParametre');
+  if(ligne)ligne.remove();
+
+  var b=document.getElementById('zanaBtnParametre');
+  if(!b){
+    b=document.createElement('button');
+    b.id='zanaBtnParametre';
+    document.body.appendChild(b);
+  }
+  if(b.parentElement!==document.body)document.body.appendChild(b);
+
+  b.innerHTML='⚙️ Paramètre';
+  b.style.cssText='position:fixed!important;top:8px!important;left:8px!important;'
+  +'z-index:15000!important;background:#fff!important;color:#000!important;'
+  +'font-weight:800!important;font-size:11px!important;line-height:1.2!important;'
+  +'padding:2px 7px!important;border-radius:20px!important;'
+  +'border:1px solid #FFD500!important;box-shadow:0 2px 6px rgba(0,0,0,.15)!important;'
+  +'width:auto!important;height:auto!important;margin:0!important;transform:none!important';
+}
+fixer();
+setInterval(fixer,800);
+})();
