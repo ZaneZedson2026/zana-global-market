@@ -22,26 +22,75 @@ window.compterVueZana=function(nom){try{if(localStorage.getItem('zana_chef_conne
 window.reagirZana=function(nom,type){var cle='zana_moi_'+key(nom),moi=localStorage.getItem(cle)||'';if(moi===type){fbInc('reacts/'+key(nom)+'/'+type+'_moins');localStorage.removeItem(cle);}else{if(moi)fbInc('reacts/'+key(nom)+'/'+moi+'_moins');fbInc('reacts/'+key(nom)+'/'+type);localStorage.setItem(cle,type);}fetch(ZANA_FB+'/notifications.json',{method:'POST',body:JSON.stringify({msg:'❤️ Quelqu\'un a réagi sur '+nom,temps:Date.now(),produit:nom})}).catch(function(){});toast2('✅ Réaction enregistrée');};
 // PARTAGER
 window.partagerProduit=function(nom,img,prix){var lien='https://zana-global-market.vercel.app/';var txt='🌍 ZANA GLOBAL MARKET\n🛍️ '+nom+' - '+(prix||'')+'\n👉 '+lien;fbInc('stats_prod/'+key(nom)+'/partage');if(navigator.share)navigator.share({title:'ZANA GLOBAL MARKET',text:txt,url:lien}).catch(function(){});else{navigator.clipboard.writeText(txt);toast2('✅ Lien copié');}};
-// PANIER : 1 SEULE SOURCE, TOTAL AUTOMATIQUE, SUPPRIMER SANS RECHARGER
-function lirePanier(){try{return JSON.parse(localStorage.getItem('zana_cart')||'[]');}catch(e){return[];}}
-function ecrirePanier(c){localStorage.setItem('zana_cart',JSON.stringify(c));localStorage.setItem('panier',JSON.stringify(c));try{zana_cart=c;panier=c;majNb();}catch(e){}}
-window.ajouter=function(n,p){var num=parseInt(String(p).replace(/\D/g,'')||'0',10)||0;var c=lirePanier();var d=c.find(function(x){return x.nom===n;});if(d)d.qte=Number(d.qte||1)+1;else c.push({nom:n,prix:num,qte:1,prixText:String(p)});ecrirePanier(c);toast2('✅ '+n+' ajouté au panier');if(document.getElementById('zanaPanierBox'))afficherPanier();};
-function afficherPanier(){
-  var ancien=document.getElementById('zanaPanierBox');if(ancien)ancien.remove();
-  var c=lirePanier(),total=0,html='';
-  if(!c.length)html='<p>Panier vide pour le moment.</p>';
-  c.forEach(function(it,i){var sous=(Number(it.prix)||0)*(Number(it.qte)||1);total+=sous;
-    html+='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.15)"><span><b>'+it.nom+'</b> x'+it.qte+'<br>'+sous.toLocaleString('fr-FR')+' FCFA</span><button data-sup-panier="'+i+'" style="background:red;color:#fff;border:none;border-radius:10px;padding:9px 12px;font-weight:800">🗑️ Supprimer</button></div>';});
-  html+='<div style="display:flex;justify-content:space-between;font-size:20px;margin:14px 0"><b>MONTANT TOTAL</b><b>'+total.toLocaleString('fr-FR')+' FCFA</b></div>';
-  if(c.length)html+='<button id="zanaCmdPanier" style="width:100%;background:#25D366;color:#fff;border:none;padding:14px;border-radius:50px;font-weight:800;font-size:16px">💬 Commander via WhatsApp Chef</button>';
-  var box=document.createElement('div');box.id='zanaPanierBox';box.className='zana-dore';
-  box.style.cssText='position:fixed;top:95px;left:10px;right:10px;z-index:20000;border:3px solid #000;border-radius:18px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.4);max-height:80vh;overflow-y:auto';
-  box.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:22px">🛒 Mon Panier Doré</b><button id="zanaFermerPanier" style="background:#000;color:#fff;border:none;width:32px;height:32px;border-radius:50%;font-weight:800">X</button></div>'+html;
-  document.body.appendChild(box);document.body.classList.add('zana-panier-ouvert');
-  document.getElementById('zanaFermerPanier').onclick=function(){box.remove();document.body.classList.remove('zana-panier-ouvert');};
-  box.querySelectorAll('[data-sup-panier]').forEach(function(b){b.onclick=function(){var cc=lirePanier();var nom=cc[Number(b.dataset.supPanier)].nom;if(confirm('Supprimer '+nom+' du panier ?')){cc.splice(Number(b.dataset.supPanier),1);ecrirePanier(cc);afficherPanier();toast2('✅ Supprimé, total recalculé');}};});
-  var cmd=document.getElementById('zanaCmdPanier');if(cmd)cmd.onclick=function(){window.open('https://wa.m
-function telechargerPhoto(src,nom){if(!src){toast2('❌ Pas de photo');return;}fetch(src).then(function(r){return r.blob();}).then(function(b){var u=URL.createObjectURL(b);var a=document.createElem
+// PARTIE 2 CORRIGEE - VOIR PANIER CALCULATEUR - LIGNE 30 NEUTRALISEE
+window.voirPanierZana=function(){};
+(function(){
+  function toastDore(msg){
+    var old=document.getElementById('zanaToastChef'); if(old) old.remove();
+    var t=document.createElement('div'); t.id='zanaToastChef';
+    t.textContent=msg;
+    t.style.cssText='position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:30000;background:linear-gradient(135deg,#FFD500,#FFAA00);color:#000;font-weight:800;font-size:16px;padding:14px 22px;border-radius:50px;border:2px solid #000;box-shadow:0 10px 30px rgba(0,0,0,.35);text-align:center';
+    document.body.appendChild(t);
+    setTimeout(function(){ t.remove(); },2000);
+  }
+  function ouvrirPanier(){
+    var old=document.getElementById('zanaPanierChef'); if(old) old.remove();
+    var c=[]; try{ c=JSON.parse(localStorage.getItem('zana_cart')||'[]'); }catch(e){ c=[]; }
+    var box=document.createElement('div'); box.id='zanaPanierChef';
+    box.style.cssText='position:fixed;top:0;right:0;bottom:0;width:92%;max-width:340px;z-index:25000;background:#fff;border-left:3px solid #FFD500;box-shadow:-10px 0 30px rgba(0,0,0,.3);padding:16px;overflow-y:auto';
+    box.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:20px">🛒 Mon Panier</b><button id="zanaFermerPanierChef" style="background:#000;color:#fff;border:none;width:30px;height:30px;border-radius:50%;font-weight:800">X</button></div><p style="color:#888;font-size:13px">Calculateur - Total automatique</p><div id="zanaListePanierChef"></div><div style="display:flex;justify-content:space-between;margin:16px 0;padding-top:12px;border-top:2px solid #FFD500"><b>Total</b><b id="zanaTotalValChef" style="color:#C89600;font-size:19px">0 FCFA</b></div><button id="zanaCommanderChef" style="width:100%;background:#25D366;color:#fff;border:none;padding:14px;border-radius:50px;font-weight:800">💬 Commander via WhatsApp Chef</button>';
+    document.body.appendChild(box);
+    function rendre(){
+      var liste=document.getElementById('zanaListePanierChef');
+      var totalEl=document.getElementById('zanaTotalValChef');
+      var total=0;
+      if(c.length===0){ liste.innerHTML='<p>Panier vide pour le moment.</p>'; }
+      else{
+        liste.innerHTML='';
+        c.forEach(function(it,idx){
+          var p=Number(it.prix||0)*Number(it.qte||1); total+=p;
+          var ligne=document.createElement('div');
+          ligne.style.cssText='display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #eee;gap:8px';
+          ligne.innerHTML='<span style="flex:1"><b>'+it.nom+'</b><br><span style="color:#888;font-size:13px">'+Number(it.prix||0).toLocaleString()+' FCFA'+(Number(it.qte||1)>1?' • x'+it.qte:'')+'</span></span><b>'+p.toLocaleString()+' FCFA</b><button data-idx="'+idx+'" class="zanaPoubelleChef" style="background:#fff;border:2px solid #FFD500;width:38px;height:38px;border-radius:50%;font-size:18px">🗑️</button>';
+          liste.appendChild(ligne);
+        });
+      }
+      if(totalEl) totalEl.textContent=total.toLocaleString()+' FCFA';
+      box.querySelectorAll('.zanaPoubelleChef').forEach(function(btn){
+        btn.onclick=function(e){
+          e.stopPropagation();
+          var idx=Number(btn.getAttribute('data-idx'));
+          var oldM=document.getElementById('zanaMenuSuppChef'); if(oldM) oldM.remove();
+          var r=btn.getBoundingClientRect();
+          var m=document.createElement('div'); m.id='zanaMenuSuppChef';
+          m.style.cssText='position:fixed;top:'+Math.max(10,r.top-10)+'px;right:56px;z-index:30000;background:#fff;border:3px solid #FFD500;border-radius:16px;padding:14px;width:250px;box-shadow:0 10px 30px rgba(0,0,0,.4);text-align:center';
+          m.innerHTML='<b>Voulez-vous supprimer cette commande ?</b><br><span style="color:#888;font-size:13px">'+c[idx].nom+'</span><div style="display:flex;gap:8px;margin-top:12px"><button id="zanaOuiSuppChef" style="flex:1;background:#FFD500;border:2px solid #000;padding:11px;border-radius:50px;font-weight:800">Oui</button><button id="zanaAnnulerSuppChef" style="flex:1;background:#fff;border:2px solid #FFD500;padding:11px;border-radius:50px;font-weight:800">Annuler</button></div>';
+          document.body.appendChild(m);
+          document.getElementById('zanaAnnulerSuppChef').onclick=function(){ m.remove(); };
+          document.getElementById('zanaOuiSuppChef').onclick=function(){
+            c.splice(idx,1);
+            localStorage.setItem('zana_cart',JSON.stringify(c));
+            try{ zana_cart=c; panier=c; }catch(err){}
+            m.remove(); rendre();
+            toastDore('✅ Commande bien supprimée');
+          };
+        };
+      });
+    }
+    rendre();
+    document.getElementById('zanaFermerPanierChef').onclick=function(){ box.remove(); };
+    document.getElementById('zanaCommanderChef').onclick=function(){
+      var msg=encodeURIComponent('Bonjour Chef ZANA, je veux commander : '+c.map(function(x){return x.nom+' x'+x.qte;}).join(', '));
+      window.open('https://wa.me/2250700000000?text='+msg,'_blank');
+    };
+  }
+  document.addEventListener('click',function(e){
+    var btn=e.target.closest('button'); if(!btn) return;
+    if((btn.textContent||'').trim().indexOf('Voir panier')!==-1){
+      e.preventDefault(); e.stopPropagation(); ouvrirPanier();
+    }
+  },true);
+})();
 // COMMENTAIRES : 1 CLIQUE OUVRE, 1 CLIQUE FERME
 setInterval(function(){
   document.querySelectorAll('.post').forEach(function(post){
@@ -262,21 +311,61 @@ document.addEventListener('click',function(e){
   if(txt.indexOf('Voir panier')!==-1){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();afficherPanier();return;}
   if(txt.indexOf('Télécharger')!==-1&&post){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();telechargerPhoto((post.querySelector('img')||{}).src,((post.querySelector('.post-body b')||{}).textContent||'ZANA').trim());return;}
   if(txt.indexOf('Ajouter')!==-1&&post&&!btn.dataset.zanaAjoute){
-    // On laisse le bouton d'origine ajouter 1 fois, on bloque juste le double
-    btn.dataset.zanaAjoute=1;setTimeout(function(){delete btn.dataset.zanaAjoute;},800);
+  // PARTIE 9 V2 - LES 2 INSTALLER EN MAJUSCULE : EN HAUT + EN BAS - OUI / ANNULER + TELECHARGEMENT
+(function(){
+  var promptInstalle=null;
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault();
+    promptInstalle=e;
+  });
+  function toastInstalle(msg){
+    var old=document.getElementById('zanaToastInstalle'); if(old) old.remove();
+    var t=document.createElement('div'); t.id='zanaToastInstalle';
+    t.textContent=msg;
+    t.style.cssText='position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:30000;background:linear-gradient(135deg,#FFD500,#FFAA00);color:#000;font-weight:800;font-size:16px;padding:14px 22px;border-radius:50px;border:2px solid #000;box-shadow:0 10px 30px rgba(0,0,0,.4);text-align:center';
+    document.body.appendChild(t);
+    setTimeout(function(){ t.remove(); },2500);
   }
-},true);
-// INSTALLER
-window.deferredPrompt=null;
-window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.deferredPrompt=e;});
-function installer(btn){
-  var old=document.getElementById('zanaBoxInstall');if(old)old.remove();
-  var box=document.createElement('div');box.id='zanaBoxInstall';
-  box.style.cssText='position:fixed;top:115px;left:10px;right:10px;z-index:20000;background:#fff;border:3px solid #FFD500;border-radius:16px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.4);text-align:center;max-width:320px';
-  box.innerHTML='<b>📱 Installer l\'App ZANA ?</b><br><div style="font-size:12px;color:#666;margin:8px 0">🌍 ZANA GLOBAL MARKET • Gratuit</div><div style="display:flex;gap:8px"><button id="zOuiInst" style="flex:1;background:#FFD500;border:none;padding:12px;border-radius:12px;font-weight:800">✅ Oui</button><button id="zNonInst" style="flex:1;background:#000;color:#fff;border:none;padding:12px;border-radius:12px;font-weight:800">Annuler</button></div>';
-  document.body.appendChild(box);
-  document.getElementById('zNonInst').onclick=function(){box.remove();};
-  document.getElementById('zOuiInst').onclick=function(){box.remove();if(window.deferredPrompt){var dp=window.deferredPrompt;window.deferredPrompt=null;dp.prompt();}else toast2('✅ Merci ! ZANA est déjà ouvert');};
+  function fermerMenuInstalle(){
+    var old=document.getElementById('zanaMenuInstalle'); if(old) old.remove();
+  }
+  function lancerTelechargement(){
+    if(promptInstalle){
+      promptInstalle.prompt();
+      promptInstalle.userChoice.then(function(choix){
+        if(choix.outcome==='accepted'){ toastInstalle('✅ l\'app installée avec succès'); }
+        promptInstalle=null;
+      });
+      return;
+    }
+    var a=document.createElement('a');
+    a.href=window.location.href;
+    a.download='ZANA-APP.html';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ toastInstalle('✅ l\'app installée avec succès'); },600);
+  }
+  document.addEventListener('click',function(e){
+    if(e.target.closest('#zanaMenuInstalle')) return;
+    var btn=e.target.closest('button, a, div');
+    if(!btn) return;
+    // ON MET EN MINUSCULE POUR ATTRAPER INSTALLER + INSTALLER L'APP + installer
+    var txt=(btn.textContent||'').trim().toLowerCase();
+    // C'est un bouton Installer si le texte contient "installer" et qu'il est court (pas un gros texte)
+    var estInstalle = txt.indexOf('installer')!==-1 && txt.length<30;
+    if(!estInstalle) return;
+    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+    fermerMenuInstalle();
+    var m=document.createElement('div'); m.id='zanaMenuInstalle';
+    m.style.cssText='position:fixed;left:10px;right:10px;top:50%;transform:translateY(-50%);z-index:30000;background:#fff;border:3px solid #FFD500;border-radius:20px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.4);text-align:center';
+    m.innerHTML='<b style="font-size:18px">Voulez-vous installer l\'APP ?</b><p style="color:#555;margin:8px 0">ZANA Market - Installe l\'app sur ton téléphone</p><div style="display:flex;gap:8px;margin-top:12px"><button id="zanaInstOui" style="flex:1;background:#FFD500;border:2px solid #000;padding:14px;border-radius:50px;font-weight:800;font-size:16px">✅ Oui</button><button id="zanaInstAnnuler" style="flex:1;background:#fff;border:2px solid #FFD500;padding:14px;border-radius:50px;font-weight:800;font-size:16px">❌ Annuler</button></div>';
+    document.body.appendChild(m);
+    document.getElementById('zanaInstAnnuler').onclick=function(){ fermerMenuInstalle(); };
+    document.getElementById('zanaInstOui').onclick=function(){
+      fermerMenuInstalle();
+      lancerTelechargement();
+    };
+  },true);
+})();
 }
 window.telechargerApp=window.installerDirect=window.confirmerInstallZana=function(e){installer(e&&e.target);};
 setInterval(function(){document.querySelectorAll('button').forEach(function(b){if((b.textContent||'').toUpperCase().indexOf('INSTALLER')!==-1&&!b.dataset.zInst){b.dataset.zInst=1;b.onclick=function(e){e.preventDefault();e.stopPropagation();installer(b);};}});},2000);
