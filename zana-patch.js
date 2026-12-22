@@ -251,18 +251,6 @@ document.addEventListener('click', function(e){
     return;
   }
 }, true);
-})();// SUPPRIMER PARAMETRE - VERSION PROPRE DU BOSS - NE PAS EFFACER
-(function(){
-  var css=document.createElement('style');
-  css.innerHTML='#zanaBtnParametre,#zanaBoxParametre,#zanaLigneParametre{display:none!important;}';
-  document.head.appendChild(css);
-  setInterval(function(){
-    var a=document.getElementById('zanaBtnParametre'); if(a) a.remove();
-    var b=document.getElementById('zanaBoxParametre'); if(b) b.remove();
-    var c=document.getElementById('zanaLigneParametre'); if(c) c.remove();
-    var d=document.querySelectorAll('button');
-    d.forEach(function(x){ if(x.textContent.trim()==='⚙️ Paramètre'||x.textContent.trim()==='Paramètre') x.remove(); });
-  },200);
 })();// VOIR PANIER - CALCULATEUR COLLE A DROITE - VERSION DU CHEF
 (function(){
   function toastDore(msg){
